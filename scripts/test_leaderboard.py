@@ -126,6 +126,14 @@ class LeaderboardTests(unittest.TestCase):
         data["sources"] = ["https://sample.example.com:443/news/sample-release"]
         self.assertEqual([], vb.validate_company(data, "sample.yaml"))
 
+    def test_invalid_source_port_rejected(self):
+        text = company_text("sample", "sample.example.com")
+        data, errors = vb.parse_company_yaml(text, "sample.yaml")
+        self.assertEqual([], errors)
+        data["sources"] = ["https://sample.example.com:443x/news"]
+        findings = vb.validate_company(data, "sample.yaml")
+        self.assertTrue(any("invalid port" in finding for finding in findings))
+
     def test_validation_failure_does_not_overwrite_dist(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.make_minimal_tree(tmp, duplicate_hosts=False)

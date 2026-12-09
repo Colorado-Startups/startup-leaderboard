@@ -218,6 +218,15 @@ def normalized_host(url):
     return host
 
 
+def port_is_valid(parsed):
+    """Read parsed.port so malformed or out-of-range ports become validation findings."""
+    try:
+        parsed.port
+    except ValueError:
+        return False
+    return True
+
+
 def host_is_or_is_under(host, domain):
     return host == domain or host.endswith("." + domain)
 
@@ -264,6 +273,8 @@ def validate_company(data, path):
         parsed = urllib.parse.urlparse(website)
         if parsed.scheme != "https" or not parsed.netloc:
             findings.append(f"{path}: website must be an https URL")
+        elif not port_is_valid(parsed):
+            findings.append(f"{path}: website has an invalid port")
     description = data.get("description", "")
     if isinstance(description, str) and not description.endswith("."):
         findings.append(f"{path}: description must end with a period")
@@ -276,8 +287,12 @@ def validate_company(data, path):
         findings.append(f"{path}: sources must be a non-empty list")
     else:
         for index, source in enumerate(sources, 1):
-            if not isinstance(source, str) or urllib.parse.urlparse(source).scheme != "https":
+            parsed_source = urllib.parse.urlparse(source) if isinstance(source, str) else None
+            if parsed_source is None or parsed_source.scheme != "https":
                 findings.append(f"{path}: source {index} must be an https URL")
+                continue
+            if not port_is_valid(parsed_source):
+                findings.append(f"{path}: source {index} has an invalid port")
                 continue
             host = normalized_host(source)
             banned = next((domain for domain in BANNED_SOURCE_HOSTS if host_is_or_is_under(host, domain)), None)

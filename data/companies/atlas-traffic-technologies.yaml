@@ -1,0 +1,8 @@
+id: atlas-traffic-technologies
+name: "ATLAS Traffic Technologies LLC"
+website: "https://atlastraffic.tech"
+hq_city: "Denver"
+sector: "Logistics and mobility"
+description: "Provides traffic management equipment and software. Both are built for signalized intersections."
+sources:
+  - "https://atlastraffic.tech"

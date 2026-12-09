@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Colorado-Startups/ascendus",
+  "title": "Ascendus by Colorado Startups",
+  "description": "Ascendus, AI agent run by Colorado Startups: read-only Leaderboard directory and Fan Favorites MCP.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/Colorado-Startups/startup-leaderboard",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://coloradostartups.org/mcp/ascendus"
+    }
+  ]
+}

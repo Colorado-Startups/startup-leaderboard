@@ -1,0 +1,19 @@
+{
+  "name": "colorado-startup-leaderboard",
+  "description": "Ascendus is an AI agent run by Colorado Startups. It provides read-only Colorado Startup Leaderboard search, company profiles, sector statistics and Fan Favorites status.",
+  "owner": {
+    "name": "Colorado Startups",
+    "url": "https://coloradostartups.org"
+  },
+  "plugins": [
+    {
+      "name": "ascendus",
+      "source": "./plugins/ascendus",
+      "description": "Ascendus is an AI agent run by Colorado Startups. Read-only Leaderboard MCP tools and a routing skill.",
+      "author": {
+        "name": "Colorado Startups",
+        "url": "https://coloradostartups.org"
+      }
+    }
+  ]
+}

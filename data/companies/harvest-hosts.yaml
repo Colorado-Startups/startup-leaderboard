@@ -1,0 +1,9 @@
+id: harvest-hosts
+name: "Harvest Hosts"
+website: "https://harvesthosts.com"
+hq_city: "Vail"
+founded_year: 2010
+sector: "Travel, hospitality and events"
+description: "Runs a paid membership network. RV travelers join to stay overnight at farms, wineries, breweries and attractions."
+sources:
+  - "https://harvesthosts.com/pages/about"

@@ -1,0 +1,2527 @@
+{
+  "april_verified_edition": "The April verified edition will rank companies by 3-year revenue and funding growth.",
+  "companies": [
+    {
+      "description": "Provides a white-label platform for translation agencies. Agencies sell and manage certified translations through its client portal.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Boulder",
+      "id": "acudocx",
+      "name": "AcudocX",
+      "sector": "Software",
+      "sources": [
+        "https://acudocx.com"
+      ],
+      "website": "https://acudocx.com",
+      "website_host": "acudocx.com"
+    },
+    {
+      "description": "Designs, additively manufactures and hot-fire tests rocket engines and thrusters. Its customers work on spacecraft and in-space propulsion.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "founded_year": 2009,
+      "hq_city": "Durango",
+      "id": "agile-space-industries",
+      "name": "Agile Space Industries",
+      "sector": "Space and aerospace",
+      "sources": [
+        "https://agilespaceindustries.com/press/agile-space-tec-contract",
+        "https://agilespaceindustries.com/contact"
+      ],
+      "website": "https://agilespaceindustries.com",
+      "website_host": "agilespaceindustries.com"
+    },
+    {
+      "description": "Develops protein-based separation technology for industrial supply chains. The technology recovers critical minerals and rare earths.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Boulder",
+      "id": "alta-resource-technologies",
+      "name": "Alta Resource Technologies",
+      "sector": "Materials and manufacturing",
+      "sources": [
+        "https://www.altatech.io/about"
+      ],
+      "website": "https://www.altatech.io/",
+      "website_host": "altatech.io"
+    },
+    {
+      "description": "Connects people with state-licensed facilitators and healing centers for legal psilocybin sessions. It works in Colorado and Oregon.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Boulder",
+      "id": "althea",
+      "name": "Althea",
+      "sector": "Health care",
+      "sources": [
+        "https://withalthea.com"
+      ],
+      "website": "https://withalthea.com",
+      "website_host": "withalthea.com"
+    },
+    {
+      "description": "Develops oral small-molecule drugs. Its drugs are for obesity and other metabolic disorders.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "hq_city": "Boulder",
+      "id": "ambrosia-biosciences",
+      "name": "Ambrosia Biosciences",
+      "sector": "Life sciences",
+      "sources": [
+        "https://ambrosiabiosciences.com"
+      ],
+      "website": "https://ambrosiabiosciences.com",
+      "website_host": "ambrosiabiosciences.com"
+    },
+    {
+      "description": "Provides virtual programs for teens and their families in Colorado. The programs help with substance use recovery and mental health.",
+      "edition_groups": [
+        "Community Picks",
+        "Startup"
+      ],
+      "hq_city": "Boulder",
+      "id": "antelope-recovery",
+      "name": "Antelope Recovery",
+      "sector": "Health care",
+      "sources": [
+        "https://anteloperecovery.com/about"
+      ],
+      "website": "https://anteloperecovery.com",
+      "website_host": "anteloperecovery.com"
+    },
+    {
+      "description": "Makes a mobile food and wellness journal. Its built-in AI coach helps people spot patterns in meals, sleep and mood.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Denver",
+      "id": "atemate",
+      "name": "AteMate",
+      "sector": "Health care",
+      "sources": [
+        "https://www.atemate.com/terms",
+        "https://atemate.com"
+      ],
+      "website": "https://www.atemate.com",
+      "website_host": "atemate.com"
+    },
+    {
+      "description": "Provides traffic management equipment and software. Both are built for signalized intersections.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Denver",
+      "id": "atlas-traffic-technologies",
+      "name": "ATLAS Traffic Technologies LLC",
+      "sector": "Logistics and mobility",
+      "sources": [
+        "https://atlastraffic.tech"
+      ],
+      "website": "https://atlastraffic.tech",
+      "website_host": "atlastraffic.tech"
+    },
+    {
+      "description": "Makes cannabis edibles and infusion products. Its work is for brands and wholesale partners.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "hq_city": "Cascade",
+      "id": "azuca",
+      "name": "Azuca",
+      "sector": "Food and beverage",
+      "sources": [
+        "https://azuca.co/"
+      ],
+      "website": "https://azuca.co/",
+      "website_host": "azuca.co"
+    },
+    {
+      "description": "Builds autonomous nano-tractors that weed and spray. They are made for small and midsize farms and aim to cut costs and chemical use.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "La Junta",
+      "id": "barn-owl-precision-agriculture",
+      "name": "Barn Owl Precision Agriculture",
+      "sector": "Food and beverage",
+      "sources": [
+        "https://barnowlag.com/contact",
+        "https://barnowlag.com/"
+      ],
+      "website": "https://barnowlag.com/",
+      "website_host": "barnowlag.com"
+    },
+    {
+      "description": "Makes rapid PFAS testing tools and sample prep. They are for testing labs and water treatment companies.",
+      "edition_groups": [
+        "Overall",
+        "Startup"
+      ],
+      "hq_city": "Longmont",
+      "id": "biota",
+      "name": "Biota",
+      "sector": "Energy and climate",
+      "sources": [
+        "https://biota-labs.com",
+        "https://www.prnewswire.com/news-releases/biota-closes-3-million-seed-round-led-by-burnt-island-ventures-to-scale-commercial-deployment-of-pfas-testing-technologies-302837115.html"
+      ],
+      "website": "https://biota-labs.com",
+      "website_host": "biota-labs.com"
+    },
+    {
+      "description": "Designs and builds telemark skis, bindings and accessories. Its gear is for free-heel skiers.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Edwards",
+      "id": "bishop-telemark",
+      "name": "Bishop Telemark",
+      "sector": "Consumer and retail",
+      "sources": [
+        "https://bishoptelemark.com"
+      ],
+      "website": "https://bishoptelemark.com",
+      "website_host": "bishoptelemark.com"
+    },
+    {
+      "description": "Builds and runs data infrastructure that moves and shares data. Defense, government and commercial groups use it.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "founded_year": 2018,
+      "hq_city": "Colorado Springs",
+      "id": "bluestaq",
+      "name": "Bluestaq",
+      "sector": "AI and data",
+      "sources": [
+        "https://www.prnewswire.com/apac/news-releases/bluestaq-launches-bluestaq--arq-in-australia-302827076.html",
+        "https://www.bluestaq.com"
+      ],
+      "website": "https://www.bluestaq.com",
+      "website_host": "bluestaq.com"
+    },
+    {
+      "description": "Provides a shared AI workspace. Students, educators and teams use it to work with multiple AI models together.",
+      "edition_groups": [
+        "Overall",
+        "Startup"
+      ],
+      "hq_city": "Colorado Springs",
+      "id": "boodlebox",
+      "name": "BoodleBox",
+      "sector": "Education",
+      "sources": [
+        "https://oedit.colorado.gov/press-release/boodlebox-selects-colorado-springs-for-headquarters-relocation-accelerating-ai"
+      ],
+      "website": "https://boodlebox.ai",
+      "website_host": "boodlebox.ai"
+    },
+    {
+      "description": "Provides neurofeedback brain training and counseling. It serves children and adults, in person and online.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Colorado Springs",
+      "id": "bright-wave",
+      "name": "Bright Wave",
+      "sector": "Health care",
+      "sources": [
+        "https://brightwaveneuro.com"
+      ],
+      "website": "https://brightwaveneuro.com",
+      "website_host": "brightwaveneuro.com"
+    },
+    {
+      "description": "Builds laser light sources and packaged micro-optics. Its customers work in science and imaging.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Boulder",
+      "id": "chi-3-optics",
+      "name": "Chi 3 Optics",
+      "sector": "Quantum and photonics",
+      "sources": [
+        "https://chi3optics.com",
+        "https://chi3optics.com/contact"
+      ],
+      "website": "https://chi3optics.com",
+      "website_host": "chi3optics.com"
+    },
+    {
+      "description": "Makes electronics that convert and condition power. They are for spacecraft and other space systems.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "founded_year": 2019,
+      "hq_city": "Loveland",
+      "id": "cislunar-industries",
+      "name": "CisLunar Industries",
+      "sector": "Space and aerospace",
+      "sources": [
+        "https://www.cislunarindustries.com/post/cislunar-industries-raises-2-6m-in-oversubscribed-seed-round",
+        "https://cislunarindustries.com"
+      ],
+      "website": "https://cislunarindustries.com",
+      "website_host": "cislunarindustries.com"
+    },
+    {
+      "description": "Makes telescopes, antennas and software. Its tools give government and commercial space operators a shared view of objects in orbit.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Colorado Springs",
+      "id": "citra",
+      "name": "Citra",
+      "sector": "Space and aerospace",
+      "sources": [
+        "https://citra.space"
+      ],
+      "website": "https://citra.space",
+      "website_host": "citra.space"
+    },
+    {
+      "description": "Provides a digital asset management platform. Growing brands use it to store, organize and share images, video and other content.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "founded_year": 2024,
+      "hq_city": "Denver",
+      "id": "collage",
+      "name": "Collage",
+      "sector": "Software",
+      "sources": [
+        "https://collage.inc/about",
+        "https://collage.inc"
+      ],
+      "website": "https://www.collage.inc",
+      "website_host": "collage.inc"
+    },
+    {
+      "description": "Makes an analytics engine that stores what business data means. Dashboards, apps and AI agents then give consistent answers.",
+      "edition_groups": [
+        "Overall",
+        "Startup"
+      ],
+      "hq_city": "Boulder",
+      "id": "credible-data",
+      "name": "Credible Data",
+      "sector": "AI and data",
+      "sources": [
+        "https://www.credibledata.com/about",
+        "https://www.credibledata.com/"
+      ],
+      "website": "https://www.credibledata.com/",
+      "website_host": "credibledata.com"
+    },
+    {
+      "description": "Sells software that uses medical record data. It helps physician groups and health plans with value-based care.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Denver",
+      "id": "credo-health",
+      "name": "Credo Health",
+      "sector": "Health care",
+      "sources": [
+        "https://credohealth.com"
+      ],
+      "website": "https://credohealth.com",
+      "website_host": "credohealth.com"
+    },
+    {
+      "description": "Builds and runs AI data centers and GPU cloud capacity. It is for companies that train and serve AI models.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "founded_year": 2018,
+      "hq_city": "Denver",
+      "id": "crusoe",
+      "name": "Crusoe",
+      "sector": "Cloud and infrastructure",
+      "sources": [
+        "https://www.crusoe.ai/resources/newsroom/crusoe-expands-denver-hq",
+        "https://crusoe.ai"
+      ],
+      "website": "https://crusoe.ai",
+      "website_host": "crusoe.ai"
+    },
+    {
+      "description": "Builds donor-advised fund infrastructure and tools. Advisors, donors and nonprofits use them to manage their charitable giving.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "founded_year": 2024,
+      "hq_city": "Denver",
+      "id": "daffodil",
+      "name": "Daffodil",
+      "sector": "Fintech and insurance",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/fintech-platform-daffodil-accelerates-philanthropic-giving-302484375.html",
+        "https://www.getdaffodil.com"
+      ],
+      "website": "https://www.getdaffodil.com",
+      "website_host": "getdaffodil.com"
+    },
+    {
+      "description": "Consults on AI strategy. It also builds custom automation and AI systems for business clients.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "founded_year": 2024,
+      "hq_city": "Denver",
+      "id": "daita-dynamics",
+      "name": "Daita Dynamics",
+      "sector": "Software",
+      "sources": [
+        "https://daitadynamics.com"
+      ],
+      "website": "https://daitadynamics.com",
+      "website_host": "daitadynamics.com"
+    },
+    {
+      "description": "Provides stablecoin custody, payments and operational accounts through APIs. They are for businesses.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Boulder",
+      "id": "dakota",
+      "name": "Dakota",
+      "sector": "Fintech and insurance",
+      "sources": [
+        "https://dakota.xyz/"
+      ],
+      "website": "https://dakota.xyz",
+      "website_host": "dakota.xyz"
+    },
+    {
+      "description": "Builds passwordless login for businesses. It turns a fingerprint into a passkey on demand and stores no biometric data.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "founded_year": 2022,
+      "hq_city": "Centennial",
+      "id": "dapple-security",
+      "name": "Dapple Security",
+      "sector": "Cybersecurity",
+      "sources": [
+        "https://www.prweb.com/releases/cybersecurity-startup-dapple-security-raises-2-3-million-in-pre-seed-round-302062740.html"
+      ],
+      "website": "https://dapplesecurity.com/",
+      "website_host": "dapplesecurity.com"
+    },
+    {
+      "description": "Runs a tax preparation firm for individuals. An AI assistant and licensed CPAs prepare and file the returns.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Denver",
+      "id": "deduction",
+      "name": "Deduction",
+      "sector": "Fintech and insurance",
+      "sources": [
+        "https://deduction.com",
+        "https://deduction.com/legal-pages/terms"
+      ],
+      "website": "https://deduction.com",
+      "website_host": "deduction.com"
+    },
+    {
+      "description": "Provides AI-driven demand generation and marketing services. Its clients sell to other businesses.",
+      "edition_groups": [
+        "Overall",
+        "Startup"
+      ],
+      "hq_city": "Denver",
+      "id": "demand-ai-group",
+      "name": "Demand AI Group",
+      "sector": "Software",
+      "sources": [
+        "https://www.demandai.net/press/2-5-million-funding/"
+      ],
+      "website": "https://www.demandai.net",
+      "website_host": "demandai.net"
+    },
+    {
+      "description": "Builds autonomous manufacturing systems. Suppliers in the defense industrial base use them to grow production capacity.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Denver",
+      "id": "deterrence",
+      "name": "Deterrence",
+      "sector": "Defense and public safety",
+      "sources": [
+        "https://deterrence.com/privacy",
+        "https://deterrence.com/"
+      ],
+      "website": "https://deterrence.com/",
+      "website_host": "deterrence.com"
+    },
+    {
+      "description": "Runs a managed data platform for schools and colleges. It unites institutional data with analytics and AI.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "founded_year": 2023,
+      "hq_city": "Denver",
+      "id": "doowii",
+      "name": "Doowii",
+      "sector": "Education",
+      "sources": [
+        "https://doowii.io"
+      ],
+      "website": "https://doowii.io",
+      "website_host": "doowii.io"
+    },
+    {
+      "description": "Makes high-purity iron from low-grade ores with an electrochemical process. The iron is for steelmakers and battery and magnet makers.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "founded_year": 2020,
+      "hq_city": "Boulder",
+      "id": "electra",
+      "name": "Electra",
+      "sector": "Materials and manufacturing",
+      "sources": [
+        "https://electra.earth/"
+      ],
+      "website": "https://electra.earth/",
+      "website_host": "electra.earth"
+    },
+    {
+      "description": "Runs a business travel platform. Companies use it to book hotels, flights and cars, set travel policy and manage spend.",
+      "edition_groups": [
+        "Community Picks",
+        "Overall"
+      ],
+      "hq_city": "Denver",
+      "id": "engine",
+      "name": "Engine",
+      "sector": "Travel, hospitality and events",
+      "sources": [
+        "https://engine.com/company-news/hotel-engine-denver-tech-employer",
+        "https://engine.com/company-news/hotel-engine-rebrands-to-engine-adds-new-services"
+      ],
+      "website": "https://www.engine.com",
+      "website_host": "engine.com"
+    },
+    {
+      "description": "Finds new medicines in natural compounds with machine learning and mass spectrometry. The goal is to treat inflammatory and immune diseases.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "founded_year": 2019,
+      "hq_city": "Boulder",
+      "id": "enveda",
+      "name": "Enveda",
+      "sector": "Life sciences",
+      "sources": [
+        "https://enveda.com/"
+      ],
+      "website": "https://enveda.com/",
+      "website_host": "enveda.com"
+    },
+    {
+      "description": "Makes software that uses a camera to measure how patients move. Clinicians use it to assess and track musculoskeletal conditions.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Denver",
+      "id": "exer-labs",
+      "name": "Exer Labs",
+      "sector": "Health care",
+      "sources": [
+        "https://Exer.ai"
+      ],
+      "website": "https://Exer.ai",
+      "website_host": "exer.ai"
+    },
+    {
+      "description": "Makes a desktop mass spectrometer for manufacturers and labs. It analyzes what elements make up solid materials.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Denver",
+      "id": "exum-instruments",
+      "name": "Exum Instruments",
+      "sector": "Hardware and robotics",
+      "sources": [
+        "https://www.exuminstruments.com/contact"
+      ],
+      "website": "https://www.exuminstruments.com/",
+      "website_host": "exuminstruments.com"
+    },
+    {
+      "description": "Makes THC-infused and non-alcoholic sparkling hop water. It is for adults in states where it is legal.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Boulder",
+      "id": "fabric",
+      "name": "Fabric",
+      "sector": "Food and beverage",
+      "sources": [
+        "https://drinkfabric.com/policies/privacy-policy"
+      ],
+      "website": "https://drinkfabric.com",
+      "website_host": "drinkfabric.com"
+    },
+    {
+      "description": "Fights human trafficking. It runs an art exhibit and community education. It also trains law enforcement.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "founded_year": 2009,
+      "hq_city": "Centennial",
+      "id": "freedom-58-project",
+      "name": "Freedom 58 Project",
+      "sector": "Nonprofit and community",
+      "sources": [
+        "https://freedom58project.com/who-we-are",
+        "https://freedom58project.com"
+      ],
+      "website": "https://freedom58project.com",
+      "website_host": "freedom58project.com"
+    },
+    {
+      "description": "Provides outsourced accounting, tax, fractional CFO, data and automation services. Its clients are growing companies.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Boulder",
+      "id": "full-send",
+      "name": "Full Send",
+      "sector": "Fintech and insurance",
+      "sources": [
+        "https://www.thefullsend.com/contact/"
+      ],
+      "website": "https://www.thefullsend.com",
+      "website_host": "thefullsend.com"
+    },
+    {
+      "description": "Sells an identity and authentication platform. Developers add it to their apps to manage logins, users and access.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "hq_city": "Denver",
+      "id": "fusionauth",
+      "name": "FusionAuth",
+      "sector": "Cybersecurity",
+      "sources": [
+        "https://fusionauth.io/about-us"
+      ],
+      "website": "https://fusionauth.io",
+      "website_host": "fusionauth.io"
+    },
+    {
+      "description": "Designs and sells ski goggles, helmets and sunglasses for skiers and snowboarders. It sells mainly direct to consumers online.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Breckenridge",
+      "id": "glade-optics",
+      "name": "Glade Optics",
+      "sector": "Consumer and retail",
+      "sources": [
+        "https://www.shopglade.com/pages/our-story",
+        "https://www.shopglade.com/pages/faq"
+      ],
+      "website": "https://www.shopglade.com/",
+      "website_host": "shopglade.com"
+    },
+    {
+      "description": "Provides a technology platform to help reach and care for people. Churches, faith-based groups and developers use it.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "founded_year": 2013,
+      "hq_city": "Boulder",
+      "id": "gloo",
+      "name": "Gloo",
+      "sector": "Software",
+      "sources": [
+        "https://gloo.com/about"
+      ],
+      "website": "https://gloo.com",
+      "website_host": "gloo.com"
+    },
+    {
+      "description": "Runs an app where local restaurants and shops sell unsold food at a discount. The food comes as mystery bags that shoppers pick up.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Boulder",
+      "id": "goodie-bag",
+      "name": "Goodie Bag",
+      "sector": "Food and beverage",
+      "sources": [
+        "https://www.goodiebag.co/news/goodie-bag-app-to-save-money-and-food-waste-in-the-springs",
+        "https://www.goodiebag.co/"
+      ],
+      "website": "https://www.goodiebag.co/",
+      "website_host": "goodiebag.co"
+    },
+    {
+      "description": "Sells an AI analyst product. It connects to data warehouses and BI tools and explains metric changes to business teams.",
+      "edition_groups": [
+        "Community Picks",
+        "Startup"
+      ],
+      "hq_city": "Boulder",
+      "id": "gravity",
+      "name": "Gravity",
+      "sector": "AI and data",
+      "sources": [
+        "https://www.bygravity.com/about"
+      ],
+      "website": "https://www.bygravity.com",
+      "website_host": "bygravity.com"
+    },
+    {
+      "description": "Develops hardware for AI computing. It pairs superconducting circuits with optical links to run models.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Boulder",
+      "id": "great-sky",
+      "name": "Great Sky",
+      "sector": "Quantum and photonics",
+      "sources": [
+        "https://greatsky.ai"
+      ],
+      "website": "https://greatsky.ai",
+      "website_host": "greatsky.ai"
+    },
+    {
+      "description": "Makes an iron-rich additive from steel byproduct. Wastewater and biogas operators use it to control phosphorus and hydrogen sulfide.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Boulder",
+      "id": "green-steel-environmental",
+      "name": "Green Steel Environmental",
+      "sector": "Energy and climate",
+      "sources": [
+        "https://greensteelenvironmental.com"
+      ],
+      "website": "https://greensteelenvironmental.com",
+      "website_host": "greensteelenvironmental.com"
+    },
+    {
+      "description": "Designs technical ski and snow apparel cut for women. It sells online and through a Denver flagship store.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Denver",
+      "id": "halfdays",
+      "name": "Halfdays",
+      "sector": "Consumer and retail",
+      "sources": [
+        "https://www.halfdays.com/policies/terms-of-service",
+        "https://www.halfdays.com/pages/about-us"
+      ],
+      "website": "https://www.halfdays.com/",
+      "website_host": "halfdays.com"
+    },
+    {
+      "description": "Makes a wearable that turns facial expressions and gestures into touch feedback. It is for blind, low-vision and neurodiverse users.",
+      "edition_groups": [
+        "Community Picks",
+        "Startup"
+      ],
+      "founded_year": 2025,
+      "hq_city": "Golden",
+      "id": "hapware",
+      "name": "HapWare",
+      "sector": "Hardware and robotics",
+      "sources": [
+        "https://hapware.com/"
+      ],
+      "website": "https://hapware.com/",
+      "website_host": "hapware.com"
+    },
+    {
+      "description": "Runs a paid membership network. RV travelers join to stay overnight at farms, wineries, breweries and attractions.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "founded_year": 2010,
+      "hq_city": "Vail",
+      "id": "harvest-hosts",
+      "name": "Harvest Hosts",
+      "note": "Acquisition announced 2026-09-30.",
+      "sector": "Travel, hospitality and events",
+      "sources": [
+        "https://harvesthosts.com/pages/about"
+      ],
+      "website": "https://harvesthosts.com",
+      "website_host": "harvesthosts.com"
+    },
+    {
+      "description": "Runs an indoor golf simulator studio at a mountain resort. Visitors get club fitting, lessons and rentals.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Copper Mountain",
+      "id": "hit-ballz-golf-studios",
+      "name": "Hit Ballz Golf Studios",
+      "sector": "Travel, hospitality and events",
+      "sources": [
+        "https://www.ihitballz.com/"
+      ],
+      "website": "https://www.ihitballz.com/",
+      "website_host": "ihitballz.com"
+    },
+    {
+      "description": "Provides a protective intelligence platform that monitors threats online and in the real world. It is for executive protection and corporate security teams.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "founded_year": 2024,
+      "hq_city": "Bentonville, AR, with a Denver engineering team",
+      "id": "intrace",
+      "name": "Intrace",
+      "sector": "Defense and public safety",
+      "sources": [
+        "https://www.intrace.ai/about"
+      ],
+      "website": "https://www.intrace.ai/",
+      "website_host": "intrace.ai"
+    },
+    {
+      "description": "Makes a mental health app. It turns wearable and behavioral data into a personal score and alerts trusted peers.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Denver",
+      "id": "invi-mindhealth",
+      "name": "INVI MindHealth",
+      "sector": "Health care",
+      "sources": [
+        "https://www.prweb.com/releases/invi-mindhealth-and-epitel-bring-24-hour-eeg-brain-monitoring-to-veteran-mental-health-research-302850659.html",
+        "https://invimh.com"
+      ],
+      "website": "https://invimh.com",
+      "website_host": "invimh.com"
+    },
+    {
+      "description": "Sells an AI platform for health care organizations. It helps find and close gaps in clinical care, documentation and revenue.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Denver",
+      "id": "kai-health",
+      "name": "Kai Health",
+      "sector": "Health care",
+      "sources": [
+        "https://kaihealth.ai"
+      ],
+      "website": "https://kaihealth.ai",
+      "website_host": "kaihealth.ai"
+    },
+    {
+      "description": "Builds software that checks building designs in BIM models against code requirements. Architects and engineers use it to catch violations early.",
+      "edition_groups": [
+        "Overall",
+        "Startup"
+      ],
+      "hq_city": "Denver",
+      "id": "kestrel-labs",
+      "name": "Kestrel Labs",
+      "sector": "Real estate and construction",
+      "sources": [
+        "https://kestrellabs.com"
+      ],
+      "website": "https://kestrellabs.com",
+      "website_host": "kestrellabs.com"
+    },
+    {
+      "description": "Sells slim low-voltage LED lights. Its lights are for truck beds, trailers, campers and SUVs.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Lakewood",
+      "id": "kingpin-equipped",
+      "name": "Kingpin Equipped",
+      "sector": "Consumer and retail",
+      "sources": [
+        "https://kingpinequipped.com/pages/about",
+        "https://kingpinequipped.com"
+      ],
+      "website": "https://kingpinequipped.com",
+      "website_host": "kingpinequipped.com"
+    },
+    {
+      "description": "Explores for geologic hydrogen that forms naturally, a clean fuel source. It uses data-driven methods to find and produce it.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "hq_city": "Denver",
+      "id": "koloma",
+      "name": "Koloma",
+      "sector": "Energy and climate",
+      "sources": [
+        "https://www.mhi.com/news/241015.html",
+        "https://www.koloma.com/what-we-do/about-koloma/"
+      ],
+      "website": "https://www.koloma.com/",
+      "website_host": "koloma.com"
+    },
+    {
+      "description": "Offers an AI website builder. It creates and edits small-business sites from a chat prompt.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Boulder",
+      "id": "landingsite-ai",
+      "name": "Landingsite.ai",
+      "sector": "Software",
+      "sources": [
+        "https://www.landingsite.ai/terms-of-service",
+        "https://www.landingsite.ai/"
+      ],
+      "website": "https://www.landingsite.ai/",
+      "website_host": "landingsite.ai"
+    },
+    {
+      "description": "Builds clinical software. Doctors use it to recognize and diagnose chronic pelvic pain faster.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Boulder",
+      "id": "lasa-health",
+      "name": "Lasa Health",
+      "sector": "Health care",
+      "sources": [
+        "https://www.lasahealth.com/blog/nsf-sbir-press-release",
+        "https://lasahealth.com"
+      ],
+      "website": "https://lasahealth.com",
+      "website_host": "lasahealth.com"
+    },
+    {
+      "description": "Develops a magnetic propulsion engine. Its thrust efficiency is adjustable. It is for spacecraft, from small satellites upward.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Golden",
+      "id": "leyden-space",
+      "name": "Leyden Space",
+      "sector": "Space and aerospace",
+      "sources": [
+        "https://leydenspace.org"
+      ],
+      "website": "https://leydenspace.org",
+      "website_host": "leydenspace.org"
+    },
+    {
+      "description": "Checks construction and real estate design documents with software to catch errors before building starts. It is for developers and contractors.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "founded_year": 2024,
+      "hq_city": "Denver",
+      "id": "lighttable",
+      "name": "LightTable",
+      "sector": "Real estate and construction",
+      "sources": [
+        "https://lighttable.ai"
+      ],
+      "website": "https://lighttable.ai",
+      "website_host": "lighttable.ai"
+    },
+    {
+      "description": "Builds lunar rovers and robotic systems that carry payloads and crews. It builds them for space agencies and commercial customers.",
+      "edition_groups": [
+        "Community Picks",
+        "Overall"
+      ],
+      "founded_year": 2017,
+      "hq_city": "Golden",
+      "id": "lunar-outpost",
+      "name": "Lunar Outpost",
+      "sector": "Space and aerospace",
+      "sources": [
+        "https://www.lunaroutpost.com/"
+      ],
+      "website": "https://www.lunaroutpost.com/",
+      "website_host": "lunaroutpost.com"
+    },
+    {
+      "description": "Develops a reusable satellite that can return to Earth so payloads can be retrieved after orbit.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Denver",
+      "id": "lux-aeterna",
+      "name": "Lux Aeterna",
+      "sector": "Space and aerospace",
+      "sources": [
+        "https://luxaeterna.com"
+      ],
+      "website": "https://luxaeterna.com",
+      "website_host": "luxaeterna.com"
+    },
+    {
+      "description": "Makes AI vision cameras and open-source software. Robots and automated machines use them for depth perception.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "founded_year": 2019,
+      "hq_city": "Denver",
+      "id": "luxonis",
+      "name": "Luxonis",
+      "sector": "Hardware and robotics",
+      "sources": [
+        "https://www.luxonis.com/"
+      ],
+      "website": "https://www.luxonis.com/",
+      "website_host": "luxonis.com"
+    },
+    {
+      "description": "Provides AI tools to plan lessons, create materials and support students. Teachers and school leaders use them.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "hq_city": "Boulder",
+      "id": "magicschool",
+      "name": "MagicSchool",
+      "sector": "Education",
+      "sources": [
+        "https://www.magicschool.ai/privacy-security/terms-of-service"
+      ],
+      "website": "https://magicschool.ai",
+      "website_host": "magicschool.ai"
+    },
+    {
+      "description": "Develops chip-scale quantum sensors and atomic clocks. Industry uses them for timing and navigation without relying on GPS.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Boulder",
+      "id": "mesa-quantum",
+      "name": "Mesa Quantum",
+      "sector": "Quantum and photonics",
+      "sources": [
+        "https://mesaquantum.com"
+      ],
+      "website": "https://mesaquantum.com",
+      "website_host": "mesaquantum.com"
+    },
+    {
+      "description": "Runs a five-axis precision machine shop. Its tight-tolerance parts go to aerospace and defense customers. The work runs from prototype to production.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Lakewood",
+      "id": "metron-machining",
+      "name": "Metron Machining",
+      "sector": "Materials and manufacturing",
+      "sources": [
+        "https://metronmachining.com/contact",
+        "https://metronmachining.com/about/"
+      ],
+      "website": "https://metronmachining.com",
+      "website_host": "metronmachining.com"
+    },
+    {
+      "description": "Runs a licensed Colorado healing center. Its therapy uses psilocybin and ketamine. It works with trained facilitators.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Westminster",
+      "id": "micro-healing-center",
+      "name": "Micro Healing Center",
+      "sector": "Health care",
+      "sources": [
+        "https://www.microhealingcenter.com/contact",
+        "https://www.microhealingcenter.com/"
+      ],
+      "website": "https://www.microhealingcenter.com/",
+      "website_host": "microhealingcenter.com"
+    },
+    {
+      "description": "Runs a mental health clinic with a focus on veterans and first responders. It offers magnetic stimulation, ketamine infusion, hyperbaric oxygen and psychotherapy.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Greenwood Village",
+      "id": "mind-spa",
+      "name": "Mind Spa",
+      "sector": "Health care",
+      "sources": [
+        "https://mindspadenver.com"
+      ],
+      "website": "https://mindspadenver.com",
+      "website_host": "mindspadenver.com"
+    },
+    {
+      "description": "Makes a consumer app. The app turns text and images into edited AI-generated videos.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "founded_year": 2024,
+      "hq_city": "Denver",
+      "id": "nim",
+      "name": "Nim",
+      "sector": "Media and entertainment",
+      "sources": [
+        "https://nim.video/"
+      ],
+      "website": "https://nim.video/",
+      "website_host": "nim.video"
+    },
+    {
+      "description": "Builds AI apps on Palantir software. Large enterprise and government customers use them.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Denver",
+      "id": "northslope",
+      "name": "Northslope",
+      "sector": "AI and data",
+      "sources": [
+        "https://northslope.com/"
+      ],
+      "website": "https://northslope.com",
+      "website_host": "northslope.com"
+    },
+    {
+      "description": "Provides software to fund, buy equipment for and run distributed solar projects. It serves financiers and solar companies in emerging markets.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "hq_city": "Boulder",
+      "id": "odyssey-energy-solutions",
+      "name": "Odyssey Energy Solutions",
+      "sector": "Energy and climate",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/investment-and-asset-management-platform-odyssey-acquires-ferntech-301379003.html",
+        "https://odysseyenergysolutions.com"
+      ],
+      "website": "https://odysseyenergysolutions.com",
+      "website_host": "odysseyenergysolutions.com"
+    },
+    {
+      "description": "Develops a smart dresser for households. The dresser folds and stores clean laundry on its own.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Greeley",
+      "id": "origami-motion",
+      "name": "Origami Motion",
+      "sector": "Hardware and robotics",
+      "sources": [
+        "https://origamimotion.com/"
+      ],
+      "website": "https://origamimotion.com/",
+      "website_host": "origamimotion.com"
+    },
+    {
+      "description": "Builds fleet software and robots that automate ground operations at airports. Baggage and cargo movement is one example.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Erie",
+      "id": "pattern-labs",
+      "name": "Pattern Labs",
+      "sector": "Logistics and mobility",
+      "sources": [
+        "https://patternlabs.ai"
+      ],
+      "website": "https://patternlabs.ai",
+      "website_host": "patternlabs.ai"
+    },
+    {
+      "description": "Sells whole bean and ready-to-drink coffee infused with functional mushroom extracts. Health-minded coffee drinkers buy it.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "founded_year": 2020,
+      "hq_city": "Boulder",
+      "id": "peak-state-coffee",
+      "name": "Peak State Coffee",
+      "sector": "Food and beverage",
+      "sources": [
+        "https://peakstatecoffee.com"
+      ],
+      "website": "https://peakstatecoffee.com",
+      "website_host": "peakstatecoffee.com"
+    },
+    {
+      "description": "Builds energy-efficient custom homes and accessory dwellings from parts made off site. They are for homeowners and builders in the West.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Grand Junction",
+      "id": "phoenix-haus",
+      "name": "Phoenix Haus",
+      "sector": "Real estate and construction",
+      "sources": [
+        "https://www.phoenixhaus.com/contact",
+        "https://www.phoenixhaus.com/"
+      ],
+      "website": "https://www.phoenixhaus.com/",
+      "website_host": "phoenixhaus.com"
+    },
+    {
+      "description": "Grows microalgae to make a cement replacement. Concrete producers blend it into their mix.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Longmont",
+      "id": "prometheus-materials",
+      "name": "Prometheus Materials",
+      "sector": "Materials and manufacturing",
+      "sources": [
+        "https://prometheusmaterials.com/"
+      ],
+      "website": "https://prometheusmaterials.com/",
+      "website_host": "prometheusmaterials.com"
+    },
+    {
+      "description": "Provides software for law firms to order and track service of legal documents. The software works through a network of process servers.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "founded_year": 2017,
+      "hq_city": "Denver",
+      "id": "proof",
+      "name": "Proof",
+      "sector": "Software",
+      "sources": [
+        "https://www.proofserve.com/about",
+        "https://proofserve.com"
+      ],
+      "website": "https://www.proofserve.com",
+      "website_host": "proofserve.com"
+    },
+    {
+      "description": "Builds trapped-ion quantum computers and the software to program them. Research and commercial customers use them.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "founded_year": 2021,
+      "hq_city": "Broomfield",
+      "id": "quantinuum",
+      "name": "Quantinuum",
+      "sector": "Quantum and photonics",
+      "sources": [
+        "https://www.quantinuum.com/press-releases/introducing-quantinuum"
+      ],
+      "website": "https://www.quantinuum.com",
+      "website_host": "quantinuum.com"
+    },
+    {
+      "description": "Makes genetic tests that identify and measure Salmonella strains. Food producers use them to track safety in their plants.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Denver",
+      "id": "quantipath",
+      "name": "QuantiPath",
+      "sector": "Life sciences",
+      "sources": [
+        "https://quantipath.bio",
+        "https://www.prnewswire.com/news-releases/food-supply-security-becomes-quantipath-under-bold-rebrand-302504957.html"
+      ],
+      "website": "https://www.quantipath.bio",
+      "website_host": "quantipath.bio"
+    },
+    {
+      "description": "Runs a software platform that lets homeowners sell their homes. It uses a flat-fee agent model instead of traditional listing commissions.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "founded_year": 2024,
+      "hq_city": "Boulder",
+      "id": "ridley",
+      "name": "Ridley",
+      "sector": "Real estate and construction",
+      "sources": [
+        "https://getridley.com/"
+      ],
+      "website": "https://getridley.com",
+      "website_host": "getridley.com"
+    },
+    {
+      "description": "Hosts retreats, sound events and integration sessions in Crested Butte.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Crested Butte",
+      "id": "safe-space-colorado",
+      "name": "Safe Space Colorado",
+      "sector": "Health care",
+      "sources": [
+        "https://www.safespacecolorado.org/about",
+        "https://www.safespacecolorado.org/"
+      ],
+      "website": "https://www.safespacecolorado.org/",
+      "website_host": "safespacecolorado.org"
+    },
+    {
+      "description": "Sells billing software that handles metering, pricing and feature access. It is for software companies and their product teams.",
+      "edition_groups": [
+        "Community Picks",
+        "Overall",
+        "Startup"
+      ],
+      "hq_city": "Boulder",
+      "id": "schematic",
+      "name": "Schematic",
+      "sector": "Software",
+      "sources": [
+        "https://schematichq.com/privacy"
+      ],
+      "website": "https://schematichq.com",
+      "website_host": "schematichq.com"
+    },
+    {
+      "description": "Sells point-of-sale, payments and inventory software. It is built just for liquor stores.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "hq_city": "Denver",
+      "id": "scotch",
+      "name": "Scotch",
+      "sector": "Software",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/scotch-raises-20m-series-a-to-modernize-liquor-stores-surpasses-1b-in-payment-volume-302790781.html",
+        "https://www.scotchpos.com/"
+      ],
+      "website": "https://www.scotchpos.com/",
+      "website_host": "scotchpos.com"
+    },
+    {
+      "description": "Sells novelty underwear, apparel and accessories. Shoppers buy direct, online and in a few stores.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Denver",
+      "id": "shinesty",
+      "name": "Shinesty",
+      "sector": "Consumer and retail",
+      "sources": [
+        "https://shinesty.com"
+      ],
+      "website": "https://shinesty.com",
+      "website_host": "shinesty.com"
+    },
+    {
+      "description": "Offers a private app and trained human supporters. They are for people who want to work through personal and emotional concerns.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Boulder",
+      "id": "sholder",
+      "name": "Sholder",
+      "sector": "Health care",
+      "sources": [
+        "https://sholder.com/terms/"
+      ],
+      "website": "https://sholder.com",
+      "website_host": "sholder.com"
+    },
+    {
+      "description": "Designs and builds satellites, spacecraft, reusable spaceplanes and propulsion systems. They are for national security, civil and commercial customers.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "hq_city": "Louisville",
+      "id": "sierra-space",
+      "name": "Sierra Space",
+      "sector": "Space and aerospace",
+      "sources": [
+        "https://www.prnewswire.com/news-releases/sierra-space-awarded-798-million-missile-defense-contract-in-support-of-golden-dome-for-america-302824258.html"
+      ],
+      "website": "https://www.sierraspace.com",
+      "website_host": "sierraspace.com"
+    },
+    {
+      "description": "Runs a growth agency for small businesses. It builds websites, search visibility and data tracking systems.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Westminster",
+      "id": "sigdig",
+      "name": "SigDig",
+      "sector": "Software",
+      "sources": [
+        "https://sigdig.com/about/"
+      ],
+      "website": "https://sigdig.com",
+      "website_host": "sigdig.com"
+    },
+    {
+      "description": "Makes camping tents with a clear roof for stargazing.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Buena Vista",
+      "id": "sky-view-tents",
+      "name": "Sky View Tents",
+      "sector": "Consumer and retail",
+      "sources": [
+        "https://skyviewtents.com"
+      ],
+      "website": "https://skyviewtents.com",
+      "website_host": "skyviewtents.com"
+    },
+    {
+      "description": "Sells software and training tools for space domain awareness. Government and commercial satellite operators buy them.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "founded_year": 2017,
+      "hq_city": "Windsor",
+      "id": "slingshot-aerospace",
+      "name": "Slingshot Aerospace",
+      "sector": "Space and aerospace",
+      "sources": [
+        "https://www.slingshot.space/contact-sales",
+        "https://www.slingshot.space/about"
+      ],
+      "website": "https://www.slingshot.space/",
+      "website_host": "slingshot.space"
+    },
+    {
+      "description": "Sells software for sales and revenue teams. The software puts training, answers and guidance inside the tools those teams already use.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "founded_year": 2018,
+      "hq_city": "Denver",
+      "id": "spekit",
+      "name": "Spekit",
+      "sector": "Software",
+      "sources": [
+        "https://www.spekit.com/about",
+        "https://spekit.com/"
+      ],
+      "website": "https://www.spekit.com/",
+      "website_host": "spekit.com"
+    },
+    {
+      "description": "Builds and runs data centers. Cloud, technology and AI customers use them.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "hq_city": "Denver",
+      "id": "stack-infrastructure",
+      "name": "STACK Infrastructure",
+      "sector": "Cloud and infrastructure",
+      "sources": [
+        "https://www.stackinfra.com/about/contact/",
+        "https://stackinfra.com"
+      ],
+      "website": "https://www.stackinfra.com",
+      "website_host": "stackinfra.com"
+    },
+    {
+      "description": "Sells application security testing. Developers run it in their build pipelines to find and fix bugs.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "hq_city": "Denver",
+      "id": "stackhawk",
+      "name": "StackHawk",
+      "sector": "Cybersecurity",
+      "sources": [
+        "https://www.stackhawk.com/terms-of-service",
+        "https://www.stackhawk.com/contact-us/"
+      ],
+      "website": "https://www.stackhawk.com",
+      "website_host": "stackhawk.com"
+    },
+    {
+      "description": "Provides a networking and onboarding platform. Trade professionals and contractors use it to connect and manage compliance.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Arvada",
+      "id": "sublynk",
+      "name": "Sublynk",
+      "sector": "Software",
+      "sources": [
+        "https://www.sublynk.com/about/",
+        "https://www.sublynk.com/contact/"
+      ],
+      "website": "https://www.sublynk.com/",
+      "website_host": "sublynk.com"
+    },
+    {
+      "description": "Makes and publishes video games for players on consoles and PC. Its games include a cozy life-sim adventure.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Boulder",
+      "id": "sunblink",
+      "name": "Sunblink",
+      "sector": "Media and entertainment",
+      "sources": [
+        "https://www.sunblink.com/privacy-policy-hellokittyislandadventure",
+        "https://www.sunblink.com/tos",
+        "https://www.sunblink.com/"
+      ],
+      "website": "https://www.sunblink.com/",
+      "website_host": "sunblink.com"
+    },
+    {
+      "description": "Sells subscription lawn and garden care plans. Homeowners receive seasonal treatments matched to their soil.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "hq_city": "Boulder",
+      "id": "sunday",
+      "name": "Sunday",
+      "sector": "Consumer and retail",
+      "sources": [
+        "https://getsunday.com/"
+      ],
+      "website": "https://getsunday.com/",
+      "website_host": "getsunday.com"
+    },
+    {
+      "description": "Sells solar thermal heating systems for food, water, air and living spaces. They are for off-grid users.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Denver",
+      "id": "sunforged-solutions",
+      "name": "Sunforged Solutions",
+      "sector": "Energy and climate",
+      "sources": [
+        "https://sunforgedsolutions.com"
+      ],
+      "website": "https://sunforgedsolutions.com",
+      "website_host": "sunforgedsolutions.com"
+    },
+    {
+      "description": "Offers massage, skin care, body sculpting and hair services. The recovery and wellness studio is in the Vail Valley.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Edwards",
+      "id": "sunsational-wellness",
+      "name": "Sunsational Wellness",
+      "sector": "Consumer and retail",
+      "sources": [
+        "https://sunsationalwellness.com"
+      ],
+      "website": "https://sunsationalwellness.com",
+      "website_host": "sunsationalwellness.com"
+    },
+    {
+      "description": "Analyzes, benchmarks and certifies contracts as data. Software buyers and sellers use it to speed up deal reviews.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "hq_city": "Centennial",
+      "id": "termscout",
+      "name": "TermScout",
+      "sector": "Software",
+      "sources": [
+        "https://www.termscout.com/about"
+      ],
+      "website": "https://www.termscout.com/",
+      "website_host": "termscout.com"
+    },
+    {
+      "description": "Offers kidney-focused nutrition counseling, courses and guides. They are for people managing chronic kidney disease.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Colorado Springs",
+      "id": "the-ckd-dietitian",
+      "name": "The CKD Dietitian",
+      "sector": "Health care",
+      "sources": [
+        "https://theckddietitian.com"
+      ],
+      "website": "https://theckddietitian.com",
+      "website_host": "theckddietitian.com"
+    },
+    {
+      "description": "Teaches mindfulness and breathing skills to children. Its programs are school classes, camps and kids yoga parties.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Crested Butte",
+      "id": "the-mindful-toolbox",
+      "name": "The Mindful Toolbox",
+      "sector": "Education",
+      "sources": [
+        "https://www.themindfultoolbox.org/about",
+        "https://www.themindfultoolbox.org/"
+      ],
+      "website": "https://www.themindfultoolbox.org/",
+      "website_host": "themindfultoolbox.org"
+    },
+    {
+      "description": "Runs a sensory-friendly community center. It is for families with neurodivergent and disabled children.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Parker",
+      "id": "the-third-place-for-kids",
+      "name": "The Third Place for Kids",
+      "sector": "Nonprofit and community",
+      "sources": [
+        "https://thethirdplaceforkids.org"
+      ],
+      "website": "https://thethirdplaceforkids.org",
+      "website_host": "thethirdplaceforkids.org"
+    },
+    {
+      "description": "Provides leave management software. HR teams use it to run employee leave and accommodations.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "hq_city": "Denver",
+      "id": "tilt",
+      "name": "Tilt",
+      "sector": "Software",
+      "sources": [
+        "https://hellotilt.com/tilt-in-the-news/",
+        "https://hellotilt.com/privacy-policy-2025/"
+      ],
+      "website": "https://hellotilt.com",
+      "website_host": "hellotilt.com"
+    },
+    {
+      "description": "Develops electrochemical processes for phosphate ore. Its processes turn the ore into purified phosphoric acid and cement materials, not landfilled waste.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "founded_year": 2022,
+      "hq_city": "Boulder",
+      "id": "travertine-technologies",
+      "name": "Travertine Technologies",
+      "sector": "Materials and manufacturing",
+      "sources": [
+        "https://travertinetech.com/about/",
+        "https://www.prweb.com/releases/travertine-selected-by-arianne-for-partnership-on-next-gen-phosphate-technology-302607632.html"
+      ],
+      "website": "https://travertinetech.com",
+      "website_host": "travertinetech.com"
+    },
+    {
+      "description": "Builds spacecraft and autonomy software. Defense customers use them to run and inspect assets in orbit.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "hq_city": "Centennial",
+      "id": "true-anomaly",
+      "name": "True Anomaly",
+      "sector": "Space and aerospace",
+      "sources": [
+        "https://www.trueanomaly.space/newsroom/true-anomaly-announces-significant-expansion-into-california-with-long-beach-campus"
+      ],
+      "website": "https://www.trueanomaly.space",
+      "website_host": "trueanomaly.space"
+    },
+    {
+      "description": "Provides returns processing software and services. Brands and logistics providers use them to handle returned goods.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Denver",
+      "id": "two-boxes",
+      "name": "Two Boxes",
+      "sector": "Logistics and mobility",
+      "sources": [
+        "https://www.twoboxes.com/privacy-policy",
+        "https://www.twoboxes.com/about"
+      ],
+      "website": "https://www.twoboxes.com",
+      "website_host": "twoboxes.com"
+    },
+    {
+      "description": "Makes thin switchable tinting films that darken on demand. They are for smart eyewear and building glass.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "founded_year": 2020,
+      "hq_city": "Boulder",
+      "id": "tynt-technologies",
+      "name": "Tynt Technologies",
+      "sector": "Materials and manufacturing",
+      "sources": [
+        "https://www.tynt.io/about",
+        "https://www.tynt.io/"
+      ],
+      "website": "https://www.tynt.io/",
+      "website_host": "tynt.io"
+    },
+    {
+      "description": "Designs and sells lightweight meditation seats and benches. Each one supports the hips and back.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Boulder",
+      "id": "ungloo",
+      "name": "Ungloo",
+      "sector": "Consumer and retail",
+      "sources": [
+        "https://ungloo.com/pages/our-story",
+        "https://ungloo.com"
+      ],
+      "website": "https://ungloo.com",
+      "website_host": "ungloo.com"
+    },
+    {
+      "description": "Provides a compliance calendar and AI assistant. Small water and wastewater utilities use them to manage permits, reports and lab samples.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Glenwood Springs",
+      "id": "upstream-ai",
+      "name": "Upstream AI",
+      "sector": "Software",
+      "sources": [
+        "https://getupstream.ai/about"
+      ],
+      "website": "https://getupstream.ai",
+      "website_host": "getupstream.ai"
+    },
+    {
+      "description": "Owns and runs music venues, amphitheaters, restaurants and bars. They are for live entertainment audiences.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "founded_year": 2017,
+      "hq_city": "Colorado Springs",
+      "id": "venu-holding",
+      "name": "Venu Holding",
+      "sector": "Travel, hospitality and events",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1770501/000149315226014137/form10-k.htm"
+      ],
+      "website": "https://venu.live",
+      "website_host": "venu.live"
+    },
+    {
+      "description": "Delivers virtual collaborative behavioral health care. Primary care practices use it. Health coaches and psychiatrists provide the care.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Denver",
+      "id": "vibecare",
+      "name": "VIBEcare",
+      "sector": "Health care",
+      "sources": [
+        "https://www.vibecare.org/"
+      ],
+      "website": "https://www.vibecare.org/",
+      "website_host": "vibecare.org"
+    },
+    {
+      "description": "Makes performance apparel and sensor-equipped clothing. It sells them online and through its own stores.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Pagosa Springs",
+      "id": "voormi",
+      "name": "Voormi",
+      "sector": "Consumer and retail",
+      "sources": [
+        "https://voormi.com/"
+      ],
+      "website": "https://voormi.com",
+      "website_host": "voormi.com"
+    },
+    {
+      "description": "Provides space systems and defense technology. It also develops space stations. Government and commercial customers use its work.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "founded_year": 2019,
+      "hq_city": "Denver",
+      "id": "voyager-technologies",
+      "name": "Voyager Technologies",
+      "sector": "Space and aerospace",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1788060/000162828026016543/voyg-20251231.htm",
+        "https://voyagertechnologies.com/"
+      ],
+      "website": "https://voyagertechnologies.com/",
+      "website_host": "voyagertechnologies.com"
+    },
+    {
+      "description": "Advises businesses on AI strategy and builds custom AI tools for them. It also trains their staff to use the tools.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Denver",
+      "id": "wyecliff",
+      "name": "Wyecliff",
+      "sector": "Software",
+      "sources": [
+        "https://wyecliff.ai/privacy/",
+        "https://wyecliff.ai/about/"
+      ],
+      "website": "https://wyecliff.ai",
+      "website_host": "wyecliff.ai"
+    },
+    {
+      "description": "Develops laser-driven inertial fusion to make clean power. It also develops lasers for defense uses.",
+      "edition_groups": [
+        "Overall"
+      ],
+      "founded_year": 2022,
+      "hq_city": "Denver",
+      "id": "xcimer-energy",
+      "name": "Xcimer Energy",
+      "sector": "Energy and climate",
+      "sources": [
+        "https://xcimer.energy/faq/",
+        "https://xcimer.energy/"
+      ],
+      "website": "https://xcimer.energy/",
+      "website_host": "xcimer.energy"
+    },
+    {
+      "description": "Makes identity and access management software. IT teams use it to automate access requests and approvals for staff.",
+      "edition_groups": [
+        "Startup"
+      ],
+      "hq_city": "Denver",
+      "id": "yeshid",
+      "name": "YeshID",
+      "sector": "Cybersecurity",
+      "sources": [
+        "https://www.yeshid.com/privacy",
+        "https://www.yeshid.com/about"
+      ],
+      "website": "https://yeshid.com",
+      "website_host": "yeshid.com"
+    },
+    {
+      "description": "Makes a biochar-based cement replacement. Concrete producers use it to cut emissions and store carbon in concrete.",
+      "edition_groups": [
+        "Community Picks"
+      ],
+      "hq_city": "Golden",
+      "id": "zerotwelve",
+      "name": "ZeroTwelve",
+      "sector": "Materials and manufacturing",
+      "sources": [
+        "https://zerotwelve.com/"
+      ],
+      "website": "https://zerotwelve.com/",
+      "website_host": "zerotwelve.com"
+    }
+  ],
+  "dataset": "colorado-startup-leaderboard",
+  "editions": [
+    {
+      "entries": [
+        {
+          "company": "agile-space-industries",
+          "group": "Overall"
+        },
+        {
+          "company": "ambrosia-biosciences",
+          "group": "Overall"
+        },
+        {
+          "company": "azuca",
+          "group": "Overall"
+        },
+        {
+          "company": "biota",
+          "group": "Overall"
+        },
+        {
+          "company": "boodlebox",
+          "group": "Overall"
+        },
+        {
+          "company": "cislunar-industries",
+          "group": "Overall"
+        },
+        {
+          "company": "credible-data",
+          "group": "Overall"
+        },
+        {
+          "company": "crusoe",
+          "group": "Overall"
+        },
+        {
+          "company": "demand-ai-group",
+          "group": "Overall"
+        },
+        {
+          "company": "electra",
+          "group": "Overall"
+        },
+        {
+          "company": "engine",
+          "group": "Overall"
+        },
+        {
+          "company": "enveda",
+          "group": "Overall"
+        },
+        {
+          "company": "fusionauth",
+          "group": "Overall"
+        },
+        {
+          "company": "kestrel-labs",
+          "group": "Overall"
+        },
+        {
+          "company": "koloma",
+          "group": "Overall"
+        },
+        {
+          "company": "lunar-outpost",
+          "group": "Overall"
+        },
+        {
+          "company": "luxonis",
+          "group": "Overall"
+        },
+        {
+          "company": "magicschool",
+          "group": "Overall"
+        },
+        {
+          "company": "odyssey-energy-solutions",
+          "group": "Overall"
+        },
+        {
+          "company": "proof",
+          "group": "Overall"
+        },
+        {
+          "company": "quantinuum",
+          "group": "Overall"
+        },
+        {
+          "company": "schematic",
+          "group": "Overall"
+        },
+        {
+          "company": "scotch",
+          "group": "Overall"
+        },
+        {
+          "company": "sierra-space",
+          "group": "Overall"
+        },
+        {
+          "company": "slingshot-aerospace",
+          "group": "Overall"
+        },
+        {
+          "company": "spekit",
+          "group": "Overall"
+        },
+        {
+          "company": "stack-infrastructure",
+          "group": "Overall"
+        },
+        {
+          "company": "stackhawk",
+          "group": "Overall"
+        },
+        {
+          "company": "sunday",
+          "group": "Overall"
+        },
+        {
+          "company": "termscout",
+          "group": "Overall"
+        },
+        {
+          "company": "tilt",
+          "group": "Overall"
+        },
+        {
+          "company": "true-anomaly",
+          "group": "Overall"
+        },
+        {
+          "company": "venu-holding",
+          "group": "Overall"
+        },
+        {
+          "company": "voyager-technologies",
+          "group": "Overall"
+        },
+        {
+          "company": "xcimer-energy",
+          "group": "Overall"
+        },
+        {
+          "company": "alta-resource-technologies",
+          "group": "Startup"
+        },
+        {
+          "company": "antelope-recovery",
+          "group": "Startup"
+        },
+        {
+          "company": "atlas-traffic-technologies",
+          "group": "Startup"
+        },
+        {
+          "company": "biota",
+          "group": "Startup"
+        },
+        {
+          "company": "boodlebox",
+          "group": "Startup"
+        },
+        {
+          "company": "citra",
+          "group": "Startup"
+        },
+        {
+          "company": "credible-data",
+          "group": "Startup"
+        },
+        {
+          "company": "credo-health",
+          "group": "Startup"
+        },
+        {
+          "company": "dakota",
+          "group": "Startup"
+        },
+        {
+          "company": "dapple-security",
+          "group": "Startup"
+        },
+        {
+          "company": "deduction",
+          "group": "Startup"
+        },
+        {
+          "company": "demand-ai-group",
+          "group": "Startup"
+        },
+        {
+          "company": "deterrence",
+          "group": "Startup"
+        },
+        {
+          "company": "doowii",
+          "group": "Startup"
+        },
+        {
+          "company": "gravity",
+          "group": "Startup"
+        },
+        {
+          "company": "great-sky",
+          "group": "Startup"
+        },
+        {
+          "company": "hapware",
+          "group": "Startup"
+        },
+        {
+          "company": "invi-mindhealth",
+          "group": "Startup"
+        },
+        {
+          "company": "kai-health",
+          "group": "Startup"
+        },
+        {
+          "company": "kestrel-labs",
+          "group": "Startup"
+        },
+        {
+          "company": "lasa-health",
+          "group": "Startup"
+        },
+        {
+          "company": "lux-aeterna",
+          "group": "Startup"
+        },
+        {
+          "company": "mesa-quantum",
+          "group": "Startup"
+        },
+        {
+          "company": "nim",
+          "group": "Startup"
+        },
+        {
+          "company": "northslope",
+          "group": "Startup"
+        },
+        {
+          "company": "quantipath",
+          "group": "Startup"
+        },
+        {
+          "company": "ridley",
+          "group": "Startup"
+        },
+        {
+          "company": "schematic",
+          "group": "Startup"
+        },
+        {
+          "company": "travertine-technologies",
+          "group": "Startup"
+        },
+        {
+          "company": "two-boxes",
+          "group": "Startup"
+        },
+        {
+          "company": "yeshid",
+          "group": "Startup"
+        },
+        {
+          "company": "acudocx",
+          "group": "Community Picks"
+        },
+        {
+          "company": "althea",
+          "group": "Community Picks"
+        },
+        {
+          "company": "antelope-recovery",
+          "group": "Community Picks"
+        },
+        {
+          "company": "atemate",
+          "group": "Community Picks"
+        },
+        {
+          "company": "barn-owl-precision-agriculture",
+          "group": "Community Picks"
+        },
+        {
+          "company": "bishop-telemark",
+          "group": "Community Picks"
+        },
+        {
+          "company": "bluestaq",
+          "group": "Community Picks"
+        },
+        {
+          "company": "bright-wave",
+          "group": "Community Picks"
+        },
+        {
+          "company": "chi-3-optics",
+          "group": "Community Picks"
+        },
+        {
+          "company": "collage",
+          "group": "Community Picks"
+        },
+        {
+          "company": "daffodil",
+          "group": "Community Picks"
+        },
+        {
+          "company": "daita-dynamics",
+          "group": "Community Picks"
+        },
+        {
+          "company": "engine",
+          "group": "Community Picks"
+        },
+        {
+          "company": "exer-labs",
+          "group": "Community Picks"
+        },
+        {
+          "company": "exum-instruments",
+          "group": "Community Picks"
+        },
+        {
+          "company": "fabric",
+          "group": "Community Picks"
+        },
+        {
+          "company": "freedom-58-project",
+          "group": "Community Picks"
+        },
+        {
+          "company": "full-send",
+          "group": "Community Picks"
+        },
+        {
+          "company": "glade-optics",
+          "group": "Community Picks"
+        },
+        {
+          "company": "gloo",
+          "group": "Community Picks"
+        },
+        {
+          "company": "goodie-bag",
+          "group": "Community Picks"
+        },
+        {
+          "company": "gravity",
+          "group": "Community Picks"
+        },
+        {
+          "company": "green-steel-environmental",
+          "group": "Community Picks"
+        },
+        {
+          "company": "halfdays",
+          "group": "Community Picks"
+        },
+        {
+          "company": "hapware",
+          "group": "Community Picks"
+        },
+        {
+          "company": "harvest-hosts",
+          "group": "Community Picks"
+        },
+        {
+          "company": "hit-ballz-golf-studios",
+          "group": "Community Picks"
+        },
+        {
+          "company": "intrace",
+          "group": "Community Picks"
+        },
+        {
+          "company": "kingpin-equipped",
+          "group": "Community Picks"
+        },
+        {
+          "company": "landingsite-ai",
+          "group": "Community Picks"
+        },
+        {
+          "company": "leyden-space",
+          "group": "Community Picks"
+        },
+        {
+          "company": "lighttable",
+          "group": "Community Picks"
+        },
+        {
+          "company": "lunar-outpost",
+          "group": "Community Picks"
+        },
+        {
+          "company": "metron-machining",
+          "group": "Community Picks"
+        },
+        {
+          "company": "micro-healing-center",
+          "group": "Community Picks"
+        },
+        {
+          "company": "mind-spa",
+          "group": "Community Picks"
+        },
+        {
+          "company": "origami-motion",
+          "group": "Community Picks"
+        },
+        {
+          "company": "pattern-labs",
+          "group": "Community Picks"
+        },
+        {
+          "company": "peak-state-coffee",
+          "group": "Community Picks"
+        },
+        {
+          "company": "phoenix-haus",
+          "group": "Community Picks"
+        },
+        {
+          "company": "prometheus-materials",
+          "group": "Community Picks"
+        },
+        {
+          "company": "safe-space-colorado",
+          "group": "Community Picks"
+        },
+        {
+          "company": "schematic",
+          "group": "Community Picks"
+        },
+        {
+          "company": "shinesty",
+          "group": "Community Picks"
+        },
+        {
+          "company": "sholder",
+          "group": "Community Picks"
+        },
+        {
+          "company": "sigdig",
+          "group": "Community Picks"
+        },
+        {
+          "company": "sky-view-tents",
+          "group": "Community Picks"
+        },
+        {
+          "company": "sublynk",
+          "group": "Community Picks"
+        },
+        {
+          "company": "sunblink",
+          "group": "Community Picks"
+        },
+        {
+          "company": "sunforged-solutions",
+          "group": "Community Picks"
+        },
+        {
+          "company": "sunsational-wellness",
+          "group": "Community Picks"
+        },
+        {
+          "company": "the-ckd-dietitian",
+          "group": "Community Picks"
+        },
+        {
+          "company": "the-mindful-toolbox",
+          "group": "Community Picks"
+        },
+        {
+          "company": "the-third-place-for-kids",
+          "group": "Community Picks"
+        },
+        {
+          "company": "tynt-technologies",
+          "group": "Community Picks"
+        },
+        {
+          "company": "ungloo",
+          "group": "Community Picks"
+        },
+        {
+          "company": "upstream-ai",
+          "group": "Community Picks"
+        },
+        {
+          "company": "vibecare",
+          "group": "Community Picks"
+        },
+        {
+          "company": "voormi",
+          "group": "Community Picks"
+        },
+        {
+          "company": "wyecliff",
+          "group": "Community Picks"
+        },
+        {
+          "company": "zerotwelve",
+          "group": "Community Picks"
+        }
+      ],
+      "id": "2026-honorees",
+      "kind": "honorees",
+      "method": "The 2026 Honorees start from the companies on our 2026 boards. For each one, we read its first-party pages and press releases. We recorded its headquarters city, its sector, a one-line description we wrote, and its founding year when a source states it. Every company links to the pages we used. A company is listed when a source shows a Colorado headquarters or a Colorado office; when the headquarters is elsewhere, the table names that city and state. We left out investment firms, university programs and companies we could not verify. This edition uses no outside ranking data. To correct a listing, open an issue or pull request in Colorado-Startups/startup-leaderboard.",
+      "published": "2026-10-18",
+      "summary": "The companies on the 2026 Overall, Startup and Community Picks boards that Colorado Startups could verify from public sources. This edition is unranked and lists companies A to Z.",
+      "title": "2026 Honorees"
+    }
+  ],
+  "fan_favorites": {
+    "criteria": [
+      {
+        "id": "product_innovation",
+        "label": "Product Innovation & Craft",
+        "weight": 0.2
+      },
+      {
+        "id": "customer_traction",
+        "label": "Customer Love & Traction",
+        "weight": 0.2
+      },
+      {
+        "id": "founder_grit",
+        "label": "Founder Grit & Leadership",
+        "weight": 0.15
+      },
+      {
+        "id": "colorado_impact",
+        "label": "Colorado Community Impact",
+        "weight": 0.15
+      },
+      {
+        "id": "team_culture",
+        "label": "Team Culture & Workplace",
+        "weight": 0.1
+      },
+      {
+        "id": "market_ambition",
+        "label": "Category & Market Ambition",
+        "weight": 0.1
+      },
+      {
+        "id": "momentum",
+        "label": "Momentum & Velocity",
+        "weight": 0.1
+      }
+    ],
+    "edition": "2026-honorees",
+    "entries": [],
+    "min_ratings": 10,
+    "status": "collecting"
+  },
+  "latest_edition": "2026-honorees",
+  "latest_edition_status": "unranked honorees",
+  "notes": {
+    "harvest-hosts": "Acquisition announced 2026-09-30."
+  },
+  "publisher": "Colorado Startups",
+  "schema_version": 1,
+  "tracks": [
+    {
+      "eligibility": {
+        "headquarters_or_office": "Colorado",
+        "tiers": [
+          "Startup",
+          "Growth"
+        ]
+      },
+      "id": "revenue-growth",
+      "intake": {
+        "opens_month": "March",
+        "reveal_month": "early April",
+        "submission_type": "private"
+      },
+      "kind": "verified-growth",
+      "metric": "3-year verified revenue growth percentage",
+      "name": "Revenue Growth",
+      "publication": {
+        "growth_percentage_display": "exact",
+        "raw_financials_retention": "purged 90 days post-publish",
+        "revenue_display": "range_only"
+      },
+      "ranking_direction": "descending",
+      "verification": {
+        "accepted_methods": [
+          "audited financials",
+          "accountant attestation",
+          "first-party financial records"
+        ],
+        "required": true
+      }
+    },
+    {
+      "eligibility": {
+        "headquarters_or_office": "Colorado",
+        "tiers": [
+          "Startup",
+          "Growth"
+        ]
+      },
+      "id": "funding-growth",
+      "intake": {
+        "opens_month": "March",
+        "reveal_month": "early April",
+        "submission_type": "private"
+      },
+      "kind": "verified-growth",
+      "metric": "3-year verified funding growth percentage and total",
+      "name": "Funding Growth",
+      "publication": {
+        "funding_total_display": "exact_when_verified",
+        "growth_percentage_display": "exact",
+        "raw_financials_retention": "purged 90 days post-publish"
+      },
+      "ranking_direction": "descending",
+      "verification": {
+        "accepted_methods": [
+          "SEC Form D",
+          "company press release",
+          "investor or company attestation"
+        ],
+        "required": true
+      }
+    },
+    {
+      "criteria": [
+        {
+          "id": "product_innovation",
+          "label": "Product Innovation & Craft",
+          "weight": 0.2
+        },
+        {
+          "id": "customer_traction",
+          "label": "Customer Love & Traction",
+          "weight": 0.2
+        },
+        {
+          "id": "founder_grit",
+          "label": "Founder Grit & Leadership",
+          "weight": 0.15
+        },
+        {
+          "id": "colorado_impact",
+          "label": "Colorado Community Impact",
+          "weight": 0.15
+        },
+        {
+          "id": "team_culture",
+          "label": "Team Culture & Workplace",
+          "weight": 0.1
+        },
+        {
+          "id": "market_ambition",
+          "label": "Category & Market Ambition",
+          "weight": 0.1
+        },
+        {
+          "id": "momentum",
+          "label": "Momentum & Velocity",
+          "weight": 0.1
+        }
+      ],
+      "eligibility": {
+        "headquarters_or_office": "Colorado",
+        "tiers": [
+          "Startup",
+          "Growth",
+          "Community"
+        ]
+      },
+      "id": "fan-favorites",
+      "kind": "community-rated",
+      "metric": "Bayesian weighted mean of verified community ratings",
+      "name": "Fan Favorites",
+      "ranking_direction": "descending",
+      "rating": {
+        "bayesian_smoothing": {
+          "C": "mean rating across all rated companies",
+          "R": "mean of the company's verified ratings",
+          "formula": "Score = (v/(v+10))*R + (10/(v+10))*C",
+          "m": 10,
+          "v": "verified rating count"
+        },
+        "minimum_verified_ratings": 10,
+        "scale_max": 5,
+        "scale_min": 1,
+        "verification": [
+          "Cloudflare Turnstile",
+          "1-click email verification"
+        ]
+      }
+    }
+  ]
+}

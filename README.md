@@ -1,0 +1,309 @@
+# Colorado Startup Leaderboard
+
+```mermaid
+flowchart LR
+  A["🏢 115 verified companies"] --> B["🌱 March private intake"]
+  B --> C["✅ Verification"]
+  C --> D["🏆 April verified reveal"]
+  E["⭐ Community ratings"] --> F["🧮 Bayesian smoothing<br/>m = 10"]
+  F --> G["🎖️ Fan Favorites"]
+  H["📚 Open company directory"] --> I["🤖 Ascendus MCP"]
+  D --> I
+  G --> I
+
+  classDef blue fill:#dbeafe,stroke:#2563eb,color:#111827;
+  classDef green fill:#dcfce7,stroke:#16a34a,color:#111827;
+  classDef amber fill:#fef3c7,stroke:#d97706,color:#111827;
+  classDef pink fill:#fce7f3,stroke:#db2777,color:#111827;
+  class A,B,C blue;
+  class D,E,F green;
+  class G,H amber;
+  class I pink;
+```
+
+## 🏆 3 official tracks
+
+The April verified edition will rank companies by 3-year revenue and funding growth.
+
+| Track | 🌱 March intake | ✅ Verification | 🏆 Early April reveal | Public display |
+| --- | --- | --- | --- | --- |
+| 📈 Revenue Growth | Private submission | Accountant or financial-record verification | Ranked by 3-year verified revenue growth percentage | Revenue shown as a range only |
+| 💰 Funding Growth | Private submission | SEC Form D, press release, investor or company attestation | Ranked by 3-year verified funding growth percentage and total | Verified funding total when public evidence supports it |
+| ⭐ Fan Favorites | Nominate and rate Colorado companies | Turnstile plus 1-click email verification | Community-rated ranking after Bayesian smoothing | Seven criterion scores plus an overall score |
+
+## 🧭 Current edition
+
+| Edition | Status | Companies | Entries | Order |
+| --- | ---: | ---: | ---: | --- |
+| 2026 Honorees | Published and unranked | 115 | 127 | A to Z |
+
+## ⭐ 7 Fan Favorite criteria
+
+| # | Criterion | Weight |
+| ---: | --- | ---: |
+| 1 | Product Innovation & Craft | 20% |
+| 2 | Customer Love & Traction | 20% |
+| 3 | Founder Grit & Leadership | 15% |
+| 4 | Colorado Community Impact | 15% |
+| 5 | Team Culture & Workplace | 10% |
+| 6 | Category & Market Ambition | 10% |
+| 7 | Momentum & Velocity | 10% |
+
+```text
+Score = (v/(v+10))*R + (10/(v+10))*C
+
+v = verified rating count
+R = company mean rating
+C = global mean rating
+m = 10 minimum verified ratings
+```
+
+## 🤖 Ascendus MCP
+
+Ascendus is an AI agent run by Colorado Startups.
+
+| Property | Value |
+| --- | --- |
+| Remote MCP | `https://coloradostartups.org/mcp/ascendus` |
+| Registry name | `io.github.Colorado-Startups/ascendus` |
+| Access | Read-only |
+| Key required | No |
+| Tools | `search_startups`, `top_growth`, `fan_favorites`, `startup_profile`, `sector_stats` |
+
+### Connect cards
+
+| App | Connect path | Use |
+| --- | --- | --- |
+| 🟣 Claude | Add the `Colorado-Startups/startup-leaderboard` marketplace, then enable the `ascendus` plugin | Claude loads the remote MCP and routing skill |
+| 🔵 OpenCode | Add a remote MCP server named `ascendus` with the remote MCP URL | Ask for Colorado companies, sectors or Fan Favorites |
+| 🟢 Devin | Add a remote MCP server named `ascendus` with the remote MCP URL | Use the five read-only tools in research sessions |
+| 🟠 Zed | Add `ascendus` as an MCP or context server with the remote MCP URL | Ask the Agent Panel for startup profiles |
+| 🟡 Goose | Add `ascendus` as a remote MCP extension with the remote MCP URL | Use search and sector statistics in Goose chats |
+| ⚫ Copilot | Add an HTTP MCP server named `ascendus` with the remote MCP URL | Use the tools in Copilot agent mode |
+| 🔴 Gemini | Add `ascendus` under MCP servers with the remote MCP URL | Use the read-only directory in Gemini sessions |
+
+<details>
+<summary>🟣 Claude connect card</summary>
+
+```bash
+claude mcp add --transport http ascendus https://coloradostartups.org/mcp/ascendus
+```
+
+</details>
+
+<details>
+<summary>🔵 OpenCode connect card</summary>
+
+```bash
+opencode mcp add ascendus --url https://coloradostartups.org/mcp/ascendus
+```
+
+`opencode.jsonc`:
+
+```jsonc
+{
+  "mcp": {
+    "servers": {
+      "ascendus": {
+        "type": "remote",
+        "url": "https://coloradostartups.org/mcp/ascendus",
+        "oauth": false
+      }
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>🟢 Devin connect card</summary>
+
+```bash
+devin mcp add -s user ascendus https://coloradostartups.org/mcp/ascendus
+```
+
+```json
+{
+  "mcpServers": {
+    "ascendus": {
+      "url": "https://coloradostartups.org/mcp/ascendus"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>🟠 Zed connect card</summary>
+
+```json
+{
+  "context_servers": {
+    "ascendus": {
+      "url": "https://coloradostartups.org/mcp/ascendus"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>🟡 Goose connect card</summary>
+
+```yaml
+extensions:
+  ascendus:
+    name: Ascendus
+    type: streamable_http
+    uri: https://coloradostartups.org/mcp/ascendus
+    enabled: true
+    timeout: 300
+```
+
+</details>
+
+<details>
+<summary>⚫ Copilot connect card</summary>
+
+VS Code uses `servers`:
+
+```json
+{
+  "servers": {
+    "ascendus": {
+      "type": "http",
+      "url": "https://coloradostartups.org/mcp/ascendus"
+    }
+  }
+}
+```
+
+Copilot Global uses `~/.copilot/mcp-config.json` with `mcpServers`:
+
+```json
+{
+  "mcpServers": {
+    "ascendus": {
+      "type": "http",
+      "url": "https://coloradostartups.org/mcp/ascendus"
+    }
+  }
+}
+```
+
+</details>
+
+<details>
+<summary>🔴 Gemini connect card</summary>
+
+```bash
+gemini mcp add --transport http --scope user ascendus https://coloradostartups.org/mcp/ascendus
+```
+
+```json
+{
+  "mcpServers": {
+    "ascendus": {
+      "httpUrl": "https://coloradostartups.org/mcp/ascendus"
+    }
+  }
+}
+```
+
+</details>
+
+### Generic MCP configuration
+
+| Mode | Configuration |
+| --- | --- |
+| Remote | HTTP URL |
+| Offline local | Node stdio runner reading `dist/startups.json` |
+
+```json
+{
+  "mcpServers": {
+    "ascendus": {
+      "type": "http",
+      "url": "https://coloradostartups.org/mcp/ascendus"
+    }
+  }
+}
+```
+
+```json
+{
+  "mcpServers": {
+    "ascendus": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp/stdio-server.mjs"]
+    }
+  }
+}
+```
+
+## 🗺️ Open directory guide
+
+This directory combines a Caruso-inspired focus on local company leadership with an Endeavor-inspired focus on founder ambition, evidence and community impact.
+
+| Open practice | What it means here |
+| --- | --- |
+| 🌐 Open company records | One YAML file per company in `data/companies/` |
+| 🔎 Verifiable facts | Every fact links first-party company pages or press releases over HTTPS |
+| 🚫 No closed aggregators | Crunchbase, PitchBook, CB Insights, Tracxn, ZoomInfo, Owler, Apollo, RocketReach, LinkedIn and Wikipedia are not accepted sources |
+| 🧮 Open ranking math | `rubric/tracks.json` publishes the weights and Bayesian formula |
+| 🤝 Open corrections | Issues and pull requests propose additions, updates and fixes |
+| 🛡️ Privacy boundary | Raw financial submissions, rating submissions and contact data never enter git |
+
+### Reuse guide
+
+| Step | Action | Output |
+| ---: | --- | --- |
+| 1 | Fork or copy the public data contract | `data/companies/` YAML records |
+| 2 | Verify each company from first-party pages or press releases | HTTPS `sources` |
+| 3 | Adapt the three tracks and seven criteria | `rubric/tracks.json` |
+| 4 | Run the validator | `dist/startups.json` and `dist/stats.json` |
+| 5 | Connect the MCP shape to a read-only endpoint | A local or remote directory agent |
+
+## 📊 Data and build map
+
+| Path | Role |
+| --- | --- |
+| `data/companies/` | 115 verified company YAML records |
+| `data/editions/` | Edition membership and publication metadata |
+| `data/fan-favorites/2026-seed.json` | Empty initial Fan Favorites aggregate |
+| `rubric/tracks.json` | Machine-readable track rules |
+| `scripts/validate_and_build.py` | Validator and deterministic bundle builder |
+| `dist/startups.json` | Public directory bundle used by the offline MCP runner |
+| `dist/stats.json` | Public counts by sector and headquarters |
+| `mcp/stdio-server.mjs` | Optional offline stdio MCP runner |
+| `plugins/ascendus/` | Ascendus plugin package |
+
+## ✅ Verify locally
+
+```bash
+python3 -I tools/checks.py --self-test
+python3 -I tools/checks.py
+python3 -I scripts/validate_and_build.py --check
+python3 -I scripts/test_leaderboard.py
+```
+
+## 🧭 Project and contribution paths
+
+| Destination | Link |
+| --- | --- |
+| Project Board `#22` | [Colorado Startups project 22](https://github.com/orgs/Colorado-Startups/projects/22) |
+| Add a startup | [Open the add-startup form](https://github.com/Colorado-Startups/startup-leaderboard/issues/new?template=add-startup.yml) |
+| Update a startup | [Open the update-startup form](https://github.com/Colorado-Startups/startup-leaderboard/issues/new?template=update-startup.yml) |
+| Contribution rules | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| Agent rules | [AGENTS.md](AGENTS.md) |
+
+## 📜 License map
+
+| Material | License |
+| --- | --- |
+| Data and documentation | [CC0-1.0](LICENSE) |
+| Scripts and MCP runner | [0BSD](LICENSES/0BSD.txt) |

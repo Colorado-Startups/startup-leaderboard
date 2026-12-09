@@ -1,0 +1,8 @@
+id: credo-health
+name: "Credo Health"
+website: "https://credohealth.com"
+hq_city: "Denver"
+sector: "Health care"
+description: "Sells software that uses medical record data. It helps physician groups and health plans with value-based care."
+sources:
+  - "https://credohealth.com"

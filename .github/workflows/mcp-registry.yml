@@ -1,0 +1,137 @@
+name: mcp-registry
+
+# Publishes Ascendus to the MCP Registry when server.json changes on main, or by manual dispatch. Ascendus is an AI agent run by Colorado Startups.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["server.json"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-registry-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: mcp-registry
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.4
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Validate repository data
+        run: |
+          python3 -I tools/checks.py
+          python3 -I scripts/validate_and_build.py --check
+          python3 -I scripts/test_leaderboard.py
+
+      - name: Validate registry metadata
+        run: |
+          python3 - <<'PY'
+          import json
+          doc = json.load(open('server.json', encoding='utf-8'))
+          assert doc['name'] == 'io.github.Colorado-Startups/ascendus'
+          assert doc['version']
+          assert len(doc['description']) <= 100
+          assert doc['remotes'][0]['type'] == 'streamable-http'
+          assert doc['remotes'][0]['url'] == 'https://coloradostartups.org/mcp/ascendus'
+          print('server.json: clean')
+          PY
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Authenticate to MCP Registry
+        if: github.ref == 'refs/heads/main'
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish server to MCP Registry
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          response_file="ascendus-probe-response.json"
+          trap 'rm -f "$response_file"' EXIT
+          status="$(curl --location --max-time 15 --silent --show-error \
+            -X POST \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/json, text/event-stream" \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci-probe","version":"1.0.0"}}}' \
+            --output "$response_file" \
+            --write-out '%{http_code}' \
+            https://coloradostartups.org/mcp/ascendus || true)"
+          echo "Ascendus endpoint status: HTTP $status"
+          if [ "$status" != "200" ]; then
+            echo "Live endpoint is not ready; skipping MCP Registry publish."
+            exit 0
+          fi
+          if python3 - <<'PY'
+          import json
+          import sys
+
+          raw = open("ascendus-probe-response.json", encoding="utf-8").read()
+
+          def valid_message(message):
+              return (
+                  isinstance(message, dict)
+                  and message.get("jsonrpc") == "2.0"
+                  and message.get("id") == 1
+                  and isinstance(message.get("result"), dict)
+              )
+
+          def candidates(text):
+              try:
+                  yield json.loads(text)
+              except ValueError:
+                  pass
+              for line in text.splitlines():
+                  if not line.startswith("data:"):
+                      continue
+                  payload = line[5:].strip()
+                  if not payload:
+                      continue
+                  try:
+                      yield json.loads(payload)
+                  except ValueError:
+                      pass
+
+          if any(valid_message(message) for message in candidates(raw)):
+              print("Ascendus endpoint returned an initialize JSON-RPC result.")
+          else:
+              print("Ascendus endpoint did not return an initialize JSON-RPC result.")
+              sys.exit(1)
+          PY
+          then
+            echo "MCP initialize probe passed."
+          else
+            echo "MCP initialize probe failed; skipping MCP Registry publish."
+            exit 0
+          fi
+          ./mcp-publisher publish

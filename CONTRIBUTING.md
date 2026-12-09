@@ -35,7 +35,7 @@ flowchart LR
 
 | Best | Accepted | Not accepted |
 | --- | --- | --- |
-| Company website or company press release | SEC Form D, government press release, recognized press-release distribution page | Closed aggregators, profile databases, social-network pages, encyclopedias |
+| Company website or company press release | Official SEC filings on `sec.gov`, including Form D and public company filings such as 10-K or S-1 for public Colorado honorees such as Venu Holding and Voyager Technologies; government press release; recognized press-release distribution page | Closed aggregators, profile databases, social-network pages, encyclopedias |
 
 ## Style
 

@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dataPath = process.env.ASCENDUS_DATA || path.resolve(here, '..', 'dist', 'startups.json');
+const supportedProtocolVersions = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const serverInfo = {
   name: 'ascendus',
   title: 'Ascendus by Colorado Startups',
@@ -256,8 +257,10 @@ function handle(message) {
   if (method === 'notifications/initialized' || method === 'notifications/cancelled') return;
   if (id === undefined) return;
   if (method === 'initialize') {
+    const requested = params && typeof params.protocolVersion === 'string' ? params.protocolVersion : '';
+    const protocolVersion = supportedProtocolVersions.includes(requested) ? requested : supportedProtocolVersions[0];
     send(id, {
-      protocolVersion: params && params.protocolVersion ? params.protocolVersion : '2025-06-18',
+      protocolVersion,
       capabilities: { tools: { listChanged: false } },
       serverInfo,
       instructions,

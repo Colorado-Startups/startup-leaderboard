@@ -24,4 +24,5 @@ jobs:
         python3 -I scripts/validate_and_build.py --check
         python3 -I scripts/test_leaderboard.py
         node --check mcp/stdio-server.mjs
+        node --test mcp/test-stdio.mjs
       standard: bash tools/secret_scan.sh

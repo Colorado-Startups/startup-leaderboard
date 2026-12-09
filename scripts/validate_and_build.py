@@ -211,8 +211,8 @@ def parse_notes_yaml(text, path):
 
 
 def normalized_host(url):
-    """A lowercase host without a leading www or trailing dot."""
-    host = urllib.parse.urlparse(url).netloc.lower().rstrip(".")
+    """A lowercase host without a port, leading www or trailing dot."""
+    host = (urllib.parse.urlparse(url).hostname or "").lower().rstrip(".")
     if host.startswith("www."):
         host = host[4:]
     return host
@@ -442,7 +442,11 @@ def read_data(root):
         data, errors = parse_edition_yaml(text, rel)
         findings += errors
         findings += validate_edition(data, rel, set(companies))
-        editions[data.get("id", name[:-5])] = data
+        edition_id = data.get("id", name[:-5])
+        if edition_id in editions:
+            findings.append(f"{rel}: duplicate edition id {edition_id!r}")
+        else:
+            editions[edition_id] = data
 
     notes_path = os.path.join(root, "data", "notes.yaml")
     notes_text = read_text(notes_path)
@@ -541,6 +545,14 @@ def validate_tree(root):
     return payload, stats, findings
 
 
+def validate_and_maybe_write(root, check_only):
+    """Validate first, and never overwrite dist when validation has findings."""
+    payload, stats, findings = validate_tree(root)
+    if check_only or not findings:
+        findings += write_or_check(root, payload, stats, check_only=check_only)
+    return payload, stats, findings
+
+
 def write_or_check(root, payload, stats, check_only):
     outputs = {
         os.path.join(root, "dist", "startups.json"): canonical_json(payload),
@@ -605,12 +617,12 @@ def main(argv):
         print(__doc__.split("\n\n")[1])
         return 2
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    check_only = argv[1:] == ["--check"]
     try:
-        payload, stats, findings = validate_tree(root)
+        payload, stats, findings = validate_and_maybe_write(root, check_only)
     except (OSError, ValueError, KeyError) as error:
         print(f"validate: could not check: {error} (infrastructure, not a finding)")
         return 2
-    findings += write_or_check(root, payload, stats, check_only=argv[1:] == ["--check"])
     for finding in findings:
         print(f"validate: {finding}")
     if findings:

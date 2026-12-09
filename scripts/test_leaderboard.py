@@ -97,6 +97,53 @@ class LeaderboardTests(unittest.TestCase):
             _, findings = vb.read_data(tmp)
         self.assertEqual([], findings)
 
+    def test_duplicate_edition_id_rejection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.make_minimal_tree(tmp, duplicate_hosts=False)
+            duplicate_edition = (
+                'id: test\n'
+                'title: "Copied test"\n'
+                'kind: honorees\n'
+                'published: "2026-01-02"\n'
+                'summary: "A copied test."\n'
+                'method: "A copied test method."\n'
+                'entries:\n'
+                '  - company: first\n'
+                '    group: Overall\n'
+            )
+            with open(os.path.join(tmp, "data", "editions", "copy.yaml"), "w", encoding="utf-8") as handle:
+                handle.write(duplicate_edition)
+            _, findings = vb.read_data(tmp)
+        self.assertTrue(any("duplicate edition id" in finding for finding in findings))
+
+    def test_explicit_443_host_normalization(self):
+        self.assertEqual(vb.normalized_host("https://example.com"), vb.normalized_host("https://example.com:443"))
+        self.assertEqual("example.com", vb.normalized_host("https://www.example.com:443"))
+        text = company_text("sample", "sample.example.com")
+        data, errors = vb.parse_company_yaml(text, "sample.yaml")
+        self.assertEqual([], errors)
+        data["website"] = "https://sample.example.com:443"
+        data["sources"] = ["https://sample.example.com:443/news/sample-release"]
+        self.assertEqual([], vb.validate_company(data, "sample.yaml"))
+
+    def test_validation_failure_does_not_overwrite_dist(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.make_minimal_tree(tmp, duplicate_hosts=False)
+            company_path = os.path.join(tmp, "data", "companies", "first.yaml")
+            with open(company_path, encoding="utf-8") as handle:
+                text = handle.read()
+            with open(company_path, "w", encoding="utf-8") as handle:
+                handle.write(text.replace('description: "Builds sample software."', 'description: "Builds sample software"'))
+            os.makedirs(os.path.join(tmp, "dist"))
+            for name in ("startups.json", "stats.json"):
+                with open(os.path.join(tmp, "dist", name), "w", encoding="utf-8") as handle:
+                    handle.write('{"sentinel": true}\n')
+            _, _, findings = vb.validate_and_maybe_write(tmp, check_only=False)
+            self.assertTrue(any("period" in finding for finding in findings))
+            for name in ("startups.json", "stats.json"):
+                with open(os.path.join(tmp, "dist", name), encoding="utf-8") as handle:
+                    self.assertEqual('{"sentinel": true}\n', handle.read())
+
     def test_seven_criteria_weights_sum_to_one(self):
         rubric = vb.load_json(os.path.join(ROOT, "rubric", "tracks.json"), parse_float=Decimal)
         fan = next(track for track in rubric["tracks"] if track["id"] == "fan-favorites")

@@ -36,7 +36,7 @@ flowchart LR
 | Data validation and dist freshness | `python3 -I scripts/validate_and_build.py --check` |
 | Validator self-test | `python3 -I scripts/validate_and_build.py --self-test` |
 | Unit tests | `python3 -I scripts/test_leaderboard.py` |
-| MCP syntax | `node --check mcp/stdio-server.mjs` |
+| MCP syntax and behavior | `node --check mcp/stdio-server.mjs` and `node --test mcp/test-stdio.mjs` |
 
 ## Data contract
 

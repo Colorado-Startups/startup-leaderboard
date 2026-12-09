@@ -77,10 +77,61 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
-          status="$(curl --location --max-time 15 --silent --output /dev/null --write-out '%{http_code}' https://coloradostartups.org/mcp/ascendus || true)"
+          response_file="ascendus-probe-response.json"
+          trap 'rm -f "$response_file"' EXIT
+          status="$(curl --location --max-time 15 --silent --show-error \
+            -X POST \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/json, text/event-stream" \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci-probe","version":"1.0.0"}}}' \
+            --output "$response_file" \
+            --write-out '%{http_code}' \
+            https://coloradostartups.org/mcp/ascendus || true)"
           echo "Ascendus endpoint status: HTTP $status"
           if [ "$status" != "200" ]; then
             echo "Live endpoint is not ready; skipping MCP Registry publish."
+            exit 0
+          fi
+          if python3 - <<'PY'
+          import json
+          import sys
+
+          raw = open("ascendus-probe-response.json", encoding="utf-8").read()
+
+          def valid_message(message):
+              return (
+                  isinstance(message, dict)
+                  and message.get("jsonrpc") == "2.0"
+                  and message.get("id") == 1
+                  and isinstance(message.get("result"), dict)
+              )
+
+          def candidates(text):
+              try:
+                  yield json.loads(text)
+              except ValueError:
+                  pass
+              for line in text.splitlines():
+                  if not line.startswith("data:"):
+                      continue
+                  payload = line[5:].strip()
+                  if not payload:
+                      continue
+                  try:
+                      yield json.loads(payload)
+                  except ValueError:
+                      pass
+
+          if any(valid_message(message) for message in candidates(raw)):
+              print("Ascendus endpoint returned an initialize JSON-RPC result.")
+          else:
+              print("Ascendus endpoint did not return an initialize JSON-RPC result.")
+              sys.exit(1)
+          PY
+          then
+            echo "MCP initialize probe passed."
+          else
+            echo "MCP initialize probe failed; skipping MCP Registry publish."
             exit 0
           fi
           ./mcp-publisher publish

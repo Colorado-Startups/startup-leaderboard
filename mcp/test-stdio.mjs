@@ -55,6 +55,19 @@ test('tools/list exposes the five read-only tools', async () => {
     response.result.tools.map((tool) => tool.name),
     ['search_startups', 'top_growth', 'fan_favorites', 'startup_profile', 'sector_stats'],
   );
+  const search = response.result.tools.find((tool) => tool.name === 'search_startups');
+  assert.deepEqual(search.inputSchema.properties.corridor.enum, [
+    'photon-mountain',
+    'space-peak',
+    'fusion-canyon',
+    'genome-basin',
+    'aero-plateau',
+    'therma-mesa',
+    'elsewhere',
+  ]);
+  for (const text of ['photonmountain.co', 'spacepeak.co', 'fusioncanyon.co', 'genomebasin.co', 'aeroplateau.co', 'thermamesa.co']) {
+    assert.ok(search.inputSchema.properties.corridor.description.includes(text), text);
+  }
 });
 
 test('search_startups returns a bounded company result', async () => {

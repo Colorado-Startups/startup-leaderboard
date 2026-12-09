@@ -14,7 +14,7 @@ flowchart LR
 
 | Change | Start here | Required evidence |
 | --- | --- | --- |
-| Add a startup | [`add-startup` issue](https://github.com/Colorado-Startups/startup-leaderboard/issues/new?template=add-startup.yml) | First-party website and press release URLs |
+| Submit a startup | [`submit-startup` issue](https://github.com/Colorado-Startups/startup-leaderboard/issues/new?template=submit-startup.yml) | First-party website and press release URLs |
 | Update a startup | [`update-startup` issue](https://github.com/Colorado-Startups/startup-leaderboard/issues/new?template=update-startup.yml) | First-party URL for each changed fact |
 | Fix tooling or docs | Bug report or small branch | Failing output or a clear before-and-after table |
 | Propose a rubric change | Issue first | Machine-readable impact and migration plan |

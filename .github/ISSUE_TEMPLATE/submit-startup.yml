@@ -1,7 +1,7 @@
-name: Add a startup
+name: Submit a startup
 description: Propose a verified Colorado startup for the open directory
-title: "Add startup: "
-labels: ["add-startup", "needs-review"]
+title: "Submit startup: "
+labels: ["submit-startup", "needs-review"]
 body:
   - type: markdown
     attributes:
@@ -13,6 +13,16 @@ body:
         | 🔎 Evidence | First-party company website or press release over HTTPS |
         | 🚫 Privacy | No contact data or personal details |
         | 📍 Colorado | Name the Colorado headquarters or Colorado office |
+
+        | Corridor | Domain | Coverage |
+        | --- | --- | --- |
+        | `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, Denver |
+        | `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
+        | `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
+        | `genome-basin` | `genomebasin.co` | Fitzsimons / CU Anschutz (Aurora life sciences) |
+        | `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport (Centennial, Englewood, Lone Tree) |
+        | `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
+        | `elsewhere` | none | Colorado communities outside the 6 locked regions |
   - type: input
     id: company-name
     attributes:
@@ -35,6 +45,21 @@ body:
       label: Colorado headquarters or office
       description: City first. If the headquarters is elsewhere, name that city and state plus the Colorado office.
       placeholder: Boulder
+    validations:
+      required: true
+  - type: dropdown
+    id: corridor
+    attributes:
+      label: Corridor
+      description: Choose the locked Colorado Startups region that best fits the Colorado headquarters or office.
+      options:
+        - photon-mountain
+        - space-peak
+        - fusion-canyon
+        - genome-basin
+        - aero-plateau
+        - therma-mesa
+        - elsewhere
     validations:
       required: true
   - type: dropdown

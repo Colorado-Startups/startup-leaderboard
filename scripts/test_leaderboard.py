@@ -36,6 +36,56 @@ class LeaderboardTests(unittest.TestCase):
         self.assertEqual(1, stats["editions"])
         self.assertGreaterEqual(stats["sources"], 115)
 
+    def test_locked_corridor_slugs_are_allowed(self):
+        expected = [
+            "photon-mountain",
+            "space-peak",
+            "fusion-canyon",
+            "genome-basin",
+            "aero-plateau",
+            "therma-mesa",
+            "elsewhere",
+        ]
+        self.assertEqual(expected, list(vb.CORRIDOR_SLUGS))
+        text = company_text("sample", "sample.example.com")
+        data, errors = vb.parse_company_yaml(text, "sample.yaml")
+        self.assertEqual([], errors)
+        for slug in expected:
+            data["corridor"] = slug
+            self.assertEqual([], vb.validate_company(data, "sample.yaml"), slug)
+
+    def test_unknown_corridor_is_rejected(self):
+        text = company_text("sample", "sample.example.com")
+        data, errors = vb.parse_company_yaml(text, "sample.yaml")
+        self.assertEqual([], errors)
+        data["corridor"] = "front-range"
+        findings = vb.validate_company(data, "sample.yaml")
+        self.assertTrue(any("corridor must be one of" in finding for finding in findings))
+
+    def test_corridor_lineup_is_synced_across_public_surfaces(self):
+        slugs = list(vb.CORRIDOR_SLUGS)
+        domains = [
+            "photonmountain.co",
+            "spacepeak.co",
+            "fusioncanyon.co",
+            "genomebasin.co",
+            "aeroplateau.co",
+            "thermamesa.co",
+        ]
+        paths = [
+            os.path.join(ROOT, "README.md"),
+            os.path.join(ROOT, "mcp", "stdio-server.mjs"),
+            os.path.join(ROOT, "plugins", "ascendus", "skills", "ascendus", "SKILL.md"),
+            os.path.join(ROOT, ".github", "ISSUE_TEMPLATE", "submit-startup.yml"),
+        ]
+        for path in paths:
+            with open(path, encoding="utf-8") as handle:
+                text = handle.read()
+            for slug in slugs:
+                self.assertIn(slug, text, f"{path}: {slug}")
+            for domain in domains:
+                self.assertIn(domain, text, f"{path}: {domain}")
+
     def test_banned_source_rejection(self):
         text = company_text("sample", "sample.example.com")
         data, errors = vb.parse_company_yaml(text, "sample.yaml")

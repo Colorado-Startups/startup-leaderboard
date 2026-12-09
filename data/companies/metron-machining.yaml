@@ -1,0 +1,9 @@
+id: metron-machining
+name: "Metron Machining"
+website: "https://metronmachining.com"
+hq_city: "Lakewood"
+sector: "Materials and manufacturing"
+description: "Runs a five-axis precision machine shop. Its tight-tolerance parts go to aerospace and defense customers. The work runs from prototype to production."
+sources:
+  - "https://metronmachining.com/contact"
+  - "https://metronmachining.com/about/"

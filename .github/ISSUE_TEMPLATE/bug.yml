@@ -1,0 +1,63 @@
+name: Bug report
+description: Report a validation, bundle, documentation or MCP problem
+title: "Bug: "
+labels: ["bug", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🐞 Bug report
+
+        | Include | Example |
+        | --- | --- |
+        | ✅ Expected | What should happen |
+        | ❌ Actual | What happened |
+        | 🧪 Output | Exact command output |
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Data validation
+        - dist bundle
+        - Ascendus MCP
+        - Plugin metadata
+        - Documentation
+        - GitHub workflow
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Numbered steps, exact commands or exact tool calls.
+      placeholder: |
+        1. Run python3 -I scripts/validate_and_build.py --check
+        2. Read the output
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Exact output or screenshots
+      render: shell
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I removed secrets, contact data and private submission data from the report.
+          required: true

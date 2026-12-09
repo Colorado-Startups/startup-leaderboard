@@ -1,0 +1,52 @@
+name: Remove a startup
+description: Request removal of a company record with public evidence
+title: "Remove startup: "
+labels: ["remove-startup", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🧹 Removal intake
+
+        | Required | Rule |
+        | --- | --- |
+        | 🔎 Evidence | Link a public first-party page or official record |
+        | 🚫 Privacy | No contact data or personal details |
+        | 🧾 Review | A maintainer checks every request before removal |
+  - type: input
+    id: company-id
+    attributes:
+      label: Company id
+      description: Use the YAML filename without `.yaml`.
+      placeholder: example-company
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Removal reason
+      options:
+        - No Colorado headquarters or office
+        - Company closed
+        - Company acquired and no longer independent
+        - Duplicate record
+        - Company requested removal
+        - Other public evidence
+    validations:
+      required: true
+  - type: input
+    id: evidence-url
+    attributes:
+      label: Public evidence URL
+      description: First-party page, official record or press release over HTTPS.
+      placeholder: https://example.com/news/example
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: One short explanation. Do not include contact data.
+      placeholder: The linked page shows the company closed.
+    validations:
+      required: true

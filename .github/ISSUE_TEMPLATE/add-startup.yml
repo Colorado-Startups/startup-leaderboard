@@ -1,0 +1,97 @@
+name: Add a startup
+description: Propose a verified Colorado startup for the open directory
+title: "Add startup: "
+labels: ["add-startup", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 🏢 Startup intake
+
+        | Required | Rule |
+        | --- | --- |
+        | 🔎 Evidence | First-party company website or press release over HTTPS |
+        | 🚫 Privacy | No contact data or personal details |
+        | 📍 Colorado | Name the Colorado headquarters or Colorado office |
+  - type: input
+    id: company-name
+    attributes:
+      label: Company name
+      description: Public company or product name.
+      placeholder: Example Company
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Company website
+      description: Canonical HTTPS company website.
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: input
+    id: headquarters
+    attributes:
+      label: Colorado headquarters or office
+      description: City first. If the headquarters is elsewhere, name that city and state plus the Colorado office.
+      placeholder: Boulder
+    validations:
+      required: true
+  - type: dropdown
+    id: sector
+    attributes:
+      label: Sector
+      options:
+        - AI and data
+        - Cloud and infrastructure
+        - Consumer and retail
+        - Cybersecurity
+        - Defense and public safety
+        - Education
+        - Energy and climate
+        - Fintech and insurance
+        - Food and beverage
+        - Hardware and robotics
+        - Health care
+        - Life sciences
+        - Logistics and mobility
+        - Materials and manufacturing
+        - Media and entertainment
+        - Nonprofit and community
+        - Quantum and photonics
+        - Real estate and construction
+        - Software
+        - Space and aerospace
+        - Travel, hospitality and events
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: One-line description
+      description: Two short sentences at most. End with a period.
+      placeholder: Builds software for Colorado manufacturers. Customers use it to plan production.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: HTTPS sources
+      description: One URL per line. Use first-party company pages and press releases only.
+      placeholder: |
+        https://example.com
+        https://example.com/press/example-news
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I did not use closed aggregators, profile databases, social-network pages or encyclopedias.
+          required: true
+        - label: I did not include email addresses, phone numbers, personal details or application data.
+          required: true
+        - label: I understand the current honoree edition is unranked.
+          required: true

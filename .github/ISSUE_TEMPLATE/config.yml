@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Public Leaderboard
+    url: https://coloradostartups.org/leaderboard/
+    about: View the public Colorado Startup Leaderboard before opening an issue.
+  - name: Project Board 22
+    url: https://github.com/orgs/Colorado-Startups/projects/22
+    about: Review planned and active Leaderboard work.

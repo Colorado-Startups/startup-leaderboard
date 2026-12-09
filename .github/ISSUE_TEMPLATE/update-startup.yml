@@ -1,0 +1,67 @@
+name: Update a startup
+description: Correct or refresh an existing company record
+title: "Update startup: "
+labels: ["update-startup", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## ✏️ Update intake
+
+        | Field change | Evidence needed |
+        | --- | --- |
+        | Website, city, sector or description | First-party company page |
+        | Funding or growth claim | SEC Form D, press release or attestation |
+        | Removal | Public evidence plus a short reason |
+  - type: input
+    id: company-id
+    attributes:
+      label: Company id
+      description: Use the YAML filename without `.yaml`.
+      placeholder: example-company
+    validations:
+      required: true
+  - type: dropdown
+    id: update-type
+    attributes:
+      label: Update type
+      options:
+        - Correct a fact
+        - Refresh a source
+        - Update headquarters or office
+        - Update sector or description
+        - Add founding year
+        - Request removal
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current record
+      description: Copy the current field or line that needs attention.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed record
+      description: Write the exact proposed replacement.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: HTTPS sources
+      description: One URL per line. First-party company pages and press releases only.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: The evidence supports each changed fact.
+          required: true
+        - label: I did not include contact data, private financials or rating submissions.
+          required: true

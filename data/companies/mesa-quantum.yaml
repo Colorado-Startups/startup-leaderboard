@@ -1,0 +1,8 @@
+id: mesa-quantum
+name: "Mesa Quantum"
+website: "https://mesaquantum.com"
+hq_city: "Boulder"
+sector: "Quantum and photonics"
+description: "Develops chip-scale quantum sensors and atomic clocks. Industry uses them for timing and navigation without relying on GPS."
+sources:
+  - "https://mesaquantum.com"

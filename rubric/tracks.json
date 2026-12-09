@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "name": "Colorado Startup Leaderboard Tracks",
+  "publisher": "Colorado Startups",
+  "tracks": [
+    {
+      "id": "revenue-growth",
+      "name": "Revenue Growth",
+      "kind": "verified-growth",
+      "metric": "3-year verified revenue growth percentage",
+      "ranking_direction": "descending",
+      "eligibility": {
+        "tiers": ["Startup", "Growth"],
+        "headquarters_or_office": "Colorado"
+      },
+      "intake": {
+        "opens_month": "March",
+        "submission_type": "private",
+        "reveal_month": "early April"
+      },
+      "verification": {
+        "required": true,
+        "accepted_methods": ["audited financials", "accountant attestation", "first-party financial records"]
+      },
+      "publication": {
+        "revenue_display": "range_only",
+        "growth_percentage_display": "exact",
+        "raw_financials_retention": "purged 90 days post-publish"
+      }
+    },
+    {
+      "id": "funding-growth",
+      "name": "Funding Growth",
+      "kind": "verified-growth",
+      "metric": "3-year verified funding growth percentage and total",
+      "ranking_direction": "descending",
+      "eligibility": {
+        "tiers": ["Startup", "Growth"],
+        "headquarters_or_office": "Colorado"
+      },
+      "intake": {
+        "opens_month": "March",
+        "submission_type": "private",
+        "reveal_month": "early April"
+      },
+      "verification": {
+        "required": true,
+        "accepted_methods": ["SEC Form D", "company press release", "investor or company attestation"]
+      },
+      "publication": {
+        "funding_total_display": "exact_when_verified",
+        "growth_percentage_display": "exact",
+        "raw_financials_retention": "purged 90 days post-publish"
+      }
+    },
+    {
+      "id": "fan-favorites",
+      "name": "Fan Favorites",
+      "kind": "community-rated",
+      "metric": "Bayesian weighted mean of verified community ratings",
+      "ranking_direction": "descending",
+      "eligibility": {
+        "tiers": ["Startup", "Growth", "Community"],
+        "headquarters_or_office": "Colorado"
+      },
+      "rating": {
+        "scale_min": 1,
+        "scale_max": 5,
+        "verification": ["Cloudflare Turnstile", "1-click email verification"],
+        "minimum_verified_ratings": 10,
+        "bayesian_smoothing": {
+          "formula": "Score = (v/(v+10))*R + (10/(v+10))*C",
+          "v": "verified rating count",
+          "R": "mean of the company's verified ratings",
+          "C": "mean rating across all rated companies",
+          "m": 10
+        }
+      },
+      "criteria": [
+        {
+          "id": "product_innovation",
+          "label": "Product Innovation & Craft",
+          "weight": 0.20
+        },
+        {
+          "id": "customer_traction",
+          "label": "Customer Love & Traction",
+          "weight": 0.20
+        },
+        {
+          "id": "founder_grit",
+          "label": "Founder Grit & Leadership",
+          "weight": 0.15
+        },
+        {
+          "id": "colorado_impact",
+          "label": "Colorado Community Impact",
+          "weight": 0.15
+        },
+        {
+          "id": "team_culture",
+          "label": "Team Culture & Workplace",
+          "weight": 0.10
+        },
+        {
+          "id": "market_ambition",
+          "label": "Category & Market Ambition",
+          "weight": 0.10
+        },
+        {
+          "id": "momentum",
+          "label": "Momentum & Velocity",
+          "weight": 0.10
+        }
+      ]
+    }
+  ]
+}

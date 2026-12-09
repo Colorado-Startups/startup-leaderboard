@@ -1,0 +1,9 @@
+id: invi-mindhealth
+name: "INVI MindHealth"
+website: "https://invimh.com"
+hq_city: "Denver"
+sector: "Health care"
+description: "Makes a mental health app. It turns wearable and behavioral data into a personal score and alerts trusted peers."
+sources:
+  - "https://www.prweb.com/releases/invi-mindhealth-and-epitel-bring-24-hour-eeg-brain-monitoring-to-veteran-mental-health-research-302850659.html"
+  - "https://invimh.com"

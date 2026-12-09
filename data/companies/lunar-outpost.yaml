@@ -1,0 +1,9 @@
+id: lunar-outpost
+name: "Lunar Outpost"
+website: "https://www.lunaroutpost.com/"
+hq_city: "Golden"
+founded_year: 2017
+sector: "Space and aerospace"
+description: "Builds lunar rovers and robotic systems that carry payloads and crews. It builds them for space agencies and commercial customers."
+sources:
+  - "https://www.lunaroutpost.com/"

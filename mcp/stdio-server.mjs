@@ -15,6 +15,17 @@ const serverInfo = {
   version: '1.0.0',
 };
 const instructions = 'Ascendus is an AI agent run by Colorado Startups. It is read-only and answers only from Colorado Startup Leaderboard data.';
+const corridors = [
+  { id: 'photon-mountain', domain: 'photonmountain.co', coverage: 'Boulder, Golden, Arvada, Denver' },
+  { id: 'space-peak', domain: 'spacepeak.co', coverage: 'Colorado Springs, Fountain' },
+  { id: 'fusion-canyon', domain: 'fusioncanyon.co', coverage: 'Fort Collins, Loveland, Windsor' },
+  { id: 'genome-basin', domain: 'genomebasin.co', coverage: 'Fitzsimons / CU Anschutz (Aurora life sciences)' },
+  { id: 'aero-plateau', domain: 'aeroplateau.co', coverage: 'DIA / CASP through Aurora to Centennial Airport (Centennial, Englewood, Lone Tree)' },
+  { id: 'therma-mesa', domain: 'thermamesa.co', coverage: 'Durango / Southwest Colorado' },
+  { id: 'elsewhere', domain: '', coverage: 'Colorado communities outside the 6 locked regions' },
+];
+const corridorIds = corridors.map((corridor) => corridor.id);
+const corridorDescription = `Exact corridor slug. ${corridors.map((corridor) => `${corridor.id}: ${corridor.coverage}${corridor.domain ? ` (${corridor.domain})` : ''}`).join('; ')}.`;
 
 let dataset = null;
 let datasetError = null;
@@ -40,6 +51,7 @@ function compactCompany(company) {
     website: company.website,
     hq_city: company.hq_city,
     sector: company.sector,
+    ...(company.corridor ? { corridor: company.corridor } : {}),
     edition_groups: company.edition_groups || [],
   };
 }
@@ -76,18 +88,20 @@ function searchStartups(args = {}) {
   const query = String(args.query || '').trim().toLowerCase();
   const sector = String(args.sector || '').trim().toLowerCase();
   const city = String(args.city || '').trim().toLowerCase();
+  const corridor = String(args.corridor || '').trim().toLowerCase();
   const group = String(args.group || '').trim().toLowerCase();
   const limit = clampLimit(args.limit, 10);
   const matches = data.companies.filter((company) => {
-    const haystack = [company.id, company.name, company.description, company.sector, company.hq_city].join(' ').toLowerCase();
+    const haystack = [company.id, company.name, company.description, company.sector, company.hq_city, company.corridor || ''].join(' ').toLowerCase();
     if (query && !haystack.includes(query)) return false;
     if (sector && company.sector.toLowerCase() !== sector) return false;
     if (city && company.hq_city.toLowerCase() !== city) return false;
+    if (corridor && String(company.corridor || '').toLowerCase() !== corridor) return false;
     if (group && !(company.edition_groups || []).some((item) => item.toLowerCase() === group)) return false;
     return true;
   }).slice(0, limit).map(compactCompany);
-  const rows = matches.map((company) => [company.name, company.hq_city, company.sector, company.id]);
-  return result({ count: matches.length, companies: matches }, markdownTable(['Company', 'Headquarters', 'Sector', 'ID'], rows));
+  const rows = matches.map((company) => [company.name, company.hq_city, company.corridor || 'not published', company.sector, company.id]);
+  return result({ count: matches.length, companies: matches }, markdownTable(['Company', 'Headquarters', 'Corridor', 'Sector', 'ID'], rows));
 }
 
 function topGrowth(args = {}) {
@@ -139,6 +153,7 @@ function startupProfile(args = {}) {
   const rows = [
     ['Name', company.name],
     ['Headquarters', company.hq_city],
+    ['Corridor', company.corridor || 'not published'],
     ['Sector', company.sector],
     ['Website', company.website],
     ['Edition groups', (company.edition_groups || []).join(', ') || 'not listed'],
@@ -167,13 +182,14 @@ const tools = [
   {
     name: 'search_startups',
     title: 'Search startups',
-    description: 'Search Colorado Startup Leaderboard companies by words, sector, city or edition group.',
+    description: 'Search Colorado Startup Leaderboard companies by words, sector, city, corridor or edition group.',
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Words to match in name, id, description, sector or headquarters city.' },
+        query: { type: 'string', description: 'Words to match in name, id, description, sector, headquarters city or corridor.' },
         sector: { type: 'string', description: 'Exact sector name.' },
         city: { type: 'string', description: 'Exact headquarters city string.' },
+        corridor: { type: 'string', enum: corridorIds, description: corridorDescription },
         group: { type: 'string', description: 'Exact edition group such as Overall, Startup or Community Picks.' },
         limit: { type: 'integer', minimum: 1, maximum: 25, default: 10 },
       },

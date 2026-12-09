@@ -37,6 +37,18 @@ The April verified edition will rank companies by 3-year revenue and funding gro
 | --- | ---: | ---: | ---: | --- |
 | 2026 Honorees | Published and unranked | 115 | 127 | A to Z |
 
+## 🗺️ 6 locked regions plus elsewhere
+
+| Corridor | Domain | Coverage |
+| --- | --- | --- |
+| `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, Denver |
+| `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
+| `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
+| `genome-basin` | `genomebasin.co` | Fitzsimons / CU Anschutz (Aurora life sciences) |
+| `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport (Centennial, Englewood, Lone Tree) |
+| `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
+| `elsewhere` | none | Colorado communities outside the 6 locked regions |
+
 ## ⭐ 7 Fan Favorite criteria
 
 | # | Criterion | Weight |
@@ -296,7 +308,7 @@ python3 -I scripts/test_leaderboard.py
 | Destination | Link |
 | --- | --- |
 | Project Board `#22` | [Colorado Startups project 22](https://github.com/orgs/Colorado-Startups/projects/22) |
-| Add a startup | [Open the add-startup form](https://github.com/Colorado-Startups/startup-leaderboard/issues/new?template=add-startup.yml) |
+| Submit a startup | [Open the submit-startup form](https://github.com/Colorado-Startups/startup-leaderboard/issues/new?template=submit-startup.yml) |
 | Update a startup | [Open the update-startup form](https://github.com/Colorado-Startups/startup-leaderboard/issues/new?template=update-startup.yml) |
 | Contribution rules | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Agent rules | [AGENTS.md](AGENTS.md) |

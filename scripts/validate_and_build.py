@@ -17,7 +17,16 @@ import urllib.parse
 from decimal import Decimal
 
 REQUIRED_COMPANY_KEYS = {"id", "name", "website", "hq_city", "sector", "description", "sources"}
-OPTIONAL_COMPANY_KEYS = {"founded_year"}
+OPTIONAL_COMPANY_KEYS = {"founded_year", "corridor"}
+CORRIDOR_SLUGS = (
+    "photon-mountain",
+    "space-peak",
+    "fusion-canyon",
+    "genome-basin",
+    "aero-plateau",
+    "therma-mesa",
+    "elsewhere",
+)
 BANNED_SOURCE_HOSTS = {
     "crunchbase.com",
     "pitchbook.com",
@@ -265,9 +274,12 @@ def validate_company(data, path):
     expected_id = os.path.splitext(os.path.basename(path))[0]
     if data.get("id") != expected_id:
         findings.append(f"{path}: id must match the filename, found {data.get('id')!r}, expected {expected_id!r}")
-    for key in ("id", "name", "website", "hq_city", "sector", "description"):
+    for key in ("id", "name", "website", "hq_city", "sector", "description", "corridor"):
         if key in data and not isinstance(data[key], str):
             findings.append(f"{path}: {key} must be a string")
+    corridor = data.get("corridor")
+    if isinstance(corridor, str) and corridor not in CORRIDOR_SLUGS:
+        findings.append(f"{path}: corridor must be one of: {', '.join(CORRIDOR_SLUGS)}")
     website = data.get("website", "")
     if isinstance(website, str):
         parsed = urllib.parse.urlparse(website)
@@ -605,6 +617,16 @@ def self_test():
     parsed, errors = parse_company_yaml(company_text, "sample.yaml")
     record("company parser", not errors and parsed["id"] == "sample" and parsed["sources"] == ["https://sample.example.com"], str(errors))
     record("company validator clean", validate_company(parsed, "sample.yaml") == [])
+
+    corridor_ok = True
+    for slug in CORRIDOR_SLUGS:
+        corridor_company = dict(parsed)
+        corridor_company["corridor"] = slug
+        corridor_ok = corridor_ok and validate_company(corridor_company, "sample.yaml") == []
+    record("locked corridor slugs allowed", corridor_ok)
+    unknown_corridor = dict(parsed)
+    unknown_corridor["corridor"] = "front-range"
+    record("unknown corridor rejection", any("corridor must be one of" in item for item in validate_company(unknown_corridor, "sample.yaml")))
 
     banned = dict(parsed)
     banned["sources"] = ["https://www.crunchbase.com/organization/sample"]

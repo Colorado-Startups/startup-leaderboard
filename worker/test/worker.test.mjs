@@ -15,6 +15,7 @@ test("worker renders Brand Navy directory overview and serves JSON bundles", asy
   const app = createWorkerApp(distStartups, distStats);
   const html = await (await app.fetch(new Request("https://ascendus.example.com/"))).text();
   assert.match(html, /Ascendus Leaderboard Engine/);
+  assert.match(html, /Software/);
   assert.match(html, /#001970/);
   assert.ok(!html.includes("\u2014") && !html.includes(" \u2013 "));
 
@@ -25,6 +26,15 @@ test("worker renders Brand Navy directory overview and serves JSON bundles", asy
 
   const statsRes = await app.fetch(new Request("https://ascendus.example.com/stats.json"));
   assert.equal(statsRes.status, 200);
+
+  const sseRes = await app.fetch(
+    new Request("https://ascendus.example.com/mcp", { headers: { Accept: "text/event-stream" } }),
+  );
+  assert.equal(sseRes.status, 405);
+
+  const optRes = await app.fetch(new Request("https://ascendus.example.com/mcp", { method: "OPTIONS" }));
+  assert.equal(optRes.status, 204);
+  assert.match(optRes.headers.get("Access-Control-Allow-Headers") ?? "", /MCP-Protocol-Version/);
 });
 
 test("worker handles Streamable HTTP /mcp calls cleanly", async () => {

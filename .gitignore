@@ -5,5 +5,3 @@ local/
 .wrangler/
 __pycache__/
 *.pyc
-local/
-.wrangler/

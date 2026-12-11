@@ -46,6 +46,7 @@ function validUrl(url) {
 function renderHtml(bundle, stats, origin) {
   const companies = bundle.companies ?? [];
   const sectorRows = Object.entries(stats.sectors ?? {})
+    .sort(([a, na], [b, nb]) => nb - na || a.localeCompare(b))
     .slice(0, 15)
     .map(([sector, n]) => `<tr><td>${esc(sector)}</td><td>${n}</td></tr>`)
     .join("");
@@ -127,7 +128,7 @@ export function createWorkerApp(bundle = distStartups, stats = distStats) {
       }
       if (url.pathname === "/mcp") {
         if (request.method === "GET") {
-          const accept = request.headers.get("accept") ?? "";
+          const accept = (request.headers.get("accept") ?? "").toLowerCase();
           if (accept.includes("text/event-stream")) {
             return new Response("Method Not Allowed", {
               status: 405,

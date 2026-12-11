@@ -2,5 +2,8 @@ node_modules/
 .DS_Store
 *.log
 local/
+.wrangler/
 __pycache__/
 *.pyc
+local/
+.wrangler/

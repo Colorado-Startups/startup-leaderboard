@@ -41,7 +41,7 @@ import {
   DEFAULT_VISIBILITY_MODE,
   RATING_MIN_PUBLIC,
   RATING_TIERS,
-} from "../worker/src/tiers.mjs";
+} from "../worker/src/tiers.ts";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(HERE);
@@ -176,7 +176,7 @@ test("test_corridor_lineup_is_synced_across_public_surfaces", () => {
   ];
   const paths: readonly string[] = [
     path.join(ROOT, "README.md"),
-    path.join(ROOT, "mcp", "stdio-server.mjs"),
+    path.join(ROOT, "mcp", "stdio-server.ts"),
     path.join(ROOT, "plugins", "ascendus", "skills", "ascendus", "SKILL.md"),
     path.join(ROOT, ".github", "ISSUE_TEMPLATE", "submit-startup.yml"),
   ];

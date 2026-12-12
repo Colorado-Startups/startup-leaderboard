@@ -251,7 +251,7 @@ gemini mcp add --transport http --scope user ascendus https://coloradostartups.o
     "ascendus": {
       "type": "stdio",
       "command": "node",
-      "args": ["mcp/stdio-server.mjs"]
+      "args": ["mcp/stdio-server.ts"]
     }
   }
 }
@@ -291,21 +291,23 @@ This directory combines a Caruso-inspired focus on local company leadership with
 | `scripts/validate_and_build.ts` | Strict Node 24 TypeScript validator and deterministic bundle builder |
 | `dist/startups.json` | Public directory bundle used by the offline MCP runner |
 | `dist/stats.json` | Public counts by sector and headquarters |
-| `mcp/stdio-server.mjs` | Optional offline stdio MCP runner |
+| `mcp/stdio-server.ts` | Optional offline dual-spec stdio MCP runner |
+| `product.lock` | Pinned upstream `Colorado-Startups/leaderbeard` commit |
+| `leaderboard.config.yaml` | Leaderbeard community configuration (`startups`, `Ascendus`) |
+| `worker/` | `$0` Cloudflare Worker + D1 (`0001_init.sql`) + dual-spec `/mcp` |
 | `plugins/ascendus/` | Ascendus plugin package |
 
 ## ✅ Verify locally
 
 ```bash
+npx tsc --noEmit
 node tools/checks.ts --self-test
 node tools/checks.ts
 node scripts/validate_and_build.ts --self-test
 node scripts/validate_and_build.ts --check
 node --test scripts/test_leaderboard.ts
-node --check mcp/core.mjs
-node --check mcp/stdio-server.mjs
-node --test mcp/test-stdio.mjs
-node --test worker/test/worker.test.mjs
+node --test mcp/test-stdio.ts
+node --test worker/test/worker.test.ts
 ```
 
 ## 🧭 Project and contribution paths

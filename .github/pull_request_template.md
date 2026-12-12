@@ -10,15 +10,14 @@
 
 | Command | Result |
 | --- | --- |
+| `npx tsc --noEmit` |  |
 | `node tools/checks.ts --self-test` |  |
 | `node tools/checks.ts` |  |
 | `node scripts/validate_and_build.ts --self-test` |  |
 | `node scripts/validate_and_build.ts --check` |  |
 | `node --test scripts/test_leaderboard.ts` |  |
-| `node --check mcp/core.mjs` |  |
-| `node --check mcp/stdio-server.mjs` |  |
-| `node --test mcp/test-stdio.mjs` |  |
-| `node --test worker/test/worker.test.mjs` |  |
+| `node --test mcp/test-stdio.ts` |  |
+| `node --test worker/test/worker.test.ts` |  |
 
 ## 🛡️ Public-safety checklist
 

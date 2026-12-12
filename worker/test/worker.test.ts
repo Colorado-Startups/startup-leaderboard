@@ -1,0 +1,405 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+import type { StartupsBundle } from "../../mcp/core.ts";
+import type { D1Database, D1PreparedStatement, D1Result, WorkerEnv } from "../src/db.ts";
+import { createWorkerApp, type StatsBundle } from "../src/index.ts";
+import { isTierPublic, recencyDecayWeight, tierForScore } from "../src/tiers.ts";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const distStartups = JSON.parse(readFileSync(path.join(root, "dist/startups.json"), "utf8")) as StartupsBundle;
+const distStats = JSON.parse(readFileSync(path.join(root, "dist/stats.json"), "utf8")) as StatsBundle;
+const initSql = readFileSync(path.join(root, "worker/migrations/0001_init.sql"), "utf8");
+
+function createSqliteD1Adapter(sqlite: DatabaseSync): D1Database {
+  function makeStatement(query: string, bound: unknown[] = []): D1PreparedStatement {
+    return {
+      bind(...values: unknown[]): D1PreparedStatement {
+        return makeStatement(query, values);
+      },
+      async first<T = Record<string, unknown>>(colName?: string): Promise<T | null> {
+        const stmt = sqlite.prepare(query);
+        const row = stmt.get(...(bound as never[])) as Record<string, unknown> | undefined;
+        if (!row) return null;
+        if (colName !== undefined) return (row[colName] as T | undefined) ?? null;
+        return row as T;
+      },
+      async run<T = Record<string, unknown>>(): Promise<D1Result<T>> {
+        const stmt = sqlite.prepare(query);
+        const info = stmt.run(...(bound as never[]));
+        return {
+          results: [],
+          success: true,
+          meta: {
+            changes: Number(info.changes),
+            last_row_id: Number(info.lastInsertRowid),
+          },
+        };
+      },
+      async all<T = Record<string, unknown>>(): Promise<D1Result<T>> {
+        const stmt = sqlite.prepare(query);
+        return {
+          results: stmt.all(...(bound as never[])) as T[],
+          success: true,
+        };
+      },
+      async raw<T = unknown[]>(): Promise<T[]> {
+        const stmt = sqlite.prepare(query);
+        const rows = stmt.all(...(bound as never[])) as Record<string, unknown>[];
+        return rows.map((r) => Object.values(r)) as T[];
+      },
+    };
+  }
+
+  return {
+    prepare(query: string): D1PreparedStatement {
+      return makeStatement(query);
+    },
+    async batch<T = Record<string, unknown>>(
+      statements: readonly D1PreparedStatement[],
+    ): Promise<D1Result<T>[]> {
+      const results: D1Result<T>[] = [];
+      sqlite.exec("BEGIN");
+      try {
+        for (const stmt of statements) {
+          results.push(await stmt.run<T>());
+        }
+        sqlite.exec("COMMIT");
+      } catch (error) {
+        sqlite.exec("ROLLBACK");
+        throw error;
+      }
+      return results;
+    },
+    async exec(query: string) {
+      sqlite.exec(query);
+      return { count: 1, duration: 0 };
+    },
+  };
+}
+
+const fullCriteria = (score: number): Record<string, number> => ({
+  product_innovation: score,
+  customer_traction: score,
+  founder_grit: score,
+  colorado_impact: score,
+  team_culture: score,
+  market_ambition: score,
+  momentum: score,
+});
+
+test("worker renders Brand Navy directory overview and serves JSON bundles", async () => {
+  const app = createWorkerApp(distStartups, distStats);
+  const html = await (await app.fetch(new Request("https://ascendus.example.com/"))).text();
+  assert.match(html, /Ascendus Leaderboard Engine/);
+  assert.match(html, /Software/);
+  assert.match(html, /#001970/);
+  assert.ok(!html.includes("\u2014") && !html.includes(" \u2013 "));
+
+  const startupsRes = await app.fetch(new Request("https://ascendus.example.com/startups.json"));
+  assert.equal(startupsRes.status, 200);
+  const payload = (await startupsRes.json()) as StartupsBundle;
+  assert.ok(Array.isArray(payload.companies) && payload.companies.length >= 100);
+
+  const statsRes = await app.fetch(new Request("https://ascendus.example.com/stats.json"));
+  assert.equal(statsRes.status, 200);
+
+  const rfcRes = await app.fetch(
+    new Request("https://ascendus.example.com/.well-known/oauth-protected-resource"),
+  );
+  assert.equal(rfcRes.status, 200);
+  const rfcBody = (await rfcRes.json()) as { resource: string; scopes_supported: string[] };
+  assert.equal(rfcBody.resource, "https://ascendus.example.com/mcp/ascendus");
+  assert.deepEqual(rfcBody.scopes_supported, ["mcp:read"]);
+
+  const sseRes = await app.fetch(
+    new Request("https://ascendus.example.com/mcp", { headers: { Accept: "text/event-stream" } }),
+  );
+  assert.equal(sseRes.status, 405);
+
+  const optRes = await app.fetch(new Request("https://ascendus.example.com/mcp/ascendus", { method: "OPTIONS" }));
+  assert.equal(optRes.status, 204);
+  assert.match(optRes.headers.get("Access-Control-Allow-Headers") ?? "", /MCP-Protocol-Version/);
+});
+
+test("worker handles dual-spec Streamable HTTP /mcp and /mcp/ascendus calls (2026-07-28 + 2025-06-18)", async () => {
+  const app = createWorkerApp(distStartups, distStats);
+  const disc = await app.fetch(new Request("https://ascendus.example.com/mcp/ascendus"));
+  assert.equal(disc.status, 200);
+  const discJson = (await disc.json()) as { id: string; name: string; protocols: string[] };
+  assert.equal(discJson.id, "io.github.Colorado-Startups/ascendus");
+  assert.equal(discJson.name, "ascendus");
+  assert.ok(discJson.protocols.includes("2026-07-28"));
+  assert.ok(discJson.protocols.includes("2025-06-18"));
+
+  const discoverRpc = await app.fetch(
+    new Request("https://ascendus.example.com/mcp/ascendus", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "server/discover" }),
+    }),
+  );
+  assert.equal(discoverRpc.status, 200);
+  const discoverBody = (await discoverRpc.json()) as {
+    result: { supportedVersions: string[]; serverInfo: { id: string } };
+  };
+  assert.ok(discoverBody.result.supportedVersions.includes("2026-07-28"));
+  assert.equal(discoverBody.result.serverInfo.id, "io.github.Colorado-Startups/ascendus");
+
+  const initRpc = await app.fetch(
+    new Request("https://ascendus.example.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 2,
+        method: "initialize",
+        params: { protocolVersion: "2025-06-18" },
+      }),
+    }),
+  );
+  assert.equal(initRpc.status, 200);
+  const initBody = (await initRpc.json()) as { result: { protocolVersion: string } };
+  assert.equal(initBody.result.protocolVersion, "2025-06-18");
+
+  const rpc = await app.fetch(
+    new Request("https://ascendus.example.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 3, method: "tools/list" }),
+    }),
+  );
+  assert.equal(rpc.status, 200);
+  const rpcBody = (await rpc.json()) as { result: { tools: unknown[] } };
+  assert.equal(rpcBody.result.tools.length, 5);
+});
+
+test("D1 verified ratings, 24m recency decay, top-public gating, and 90-day Proof purge work end-to-end", async () => {
+  const sqlite = new DatabaseSync(":memory:");
+  sqlite.exec(initSql);
+  let currentNow = "2026-12-12T00:00:00.000Z";
+  const db = createSqliteD1Adapter(sqlite);
+  const env: WorkerEnv = {
+    DB: db,
+    EDITION: "2026-honorees",
+    VISIBILITY_MODE: "top-public",
+    DEMO_ALLOW_TEST_TOKENS: "1",
+    SITE_URL: "https://ascendus.example.com",
+  };
+  const app = createWorkerApp(distStartups, distStats, {
+    now: () => currentNow,
+    fetchImpl: async () => new Response(null, { status: 204 }),
+  });
+
+  // Fail-closed Turnstile guard rejects missing token.
+  const rejected = await app.fetch(
+    new Request("https://ascendus.example.com/api/ratings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        targetId: "crusoe",
+        email: "rater@example.com",
+        criteria: fullCriteria(5),
+      }),
+    }),
+    env,
+  );
+  assert.equal(rejected.status, 403);
+
+  // Submit 5 verified ratings for crusoe (high) and 5 low ratings for spekit (caution tier).
+  for (let i = 1; i <= 5; i += 1) {
+    const submitRes = await app.fetch(
+      new Request("https://ascendus.example.com/api/ratings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          targetId: "crusoe",
+          email: `founder${i}@example.com`,
+          criteria: fullCriteria(5),
+          turnstileToken: "turnstile-ok-token",
+        }),
+      }),
+      env,
+    );
+    assert.equal(submitRes.status, 202);
+    const submitBody = (await submitRes.json()) as { previewVerifyPath: string };
+    const confirmRes = await app.fetch(
+      new Request(`https://ascendus.example.com${submitBody.previewVerifyPath}`),
+      env,
+    );
+    assert.equal(confirmRes.status, 200);
+
+    // Replay same one-click token must fail with 409.
+    const replayRes = await app.fetch(
+      new Request(`https://ascendus.example.com${submitBody.previewVerifyPath}`),
+      env,
+    );
+    assert.equal(replayRes.status, 409);
+
+    // Caution-tier target spekit (score = 1.0 -> Bayesian = (5*1 + 10*3)/15 = 2.333 -> rocky-path, hidden).
+    const lowRes = await app.fetch(
+      new Request("https://ascendus.example.com/api/ratings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          targetId: "spekit",
+          email: `critic${i}@example.com`,
+          criteria: fullCriteria(1),
+          turnstileToken: "turnstile-ok-token",
+        }),
+      }),
+      env,
+    );
+    assert.equal(lowRes.status, 202);
+    const lowBody = (await lowRes.json()) as { previewVerifyPath: string };
+    const lowConfirm = await app.fetch(
+      new Request(`https://ascendus.example.com${lowBody.previewVerifyPath}`),
+      env,
+    );
+    assert.equal(lowConfirm.status, 200);
+  }
+
+  // Zero raw email addresses stored in D1.
+  const rawRaters = sqlite.prepare("SELECT rater_hash FROM verified_ratings").all() as Array<{ rater_hash: string }>;
+  assert.equal(rawRaters.length, 10);
+  assert.ok(rawRaters.every((r) => /^[a-f0-9]{64}$/.test(r.rater_hash)));
+
+  // Fan Favorites endpoint and MCP expose crusoe (Bayesian = (5*5 + 10*3)/15 = 3.667) and hide rocky-path spekit.
+  const favRes = await app.fetch(new Request("https://ascendus.example.com/fan-favorites.json"), env);
+  assert.equal(favRes.status, 200);
+  const favJson = (await favRes.json()) as {
+    status: string;
+    entries: Array<{ id: string; score: number; verified_ratings: number }>;
+  };
+  assert.equal(favJson.status, "published");
+  assert.equal(favJson.entries.length, 1);
+  assert.equal(favJson.entries[0]?.id, "crusoe");
+  assert.equal(favJson.entries[0]?.verified_ratings, 5);
+  assert.ok(Math.abs((favJson.entries[0]?.score ?? 0) - 3.667) < 0.01);
+
+  const mcpFavRes = await app.fetch(
+    new Request("https://ascendus.example.com/mcp/ascendus", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 9, method: "tools/call", params: { name: "fan_favorites" } }),
+    }),
+    env,
+  );
+  const mcpFavJson = (await mcpFavRes.json()) as {
+    result: { structuredContent: { entries: Array<{ id: string }> } };
+  };
+  assert.equal(mcpFavJson.result.structuredContent.entries.length, 1);
+  assert.equal(mcpFavJson.result.structuredContent.entries[0]?.id, "crusoe");
+
+  // March private Proof submission -> April publish -> 90-day purge deletes raw row while preserving public band.
+  const proofRes = await app.fetch(
+    new Request("https://ascendus.example.com/api/proof-intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        targetId: "crusoe",
+        track: "revenue-growth",
+        cycleYear: 2026,
+        amountUsd: 5_250_000,
+        growthPct: 340.5,
+        privateNotes: "CONFIDENTIAL-ACCOUNTANT-WORKSHEET",
+        turnstileToken: "turnstile-ok-token",
+      }),
+    }),
+    env,
+  );
+  assert.equal(proofRes.status, 201);
+  const proofBody = (await proofRes.json()) as { id: string; displayRange: string; rawPurgeDays: number };
+  assert.equal(proofBody.displayRange, "$1M to $10M");
+  assert.equal(proofBody.rawPurgeDays, 90);
+
+  // Mark Proof verified and published on 2026-04-05 with 90-day purge on 2026-07-04.
+  sqlite
+    .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id = ?")
+    .run("2026-04-05T00:00:00.000Z", "2026-07-04T00:00:00.000Z", proofBody.id);
+
+  // Run scheduled maintenance past 90-day purge deadline.
+  currentNow = "2026-07-05T00:00:00.000Z";
+  await app.scheduled({ cron: "0 6 * * 1" }, env);
+
+  const remainingProofRows = sqlite.prepare("SELECT id FROM proof_submissions").all();
+  assert.equal(remainingProofRows.length, 0);
+
+  const growthMcpRes = await app.fetch(
+    new Request("https://ascendus.example.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 10,
+        method: "tools/call",
+        params: { name: "top_growth", arguments: { track: "revenue-growth" } },
+      }),
+    }),
+    env,
+  );
+  const growthText = await growthMcpRes.text();
+  assert.ok(!growthText.includes("CONFIDENTIAL-ACCOUNTANT-WORKSHEET"));
+  assert.ok(!growthText.includes("5250000"));
+  assert.match(growthText, /\$1M to \$10M/);
+  assert.match(growthText, /340\.5/);
+});
+
+test("tier rubric, 24-month decay, XSS guard, and redacted scheduled() behave correctly", async () => {
+  assert.equal(tierForScore(4.6).id, "peak-backer");
+  assert.equal(tierForScore(2.2).id, "rocky-path");
+  assert.equal(recencyDecayWeight(24), 0.5);
+  assert.equal(isTierPublic(tierForScore(4.6), 4), false);
+  assert.equal(isTierPublic(tierForScore(4.6), 5), true);
+  assert.equal(isTierPublic(tierForScore(2.2), 10, "top-public"), false);
+  assert.equal(isTierPublic(tierForScore(2.2), 10, "full-public"), true);
+
+  const app = createWorkerApp(
+    {
+      companies: [
+        {
+          id: "xss-startup",
+          name: "Unsafe Test",
+          website: "javascript:alert(1)",
+          hq_city: "Denver",
+          sector: "Software",
+        },
+      ],
+    },
+    { sectors: { Software: 1 } },
+    { fetchImpl: async () => new Response(null, { status: 204 }) },
+  );
+
+  const html = await (await app.fetch(new Request("https://ascendus.example.com/"))).text();
+  assert.ok(!html.includes("javascript:alert(1)"));
+
+  const badRpc = await app.fetch(
+    new Request("https://ascendus.example.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "null",
+    }),
+  );
+  assert.equal(badRpc.status, 200);
+  assert.equal(((await badRpc.json()) as { error: { code: number } }).error.code, -32600);
+
+  const logs: string[] = [];
+  const origLog = console.log;
+  console.log = (entry: unknown) => logs.push(String(entry));
+  try {
+    await app.scheduled(
+      { cron: "0 6 * * 1" },
+      { REBUILD_WEBHOOK_URL: "https://secret.example.invalid/token/do-not-log" },
+      { waitUntil: () => {}, passThroughOnException: () => {} },
+    );
+  } finally {
+    console.log = origLog;
+  }
+  assert.equal(logs.length, 1);
+  assert.ok(logs[0]?.includes('"target":"rebuild-webhook"'));
+  assert.ok(!logs[0]?.includes("do-not-log"));
+});

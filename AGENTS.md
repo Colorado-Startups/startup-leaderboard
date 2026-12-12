@@ -31,12 +31,13 @@ flowchart LR
 
 | Gate | Command |
 | --- | --- |
-| Text checks self-test | `python3 -I tools/checks.py --self-test` |
-| Text checks | `python3 -I tools/checks.py` |
-| Data validation and dist freshness | `python3 -I scripts/validate_and_build.py --check` |
-| Validator self-test | `python3 -I scripts/validate_and_build.py --self-test` |
-| Unit tests | `python3 -I scripts/test_leaderboard.py` |
-| MCP syntax and behavior | `node --check mcp/stdio-server.mjs` and `node --test mcp/test-stdio.mjs` |
+| Text checks self-test | `node tools/checks.ts --self-test` |
+| Text checks | `node tools/checks.ts` |
+| Data validation and dist freshness | `node scripts/validate_and_build.ts --check` |
+| Validator self-test | `node scripts/validate_and_build.ts --self-test` |
+| Unit tests | `node --test scripts/test_leaderboard.ts` |
+| MCP syntax and behavior | `node --check mcp/core.mjs`, `node --check mcp/stdio-server.mjs`, `node --test mcp/test-stdio.mjs` |
+| Worker tests | `node --test worker/test/worker.test.mjs` |
 
 ## Data contract
 
@@ -45,9 +46,9 @@ flowchart LR
 | `data/companies/<id>.yaml` | `id` matches filename; HTTPS website; unique website host; description ends with a period; `sources` is a non-empty HTTPS list |
 | `data/editions/<edition>.yaml` | Every company exists; `kind: honorees` stays unranked |
 | `data/notes.yaml` | Flat map keyed by existing company id |
-| `rubric/tracks.json` | Three official tracks; seven Fan Favorites criteria; weights sum to `1.00` |
-| `data/fan-favorites/2026-seed.json` | `status: collecting`, `min_ratings: 10`, `entries: []` |
-| `dist/` | Deterministic output from `scripts/validate_and_build.py` |
+| `rubric/tracks.json` | Three official tracks; seven Fan Favorites criteria; weights sum to `1.00`; `C = 3.0`, `m = 10`, `24` months decay, `min_public = 5`, `top-public` |
+| `data/fan-favorites/2026-seed.json` | `status: collecting`, `min_ratings: 5`, `entries: []` |
+| `dist/` | Deterministic output from `scripts/validate_and_build.ts` |
 
 ## Safety boundaries
 

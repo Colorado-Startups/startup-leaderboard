@@ -20,7 +20,7 @@ function loadDataset() {
   try {
     dataset = JSON.parse(fs.readFileSync(dataPath, "utf8"));
   } catch {
-    datasetError = `Could not read ${dataPath}. Run python3 -I scripts/validate_and_build.py first.`;
+    datasetError = `Could not read ${dataPath}. Run node scripts/validate_and_build.ts first.`;
   }
 }
 

@@ -84,6 +84,6 @@ test('fan_favorites reports collecting status', async () => {
     { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'fan_favorites', arguments: {} } },
   ]);
   assert.equal(response.result.structuredContent.status, 'collecting');
-  assert.equal(response.result.structuredContent.min_ratings, 10);
+  assert.equal(response.result.structuredContent.min_ratings, 5);
   assert.deepEqual(response.result.structuredContent.entries, []);
 });

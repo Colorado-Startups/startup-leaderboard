@@ -1,0 +1,594 @@
+#!/usr/bin/env node
+/**
+ * Unit tests for the Leaderboard validator and bundle builder.
+ */
+
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+import {
+  BANNED_SOURCE_HOSTS,
+  COLORADO_ABBREVIATION,
+  CORRIDOR_SLUGS,
+  EXPECTED_CRITERIA,
+  FORBIDDEN_WORDS,
+  bayesianScore,
+  canonicalJson,
+  loadJson,
+  normalizedHost,
+  parseCompanyYaml,
+  readData,
+  textFindings,
+  validateAndMaybeWrite,
+  validateCompany,
+  validateEdition,
+  validateRubric,
+  validateSeed,
+  validateTree,
+  writeOrCheck,
+  type EditionRecord,
+  type RubricDoc,
+  type SeedDoc,
+} from "./validate_and_build.ts";
+
+import {
+  BAYESIAN_SHRINKAGE_M,
+  DECAY_HALF_LIFE_MONTHS,
+  DEFAULT_VISIBILITY_MODE,
+  RATING_MIN_PUBLIC,
+  RATING_TIERS,
+} from "../worker/src/tiers.mjs";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.dirname(HERE);
+
+function titleCase(value: string): string {
+  return value.length === 0 ? value : `${value.charAt(0).toUpperCase()}${value.slice(1)}`;
+}
+
+function companyText(companyId: string, host: string): string {
+  return [
+    `id: ${companyId}`,
+    `name: "${titleCase(companyId)}"`,
+    `website: "https://${host}"`,
+    'hq_city: "Denver"',
+    'sector: "Software"',
+    'description: "Builds sample software."',
+    "sources:",
+    `  - "https://${host}"`,
+    "",
+  ].join("\n");
+}
+
+function makeMinimalTree(tmpDir: string, duplicateHosts: boolean): void {
+  fs.mkdirSync(path.join(tmpDir, "data", "companies"), { recursive: true });
+  fs.mkdirSync(path.join(tmpDir, "data", "editions"), { recursive: true });
+  fs.mkdirSync(path.join(tmpDir, "data", "fan-favorites"), { recursive: true });
+  fs.mkdirSync(path.join(tmpDir, "rubric"), { recursive: true });
+
+  const secondHost = duplicateHosts ? "duplicate.example.com" : "second.example.com";
+  const files: Readonly<Record<string, string>> = {
+    [path.join(tmpDir, "data", "companies", "first.yaml")]: companyText("first", "duplicate.example.com"),
+    [path.join(tmpDir, "data", "companies", "second.yaml")]: companyText("second", secondHost),
+    [path.join(tmpDir, "data", "editions", "test.yaml")]: [
+      "id: test",
+      'title: "Test"',
+      "kind: honorees",
+      'published: "2026-01-01"',
+      'summary: "A test."',
+      'method: "A test method."',
+      "entries:",
+      "  - company: first",
+      "    group: Overall",
+      "  - company: second",
+      "    group: Overall",
+      "",
+    ].join("\n"),
+    [path.join(tmpDir, "data", "notes.yaml")]: "",
+  };
+
+  for (const [filePath, text] of Object.entries(files)) {
+    fs.writeFileSync(filePath, text, "utf8");
+  }
+  fs.copyFileSync(path.join(ROOT, "rubric", "tracks.json"), path.join(tmpDir, "rubric", "tracks.json"));
+  fs.copyFileSync(
+    path.join(ROOT, "data", "fan-favorites", "2026-seed.json"),
+    path.join(tmpDir, "data", "fan-favorites", "2026-seed.json"),
+  );
+}
+
+function withTempDir(fn: (tmpDir: string) => void): void {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "leaderboard-test-"));
+  try {
+    fn(tmpDir);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+}
+
+function collectKeys(node: unknown, acc: Set<string> = new Set()): Set<string> {
+  if (Array.isArray(node)) {
+    for (const item of node) {
+      collectKeys(item, acc);
+    }
+    return acc;
+  }
+  if (node !== null && typeof node === "object") {
+    for (const [key, value] of Object.entries(node)) {
+      acc.add(key);
+      collectKeys(value, acc);
+    }
+  }
+  return acc;
+}
+
+test("test_real_tree_validates", () => {
+  const [payload, stats, findings] = validateTree(ROOT);
+  assert.deepEqual(findings, []);
+  assert.equal(payload.companies.length, 115);
+  assert.equal(stats.companies, 115);
+  assert.equal(stats.editions, 1);
+  assert.ok(stats.sources >= 115);
+});
+
+test("test_locked_corridor_slugs_are_allowed", () => {
+  const expected: readonly string[] = [
+    "photon-mountain",
+    "space-peak",
+    "fusion-canyon",
+    "genome-basin",
+    "aero-plateau",
+    "therma-mesa",
+    "elsewhere",
+  ];
+  assert.deepEqual([...CORRIDOR_SLUGS], [...expected]);
+  const text = companyText("sample", "sample.example.com");
+  const [data, errors] = parseCompanyYaml(text, "sample.yaml");
+  assert.deepEqual(errors, []);
+  for (const slug of expected) {
+    data.corridor = slug;
+    assert.deepEqual(validateCompany(data, "sample.yaml"), [], slug);
+  }
+});
+
+test("test_unknown_corridor_is_rejected", () => {
+  const text = companyText("sample", "sample.example.com");
+  const [data, errors] = parseCompanyYaml(text, "sample.yaml");
+  assert.deepEqual(errors, []);
+  data.corridor = "front-range";
+  const findings = validateCompany(data, "sample.yaml");
+  assert.ok(findings.some((finding) => finding.includes("corridor must be one of")));
+});
+
+test("test_corridor_lineup_is_synced_across_public_surfaces", () => {
+  const slugs = [...CORRIDOR_SLUGS];
+  const domains: readonly string[] = [
+    "photonmountain.co",
+    "spacepeak.co",
+    "fusioncanyon.co",
+    "genomebasin.co",
+    "aeroplateau.co",
+    "thermamesa.co",
+  ];
+  const paths: readonly string[] = [
+    path.join(ROOT, "README.md"),
+    path.join(ROOT, "mcp", "stdio-server.mjs"),
+    path.join(ROOT, "plugins", "ascendus", "skills", "ascendus", "SKILL.md"),
+    path.join(ROOT, ".github", "ISSUE_TEMPLATE", "submit-startup.yml"),
+  ];
+  for (const filePath of paths) {
+    const text = fs.readFileSync(filePath, "utf8");
+    for (const slug of slugs) {
+      assert.ok(text.includes(slug), `${filePath}: ${slug}`);
+    }
+    for (const domain of domains) {
+      assert.ok(text.includes(domain), `${filePath}: ${domain}`);
+    }
+  }
+});
+
+test("test_banned_source_rejection", () => {
+  const text = companyText("sample", "sample.example.com");
+  const [data, errors] = parseCompanyYaml(text, "sample.yaml");
+  assert.deepEqual(errors, []);
+  for (const host of [...BANNED_SOURCE_HOSTS].sort()) {
+    data.sources = [`https://www.${host}/company/sample`];
+    const findings = validateCompany(data, "sample.yaml");
+    assert.ok(
+      findings.some((finding) => finding.includes("banned aggregator")),
+      host,
+    );
+  }
+});
+
+test("test_source_policy_rejects_news_articles_and_accepts_press_records", () => {
+  const text = companyText("sample", "sample.example.com");
+  const [data, errors] = parseCompanyYaml(text, "sample.yaml");
+  assert.deepEqual(errors, []);
+  data.sources = ["https://news.example.net/articles/sample-profile"];
+  const findings = validateCompany(data, "sample.yaml");
+  assert.ok(findings.some((finding) => finding.includes("must be first-party")));
+
+  data.sources = [
+    "https://sample.example.com/news/sample-release",
+    "https://www.prnewswire.com/news-releases/sample-release-000000000.html",
+    "https://www.sec.gov/Archives/edgar/data/0000000000/000000000000000000/formd.htm",
+  ];
+  assert.deepEqual(validateCompany(data, "sample.yaml"), []);
+});
+
+test("test_unranked_honorees_guard", () => {
+  const edition: EditionRecord = {
+    id: "test",
+    title: "Test",
+    kind: "honorees",
+    published: "2026-01-01",
+    summary: "A test.",
+    method: "A test method.",
+    entries: [{ company: "sample", group: "Overall", rank: 1 }],
+  };
+  const findings = validateEdition(edition, "test.yaml", new Set(["sample"]));
+  assert.ok(findings.some((finding) => finding.includes("unranked")));
+});
+
+test("test_ranked_edition_requires_integer_rank", () => {
+  const edition: EditionRecord = {
+    id: "test",
+    title: "Test",
+    kind: "ranked",
+    published: "2026-01-01",
+    summary: "A test.",
+    method: "A test method.",
+    entries: [{ company: "sample", group: "Overall", rank: "1" }],
+  };
+  const findings = validateEdition(edition, "test.yaml", new Set(["sample"]));
+  assert.ok(findings.some((finding) => finding.includes("integer rank")));
+});
+
+test("test_duplicate_website_host_rejection", () => {
+  withTempDir((tmpDir) => {
+    makeMinimalTree(tmpDir, true);
+    const [, findings] = readData(tmpDir);
+    assert.ok(findings.some((finding) => finding.includes("duplicate website host")));
+  });
+});
+
+test("test_minimal_tree_without_duplicate_hosts_passes", () => {
+  withTempDir((tmpDir) => {
+    makeMinimalTree(tmpDir, false);
+    const [, findings] = readData(tmpDir);
+    assert.deepEqual(findings, []);
+  });
+});
+
+test("test_duplicate_edition_id_rejection", () => {
+  withTempDir((tmpDir) => {
+    makeMinimalTree(tmpDir, false);
+    const duplicateEdition = [
+      "id: test",
+      'title: "Copied test"',
+      "kind: honorees",
+      'published: "2026-01-02"',
+      'summary: "A copied test."',
+      'method: "A copied test method."',
+      "entries:",
+      "  - company: first",
+      "    group: Overall",
+      "",
+    ].join("\n");
+    fs.writeFileSync(path.join(tmpDir, "data", "editions", "copy.yaml"), duplicateEdition, "utf8");
+    const [, findings] = readData(tmpDir);
+    assert.ok(findings.some((finding) => finding.includes("duplicate edition id")));
+  });
+});
+
+test("test_explicit_443_host_normalization", () => {
+  assert.equal(normalizedHost("https://example.com"), normalizedHost("https://example.com:443"));
+  assert.equal(normalizedHost("https://www.example.com:443"), "example.com");
+  assert.equal(normalizedHost("https:example.com"), "");
+  const text = companyText("sample", "sample.example.com");
+  const [data, errors] = parseCompanyYaml(text, "sample.yaml");
+  assert.deepEqual(errors, []);
+  data.website = "https://sample.example.com:443";
+  data.sources = ["https://sample.example.com:443/news/sample-release"];
+  assert.deepEqual(validateCompany(data, "sample.yaml"), []);
+
+  data.website = "https:sample.example.com";
+  data.sources = ["https:sample.example.com/news/sample-release"];
+  const missingDelimiterFindings = validateCompany(data, "sample.yaml");
+  assert.ok(missingDelimiterFindings.some((finding) => finding.includes("website must be an https URL")));
+  assert.ok(missingDelimiterFindings.some((finding) => finding.includes("source 1 must be an https URL")));
+});
+
+test("test_invalid_source_port_rejected", () => {
+  const text = companyText("sample", "sample.example.com");
+  const [data, errors] = parseCompanyYaml(text, "sample.yaml");
+  assert.deepEqual(errors, []);
+  data.sources = ["https://sample.example.com:443x/news"];
+  const findings = validateCompany(data, "sample.yaml");
+  assert.ok(findings.some((finding) => finding.includes("invalid port")));
+});
+
+test("test_validation_failure_does_not_overwrite_dist", () => {
+  withTempDir((tmpDir) => {
+    makeMinimalTree(tmpDir, false);
+    const companyPath = path.join(tmpDir, "data", "companies", "first.yaml");
+    const text = fs.readFileSync(companyPath, "utf8");
+    fs.writeFileSync(
+      companyPath,
+      text.replace('description: "Builds sample software."', 'description: "Builds sample software"'),
+      "utf8",
+    );
+    fs.mkdirSync(path.join(tmpDir, "dist"), { recursive: true });
+    for (const name of ["startups.json", "stats.json"]) {
+      fs.writeFileSync(path.join(tmpDir, "dist", name), '{"sentinel": true}\n', "utf8");
+    }
+    const [, , findings] = validateAndMaybeWrite(tmpDir, false);
+    assert.ok(findings.some((finding) => finding.includes("period")));
+    for (const name of ["startups.json", "stats.json"]) {
+      assert.equal(fs.readFileSync(path.join(tmpDir, "dist", name), "utf8"), '{"sentinel": true}\n');
+    }
+  });
+
+  withTempDir((tmpDir) => {
+    makeMinimalTree(tmpDir, false);
+    const companyPath = path.join(tmpDir, "data", "companies", "first.yaml");
+    const rawBytes = fs.readFileSync(companyPath);
+    fs.writeFileSync(companyPath, Buffer.concat([rawBytes, Buffer.from([0xe9])]));
+    fs.mkdirSync(path.join(tmpDir, "dist"), { recursive: true });
+    for (const name of ["startups.json", "stats.json"]) {
+      fs.writeFileSync(path.join(tmpDir, "dist", name), '{"sentinel": true}\n', "utf8");
+    }
+    assert.throws(() => validateAndMaybeWrite(tmpDir, false), /first\.yaml.*invalid UTF-8/);
+    for (const name of ["startups.json", "stats.json"]) {
+      assert.equal(fs.readFileSync(path.join(tmpDir, "dist", name), "utf8"), '{"sentinel": true}\n');
+    }
+  });
+});
+
+test("test_seven_criteria_weights_sum_to_one", () => {
+  const rubric = loadJson<RubricDoc>(path.join(ROOT, "rubric", "tracks.json"));
+  const fan = (rubric.tracks ?? []).find((track) => track.id === "fan-favorites");
+  if (!fan || !fan.criteria) {
+    throw new Error("expected fan-favorites track with criteria");
+  }
+  assert.equal(fan.criteria.length, 7);
+  assert.deepEqual(
+    fan.criteria.map((item) => item.id),
+    [...EXPECTED_CRITERIA],
+  );
+  const sumBps = fan.criteria.reduce((acc, item) => acc + Math.round(item.weight * 10000), 0);
+  assert.equal(sumBps, 10000);
+  assert.deepEqual(validateRubric(rubric), []);
+});
+
+test("test_wrong_weight_sum_rejected", () => {
+  const rubric = loadJson<RubricDoc>(path.join(ROOT, "rubric", "tracks.json"));
+  const fan = (rubric.tracks ?? []).find((track) => track.id === "fan-favorites");
+  if (!fan?.criteria?.[0]) {
+    throw new Error("expected fan-favorites first criterion");
+  }
+  fan.criteria[0].weight = 0.21;
+  const findings = validateRubric(rubric);
+  assert.ok(findings.some((finding) => finding.includes("not 1.00")));
+
+  fan.criteria[0].weight = 0.20001;
+  const subBasisFindings = validateRubric(rubric);
+  assert.ok(subBasisFindings.some((finding) => finding.includes("not 1.00")));
+  assert.ok(subBasisFindings.some((finding) => finding.includes("official rubric")));
+});
+
+test("test_rubric_validator_accepts_ordinary_json_numbers", () => {
+  const rubric = loadJson<RubricDoc>(path.join(ROOT, "rubric", "tracks.json"));
+  assert.deepEqual(validateRubric(rubric), []);
+  const fan = (rubric.tracks ?? []).find((track) => track.id === "fan-favorites");
+  assert.equal(fan?.rating?.minimum_verified_ratings, RATING_MIN_PUBLIC);
+  assert.equal(fan?.rating?.bayesian_smoothing?.m, BAYESIAN_SHRINKAGE_M);
+  assert.equal(fan?.rating?.bayesian_smoothing?.C, 3.0);
+  assert.equal(fan?.rating?.recency_decay_half_life_months, DECAY_HALF_LIFE_MONTHS);
+  assert.equal(fan?.rating?.visibility_default, DEFAULT_VISIBILITY_MODE);
+  assert.deepEqual(
+    fan?.rating?.tiers?.map((tier) => ({
+      id: tier.id,
+      label: tier.label,
+      min: tier.min,
+      max: tier.max,
+      publicDefault: tier.public_default,
+    })),
+    RATING_TIERS,
+  );
+});
+
+test("test_bayesian_smoothing_math", () => {
+  assert.ok(Math.abs(bayesianScore(10, 4.0, 3.0, 10) - 3.5) < 1e-9);
+  assert.ok(Math.abs(bayesianScore(0, 5.0, 3.2, 10) - 3.2) < 1e-9);
+  const expected = (100 / 110) * 4.0 + (10 / 110) * 3.0;
+  assert.ok(Math.abs(bayesianScore(100, 4.0, 3.0, 10) - expected) < 1e-9);
+  assert.ok(bayesianScore(100, 4.0, 3.0, 10) > bayesianScore(1, 4.0, 3.0, 10));
+  assert.throws(() => bayesianScore(1, 4.0, 3.0, 0), /positive/);
+});
+
+test("test_company_id_must_match_filename", () => {
+  const text = companyText("sample", "sample.example.com");
+  const [data, errors] = parseCompanyYaml(text, "other.yaml");
+  assert.deepEqual(errors, []);
+  const findings = validateCompany(data, "other.yaml");
+  assert.ok(findings.some((finding) => finding.includes("id must match")));
+});
+
+test("test_description_period_guard", () => {
+  const text = companyText("sample", "sample.example.com").replace(
+    "Builds sample software.",
+    "Builds sample software",
+  );
+  const [data, errors] = parseCompanyYaml(text, "sample.yaml");
+  assert.deepEqual(errors, []);
+  const findings = validateCompany(data, "sample.yaml");
+  assert.ok(findings.some((finding) => finding.includes("period")));
+});
+
+test("test_unknown_edition_company_rejected", () => {
+  const edition: EditionRecord = {
+    id: "test",
+    title: "Test",
+    kind: "honorees",
+    published: "2026-01-01",
+    summary: "A test.",
+    method: "A test method.",
+    entries: [{ company: "missing", group: "Overall" }],
+  };
+  const findings = validateEdition(edition, "test.yaml", new Set(["sample"]));
+  assert.ok(findings.some((finding) => finding.includes("unknown company")));
+});
+
+test("test_seed_matches_rubric_and_starts_empty", () => {
+  const rubric = loadJson<RubricDoc>(path.join(ROOT, "rubric", "tracks.json"));
+  const seed = loadJson<SeedDoc>(path.join(ROOT, "data", "fan-favorites", "2026-seed.json"));
+  assert.deepEqual(validateSeed(seed, rubric), []);
+  assert.deepEqual(seed.entries, []);
+  assert.equal(seed.status, "collecting");
+  assert.equal(seed.min_ratings, 5);
+
+  const rawCriteria = Array.isArray(seed.criteria)
+    ? (seed.criteria as Array<{ id: string; label: string; weight: number }>)
+    : [];
+  const reorderedKeysSeed: SeedDoc = {
+    ...seed,
+    criteria: rawCriteria.map((item) => ({ weight: item.weight, label: item.label, id: item.id })),
+  };
+  assert.deepEqual(validateSeed(reorderedKeysSeed, rubric), []);
+
+  const reorderedItemsSeed: SeedDoc = {
+    ...seed,
+    criteria: [...rawCriteria].reverse(),
+  };
+  assert.ok(validateSeed(reorderedItemsSeed, rubric).some((finding) => finding.includes("criteria must match")));
+
+  const changedValueSeed: SeedDoc = {
+    ...seed,
+    criteria: rawCriteria.map((item, idx) => (idx === 0 ? { ...item, weight: 0.21 } : item)),
+  };
+  assert.ok(validateSeed(changedValueSeed, rubric).some((finding) => finding.includes("criteria must match")));
+});
+
+test("test_dist_bundles_are_current", () => {
+  const [payload, stats, findings] = validateTree(ROOT);
+  findings.push(...writeOrCheck(ROOT, payload, stats, true));
+  assert.deepEqual(findings, []);
+
+  withTempDir((tmpDir) => {
+    makeMinimalTree(tmpDir, false);
+    const [minPayload, minStats, minFindings] = validateTree(tmpDir);
+    assert.deepEqual(minFindings, []);
+    fs.mkdirSync(path.join(tmpDir, "dist"), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmpDir, "dist", "startups.json"),
+      canonicalJson(minPayload).replace(/\n/g, "\r\n"),
+      "utf8",
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, "dist", "stats.json"),
+      canonicalJson(minStats).replace(/\n/g, "\r\n"),
+      "utf8",
+    );
+    assert.deepEqual(writeOrCheck(tmpDir, minPayload, minStats, true), []);
+
+    fs.writeFileSync(
+      path.join(tmpDir, "dist", "startups.json"),
+      `\uFEFF${canonicalJson(minPayload)}`,
+      "utf8",
+    );
+    const bomFindings = writeOrCheck(tmpDir, minPayload, minStats, true);
+    assert.equal(bomFindings.length, 1);
+    assert.ok(bomFindings[0]?.includes("dist/startups.json: stale"));
+  });
+});
+
+test("test_payload_shape_for_mcp", () => {
+  const [payload, , findings] = validateTree(ROOT);
+  assert.deepEqual(findings, []);
+  assert.ok(Array.isArray(payload.companies));
+  assert.ok(Array.isArray(payload.tracks));
+  assert.ok(payload.fan_favorites !== undefined);
+  const first = payload.companies[0];
+  assert.ok(first !== undefined);
+  for (const key of [
+    "id",
+    "name",
+    "website",
+    "website_host",
+    "hq_city",
+    "sector",
+    "description",
+    "sources",
+    "edition_groups",
+  ]) {
+    assert.ok(Object.hasOwn(first, key), key);
+  }
+  assert.equal(payload.latest_edition_status, "unranked honorees");
+  assert.ok(payload.april_verified_edition.includes("will rank companies"));
+});
+
+test("test_forbidden_terms_detector", () => {
+  const prohibited = "vo" + "te";
+  const otherProhibited = "ball" + "ot";
+  assert.ok(FORBIDDEN_WORDS.test(prohibited));
+  assert.ok(FORBIDDEN_WORDS.test(otherProhibited));
+  assert.equal(FORBIDDEN_WORDS.test("rate rating rater nominate favorite"), false);
+});
+
+test("test_colorado_abbreviation_detector", () => {
+  const abbreviation = "C" + "O";
+  const findings = textFindings(`Denver, ${abbreviation}\n`, "x.md");
+  assert.ok(findings.some((finding) => finding.includes("Colorado")));
+  assert.deepEqual(textFindings("Denver, Colorado\n", "x.md"), []);
+  assert.ok(COLORADO_ABBREVIATION.test(`Denver, ${abbreviation}`));
+});
+
+interface ServerRegistryDoc {
+  name: string;
+  title: string;
+  version: string;
+  description: string;
+  repository: { url: string; source: string };
+  remotes: Array<{ type: string; url: string }>;
+}
+
+test("test_server_registry_metadata", () => {
+  const server = loadJson<ServerRegistryDoc>(path.join(ROOT, "server.json"));
+  assert.equal(server.name, "io.github.Colorado-Startups/ascendus");
+  assert.equal(server.title, "Ascendus by Colorado Startups");
+  assert.equal(server.version, "1.0.0");
+  assert.ok(server.description.length <= 100);
+  assert.ok(server.description.includes("AI agent run by Colorado Startups"));
+  assert.equal(server.repository.url, "https://github.com/Colorado-Startups/startup-leaderboard");
+  assert.equal(server.repository.source, "github");
+  assert.equal(server.remotes[0]?.type, "streamable-http");
+  assert.equal(server.remotes[0]?.url, "https://coloradostartups.org/mcp/ascendus");
+});
+
+test("test_plugin_metadata_has_no_email_keys", () => {
+  const paths: readonly string[] = [
+    path.join(ROOT, ".claude-plugin", "marketplace.json"),
+    path.join(ROOT, "plugins", "ascendus", ".claude-plugin", "plugin.json"),
+    path.join(ROOT, "plugins", "ascendus", ".mcp.json"),
+  ];
+  for (const filePath of paths) {
+    assert.equal(collectKeys(loadJson(filePath)).has("email"), false, filePath);
+  }
+});
+
+test("test_skill_discloses_agent_and_lists_five_tools", () => {
+  const skill = fs.readFileSync(
+    path.join(ROOT, "plugins", "ascendus", "skills", "ascendus", "SKILL.md"),
+    "utf8",
+  );
+  assert.ok(skill.includes("Ascendus is an AI agent run by Colorado Startups."));
+  for (const tool of ["search_startups", "top_growth", "fan_favorites", "startup_profile", "sector_stats"]) {
+    assert.ok(skill.includes(tool), tool);
+  }
+});

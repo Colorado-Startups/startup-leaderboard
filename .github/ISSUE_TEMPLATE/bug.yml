@@ -45,7 +45,7 @@ body:
       label: Reproduction steps
       description: Numbered steps, exact commands or exact tool calls.
       placeholder: |
-        1. Run python3 -I scripts/validate_and_build.py --check
+        1. Run node scripts/validate_and_build.ts --check
         2. Read the output
     validations:
       required: true

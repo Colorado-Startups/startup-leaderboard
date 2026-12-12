@@ -30,24 +30,30 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+
       - name: Validate repository data
         run: |
-          python3 -I tools/checks.py
-          python3 -I scripts/validate_and_build.py --check
-          python3 -I scripts/test_leaderboard.py
+          node tools/checks.ts
+          node scripts/validate_and_build.ts --check
+          node --test scripts/test_leaderboard.ts
 
       - name: Validate registry metadata
         run: |
-          python3 - <<'PY'
-          import json
-          doc = json.load(open('server.json', encoding='utf-8'))
-          assert doc['name'] == 'io.github.Colorado-Startups/ascendus'
-          assert doc['version']
-          assert len(doc['description']) <= 100
-          assert doc['remotes'][0]['type'] == 'streamable-http'
-          assert doc['remotes'][0]['url'] == 'https://coloradostartups.org/mcp/ascendus'
-          print('server.json: clean')
-          PY
+          node -e '
+          const fs = require("node:fs");
+          const assert = require("node:assert/strict");
+          const doc = JSON.parse(fs.readFileSync("server.json", "utf8"));
+          assert.equal(doc.name, "io.github.Colorado-Startups/ascendus");
+          assert.ok(doc.version);
+          assert.ok(doc.description.length <= 100);
+          assert.equal(doc.remotes[0].type, "streamable-http");
+          assert.equal(doc.remotes[0].url, "https://coloradostartups.org/mcp/ascendus");
+          console.log("server.json: clean");
+          '
 
       - name: Install cosign
         uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
@@ -92,42 +98,27 @@ jobs:
             echo "Live endpoint is not ready; skipping MCP Registry publish."
             exit 0
           fi
-          if python3 - <<'PY'
-          import json
-          import sys
-
-          raw = open("ascendus-probe-response.json", encoding="utf-8").read()
-
-          def valid_message(message):
-              return (
-                  isinstance(message, dict)
-                  and message.get("jsonrpc") == "2.0"
-                  and message.get("id") == 1
-                  and isinstance(message.get("result"), dict)
-              )
-
-          def candidates(text):
-              try:
-                  yield json.loads(text)
-              except ValueError:
-                  pass
-              for line in text.splitlines():
-                  if not line.startswith("data:"):
-                      continue
-                  payload = line[5:].strip()
-                  if not payload:
-                      continue
-                  try:
-                      yield json.loads(payload)
-                  except ValueError:
-                      pass
-
-          if any(valid_message(message) for message in candidates(raw)):
-              print("Ascendus endpoint returned an initialize JSON-RPC result.")
-          else:
-              print("Ascendus endpoint did not return an initialize JSON-RPC result.")
-              sys.exit(1)
-          PY
+          if node -e '
+          const fs = require("node:fs");
+          const raw = fs.readFileSync("ascendus-probe-response.json", "utf8");
+          const valid = (m) =>
+            m && typeof m === "object" && !Array.isArray(m) &&
+            m.jsonrpc === "2.0" && m.id === 1 && m.result && typeof m.result === "object" && !Array.isArray(m.result);
+          const candidates = [];
+          try { candidates.push(JSON.parse(raw)); } catch {}
+          for (const line of raw.split(/\r?\n/)) {
+            if (!line.startsWith("data:")) continue;
+            const payload = line.slice(5).trim();
+            if (!payload) continue;
+            try { candidates.push(JSON.parse(payload)); } catch {}
+          }
+          if (candidates.some(valid)) {
+            console.log("Ascendus endpoint returned an initialize JSON-RPC result.");
+          } else {
+            console.log("Ascendus endpoint did not return an initialize JSON-RPC result.");
+            process.exit(1);
+          }
+          '
           then
             echo "MCP initialize probe passed."
           else

@@ -5,7 +5,7 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "build": {
-    "command": "python3 -I ../scripts/validate_and_build.py"
+    "command": "node ../scripts/validate_and_build.ts"
   },
   "observability": {
     "enabled": true,

@@ -496,6 +496,15 @@ test("test_dist_bundles_are_current", () => {
       "utf8",
     );
     assert.deepEqual(writeOrCheck(tmpDir, minPayload, minStats, true), []);
+
+    fs.writeFileSync(
+      path.join(tmpDir, "dist", "startups.json"),
+      `\uFEFF${canonicalJson(minPayload)}`,
+      "utf8",
+    );
+    const bomFindings = writeOrCheck(tmpDir, minPayload, minStats, true);
+    assert.equal(bomFindings.length, 1);
+    assert.ok(bomFindings[0]?.includes("dist/startups.json: stale"));
   });
 });
 

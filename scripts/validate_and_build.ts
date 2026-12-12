@@ -488,7 +488,7 @@ export function textFindings(text: string, filePath: string): string[] {
   return findings;
 }
 
-const UTF8_DECODER = new TextDecoder("utf-8", { fatal: true });
+const UTF8_DECODER = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
 
 export function readText(filePath: string): string {
   const raw = fs.readFileSync(filePath);

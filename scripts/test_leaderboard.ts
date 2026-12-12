@@ -17,6 +17,7 @@ import {
   EXPECTED_CRITERIA,
   FORBIDDEN_WORDS,
   bayesianScore,
+  canonicalJson,
   loadJson,
   normalizedHost,
   parseCompanyYaml,
@@ -288,12 +289,19 @@ test("test_duplicate_edition_id_rejection", () => {
 test("test_explicit_443_host_normalization", () => {
   assert.equal(normalizedHost("https://example.com"), normalizedHost("https://example.com:443"));
   assert.equal(normalizedHost("https://www.example.com:443"), "example.com");
+  assert.equal(normalizedHost("https:example.com"), "");
   const text = companyText("sample", "sample.example.com");
   const [data, errors] = parseCompanyYaml(text, "sample.yaml");
   assert.deepEqual(errors, []);
   data.website = "https://sample.example.com:443";
   data.sources = ["https://sample.example.com:443/news/sample-release"];
   assert.deepEqual(validateCompany(data, "sample.yaml"), []);
+
+  data.website = "https:sample.example.com";
+  data.sources = ["https:sample.example.com/news/sample-release"];
+  const missingDelimiterFindings = validateCompany(data, "sample.yaml");
+  assert.ok(missingDelimiterFindings.some((finding) => finding.includes("website must be an https URL")));
+  assert.ok(missingDelimiterFindings.some((finding) => finding.includes("source 1 must be an https URL")));
 });
 
 test("test_invalid_source_port_rejected", () => {
@@ -325,6 +333,21 @@ test("test_validation_failure_does_not_overwrite_dist", () => {
       assert.equal(fs.readFileSync(path.join(tmpDir, "dist", name), "utf8"), '{"sentinel": true}\n');
     }
   });
+
+  withTempDir((tmpDir) => {
+    makeMinimalTree(tmpDir, false);
+    const companyPath = path.join(tmpDir, "data", "companies", "first.yaml");
+    const rawBytes = fs.readFileSync(companyPath);
+    fs.writeFileSync(companyPath, Buffer.concat([rawBytes, Buffer.from([0xe9])]));
+    fs.mkdirSync(path.join(tmpDir, "dist"), { recursive: true });
+    for (const name of ["startups.json", "stats.json"]) {
+      fs.writeFileSync(path.join(tmpDir, "dist", name), '{"sentinel": true}\n', "utf8");
+    }
+    assert.throws(() => validateAndMaybeWrite(tmpDir, false), /first\.yaml.*invalid UTF-8/);
+    for (const name of ["startups.json", "stats.json"]) {
+      assert.equal(fs.readFileSync(path.join(tmpDir, "dist", name), "utf8"), '{"sentinel": true}\n');
+    }
+  });
 });
 
 test("test_seven_criteria_weights_sum_to_one", () => {
@@ -352,6 +375,11 @@ test("test_wrong_weight_sum_rejected", () => {
   fan.criteria[0].weight = 0.21;
   const findings = validateRubric(rubric);
   assert.ok(findings.some((finding) => finding.includes("not 1.00")));
+
+  fan.criteria[0].weight = 0.20001;
+  const subBasisFindings = validateRubric(rubric);
+  assert.ok(subBasisFindings.some((finding) => finding.includes("not 1.00")));
+  assert.ok(subBasisFindings.some((finding) => finding.includes("official rubric")));
 });
 
 test("test_rubric_validator_accepts_ordinary_json_numbers", () => {
@@ -424,12 +452,51 @@ test("test_seed_matches_rubric_and_starts_empty", () => {
   assert.deepEqual(seed.entries, []);
   assert.equal(seed.status, "collecting");
   assert.equal(seed.min_ratings, 5);
+
+  const rawCriteria = Array.isArray(seed.criteria)
+    ? (seed.criteria as Array<{ id: string; label: string; weight: number }>)
+    : [];
+  const reorderedKeysSeed: SeedDoc = {
+    ...seed,
+    criteria: rawCriteria.map((item) => ({ weight: item.weight, label: item.label, id: item.id })),
+  };
+  assert.deepEqual(validateSeed(reorderedKeysSeed, rubric), []);
+
+  const reorderedItemsSeed: SeedDoc = {
+    ...seed,
+    criteria: [...rawCriteria].reverse(),
+  };
+  assert.ok(validateSeed(reorderedItemsSeed, rubric).some((finding) => finding.includes("criteria must match")));
+
+  const changedValueSeed: SeedDoc = {
+    ...seed,
+    criteria: rawCriteria.map((item, idx) => (idx === 0 ? { ...item, weight: 0.21 } : item)),
+  };
+  assert.ok(validateSeed(changedValueSeed, rubric).some((finding) => finding.includes("criteria must match")));
 });
 
 test("test_dist_bundles_are_current", () => {
   const [payload, stats, findings] = validateTree(ROOT);
   findings.push(...writeOrCheck(ROOT, payload, stats, true));
   assert.deepEqual(findings, []);
+
+  withTempDir((tmpDir) => {
+    makeMinimalTree(tmpDir, false);
+    const [minPayload, minStats, minFindings] = validateTree(tmpDir);
+    assert.deepEqual(minFindings, []);
+    fs.mkdirSync(path.join(tmpDir, "dist"), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmpDir, "dist", "startups.json"),
+      canonicalJson(minPayload).replace(/\n/g, "\r\n"),
+      "utf8",
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, "dist", "stats.json"),
+      canonicalJson(minStats).replace(/\n/g, "\r\n"),
+      "utf8",
+    );
+    assert.deepEqual(writeOrCheck(tmpDir, minPayload, minStats, true), []);
+  });
 });
 
 test("test_payload_shape_for_mcp", () => {

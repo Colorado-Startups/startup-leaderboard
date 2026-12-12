@@ -13,6 +13,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 
 export type YamlScalar = string | number | boolean;
 
@@ -434,6 +435,7 @@ export function parseNotesYaml(text: string, filePath: string): [Record<string, 
 }
 
 function tryParseUrl(rawUrl: string): URL | null {
+  if (!/^https?:\/\//i.test(rawUrl)) return null;
   try {
     return new URL(rawUrl);
   } catch {
@@ -486,12 +488,20 @@ export function textFindings(text: string, filePath: string): string[] {
   return findings;
 }
 
-export function loadJson<T = unknown>(filePath: string): T {
-  return JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
-}
+const UTF8_DECODER = new TextDecoder("utf-8", { fatal: true });
 
 export function readText(filePath: string): string {
-  return fs.readFileSync(filePath, "utf8");
+  const raw = fs.readFileSync(filePath);
+  try {
+    return UTF8_DECODER.decode(raw);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    throw new Error(`${filePath}: invalid UTF-8 (${message})`);
+  }
+}
+
+export function loadJson<T = unknown>(filePath: string): T {
+  return JSON.parse(readText(filePath)) as T;
 }
 
 export function validateCompany(data: CompanyRecord, filePath: string): string[] {
@@ -667,11 +677,6 @@ export function validateEdition(data: EditionRecord, filePath: string, companyId
   return findings;
 }
 
-function toBasisPoints(value: unknown): number | null {
-  if (typeof value !== "number" || !Number.isFinite(value)) return null;
-  return Math.round(value * 10000);
-}
-
 export function validateRubric(doc: RubricDoc): string[] {
   const findings: string[] = [];
   const tracks = doc.tracks;
@@ -701,20 +706,18 @@ export function validateRubric(doc: RubricDoc): string[] {
     if (ids.length !== EXPECTED_CRITERIA.length || ids.some((id, i) => id !== EXPECTED_CRITERIA[i])) {
       findings.push("rubric/tracks.json: criteria ids or order do not match the official rubric");
     }
-    const weightBps: number[] = [];
+    const rawWeights: number[] = [];
     for (const c of criteria) {
-      if (c && typeof c === "object") {
-        const bps = toBasisPoints(c.weight);
-        if (bps !== null) weightBps.push(bps);
+      if (c && typeof c === "object" && typeof c.weight === "number" && Number.isFinite(c.weight)) {
+        rawWeights.push(c.weight);
       }
     }
-    if (weightBps.length === 7) {
-      const totalBps = weightBps.reduce((sum, w) => sum + w, 0);
-      if (totalBps !== 10000) {
-        findings.push(`rubric/tracks.json: criteria weights sum to ${(totalBps / 10000).toFixed(2)}, not 1.00`);
+    if (rawWeights.length === 7) {
+      const total = rawWeights.reduce((sum, w) => sum + w, 0);
+      if (Math.abs(total - 1.0) > 1e-12) {
+        findings.push(`rubric/tracks.json: criteria weights sum to ${total}, not 1.00`);
       }
-      const expectedBps = EXPECTED_WEIGHTS.map((w) => Math.round(w * 10000));
-      if (weightBps.some((w, i) => w !== expectedBps[i])) {
+      if (rawWeights.some((w, i) => w !== EXPECTED_WEIGHTS[i])) {
         findings.push("rubric/tracks.json: criteria weights do not match the official rubric");
       }
     } else {
@@ -774,7 +777,7 @@ export function validateSeed(doc: SeedDoc, rubric: RubricDoc): string[] {
     findings.push("data/fan-favorites/2026-seed.json: the initial entries list must be empty");
   }
   const fan = (rubric.tracks ?? []).find((track) => track.id === "fan-favorites");
-  if (JSON.stringify(doc.criteria) !== JSON.stringify(fan?.criteria)) {
+  if (!isDeepStrictEqual(doc.criteria, fan?.criteria)) {
     findings.push("data/fan-favorites/2026-seed.json: criteria must match rubric/tracks.json");
   }
   return findings;
@@ -1023,7 +1026,7 @@ export function writeOrCheck(
     if (checkOnly) {
       if (!fs.existsSync(filePath)) {
         findings.push(`${rel}: missing; run node scripts/validate_and_build.ts`);
-      } else if (readText(filePath) !== wanted) {
+      } else if (readText(filePath).replace(/\r\n/g, "\n") !== wanted) {
         findings.push(`${rel}: stale; run node scripts/validate_and_build.ts`);
       }
     } else {
@@ -1102,6 +1105,18 @@ export function selfTest(): number {
   record(
     "period guard",
     validateCompany(noPeriod, "sample.yaml").some((item) => item.includes("period")),
+  );
+
+  const noAuthority: CompanyRecord = {
+    ...parsed,
+    website: "https:sample.example.com",
+    sources: ["https:sample.example.com"],
+  };
+  const noAuthorityFindings = validateCompany(noAuthority, "sample.yaml");
+  record(
+    "missing authority delimiter rejected",
+    noAuthorityFindings.some((item) => item.includes("website must be an https URL")) &&
+      noAuthorityFindings.some((item) => item.includes("source 1 must be an https URL")),
   );
 
   const editionText =

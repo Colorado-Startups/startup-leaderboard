@@ -1,12 +1,20 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ascendus",
-  "main": "src/index.mjs",
+  "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "build": {
     "command": "node ../scripts/validate_and_build.ts"
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ascendus-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,
@@ -17,5 +25,10 @@
   },
   "triggers": {
     "crons": ["0 6 * * 1"]
+  },
+  "vars": {
+    "EDITION": "2026-honorees",
+    "VISIBILITY_MODE": "top-public",
+    "SITE_URL": "https://coloradostartups.org"
   }
 }

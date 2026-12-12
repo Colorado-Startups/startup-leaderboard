@@ -31,13 +31,14 @@ flowchart LR
 
 | Gate | Command |
 | --- | --- |
+| Typecheck | `npx tsc --noEmit` |
 | Text checks self-test | `node tools/checks.ts --self-test` |
 | Text checks | `node tools/checks.ts` |
 | Data validation and dist freshness | `node scripts/validate_and_build.ts --check` |
 | Validator self-test | `node scripts/validate_and_build.ts --self-test` |
 | Unit tests | `node --test scripts/test_leaderboard.ts` |
-| MCP syntax and behavior | `node --check mcp/core.mjs`, `node --check mcp/stdio-server.mjs`, `node --test mcp/test-stdio.mjs` |
-| Worker tests | `node --test worker/test/worker.test.mjs` |
+| MCP dual-spec tests (`2026-07-28` + `2025-06-18`) | `node --test mcp/test-stdio.ts` |
+| Worker and D1 tests | `node --test worker/test/worker.test.ts` |
 
 ## Data contract
 
@@ -49,6 +50,9 @@ flowchart LR
 | `rubric/tracks.json` | Three official tracks; seven Fan Favorites criteria; weights sum to `1.00`; `C = 3.0`, `m = 10`, `24` months decay, `min_public = 5`, `top-public` |
 | `data/fan-favorites/2026-seed.json` | `status: collecting`, `min_ratings: 5`, `entries: []` |
 | `dist/` | Deterministic output from `scripts/validate_and_build.ts` |
+| `product.lock` | Pinned upstream `Colorado-Startups/leaderbeard` commit SHA |
+| `leaderboard.config.yaml` | Leaderbeard community config (`startups`, `Ascendus`, March->April `$` proof + 7-criteria Karma) |
+| `worker/` | Cloudflare D1 schema (`0001_init.sql`), `wrangler.jsonc`, rating/proof intake, and dual-spec `/mcp` |
 
 ## Safety boundaries
 

@@ -67,14 +67,53 @@
         "scale_min": 1,
         "scale_max": 5,
         "verification": ["Cloudflare Turnstile", "1-click email verification"],
-        "minimum_verified_ratings": 10,
+        "minimum_verified_ratings": 5,
+        "recency_decay_half_life_months": 24,
+        "visibility_default": "top-public",
         "bayesian_smoothing": {
           "formula": "Score = (v/(v+10))*R + (10/(v+10))*C",
           "v": "verified rating count",
           "R": "mean of the company's verified ratings",
-          "C": "mean rating across all rated companies",
+          "C": 3.0,
           "m": 10
-        }
+        },
+        "tiers": [
+          {
+            "id": "peak-backer",
+            "label": "Peak Backer",
+            "min": 4.3,
+            "max": 5.0,
+            "public_default": true
+          },
+          {
+            "id": "basecamp-ally",
+            "label": "Basecamp Ally",
+            "min": 3.6,
+            "max": 4.29,
+            "public_default": true
+          },
+          {
+            "id": "trail-partner",
+            "label": "Trail Partner",
+            "min": 2.8,
+            "max": 3.59,
+            "public_default": true
+          },
+          {
+            "id": "rocky-path",
+            "label": "Rocky Path",
+            "min": 2.0,
+            "max": 2.79,
+            "public_default": false
+          },
+          {
+            "id": "greedy-goblin",
+            "label": "Greedy Goblin",
+            "min": 1.0,
+            "max": 1.99,
+            "public_default": false
+          }
+        ]
       },
       "criteria": [
         {

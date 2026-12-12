@@ -2380,7 +2380,7 @@
     ],
     "edition": "2026-honorees",
     "entries": [],
-    "min_ratings": 10,
+    "min_ratings": 5,
     "status": "collecting"
   },
   "latest_edition": "2026-honorees",
@@ -2508,19 +2508,58 @@
       "ranking_direction": "descending",
       "rating": {
         "bayesian_smoothing": {
-          "C": "mean rating across all rated companies",
+          "C": 3,
           "R": "mean of the company's verified ratings",
           "formula": "Score = (v/(v+10))*R + (10/(v+10))*C",
           "m": 10,
           "v": "verified rating count"
         },
-        "minimum_verified_ratings": 10,
+        "minimum_verified_ratings": 5,
+        "recency_decay_half_life_months": 24,
         "scale_max": 5,
         "scale_min": 1,
+        "tiers": [
+          {
+            "id": "peak-backer",
+            "label": "Peak Backer",
+            "max": 5,
+            "min": 4.3,
+            "public_default": true
+          },
+          {
+            "id": "basecamp-ally",
+            "label": "Basecamp Ally",
+            "max": 4.29,
+            "min": 3.6,
+            "public_default": true
+          },
+          {
+            "id": "trail-partner",
+            "label": "Trail Partner",
+            "max": 3.59,
+            "min": 2.8,
+            "public_default": true
+          },
+          {
+            "id": "rocky-path",
+            "label": "Rocky Path",
+            "max": 2.79,
+            "min": 2,
+            "public_default": false
+          },
+          {
+            "id": "greedy-goblin",
+            "label": "Greedy Goblin",
+            "max": 1.99,
+            "min": 1,
+            "public_default": false
+          }
+        ],
         "verification": [
           "Cloudflare Turnstile",
           "1-click email verification"
-        ]
+        ],
+        "visibility_default": "top-public"
       }
     }
   ]

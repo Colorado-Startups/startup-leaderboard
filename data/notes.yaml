@@ -1,4 +1,4 @@
 # Short public notes shown under a company on the board, keyed by company id.
-# Facts only, each with its date. scripts/validate_and_build.py
+# Facts only, each with its date. scripts/validate_and_build.ts
 # checks every key against data/companies/.
 harvest-hosts: "Acquisition announced 2026-09-30."

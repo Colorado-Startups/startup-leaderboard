@@ -64,10 +64,10 @@ The April verified edition will rank companies by 3-year revenue and funding gro
 ```text
 Score = (v/(v+10))*R + (10/(v+10))*C
 
-v = verified rating count
+v = verified rating count (minimum 5 for public tiers in top-public mode; 24-month recency decay half-life)
 R = company mean rating
-C = global mean rating
-m = 10 minimum verified ratings
+C = 3.0 global prior mean
+m = 10 Bayesian shrinkage weight
 ```
 
 ## 🤖 Ascendus MCP
@@ -288,7 +288,7 @@ This directory combines a Caruso-inspired focus on local company leadership with
 | `data/editions/` | Edition membership and publication metadata |
 | `data/fan-favorites/2026-seed.json` | Empty initial Fan Favorites aggregate |
 | `rubric/tracks.json` | Machine-readable track rules |
-| `scripts/validate_and_build.py` | Validator and deterministic bundle builder |
+| `scripts/validate_and_build.ts` | Strict Node 24 TypeScript validator and deterministic bundle builder |
 | `dist/startups.json` | Public directory bundle used by the offline MCP runner |
 | `dist/stats.json` | Public counts by sector and headquarters |
 | `mcp/stdio-server.mjs` | Optional offline stdio MCP runner |
@@ -297,10 +297,15 @@ This directory combines a Caruso-inspired focus on local company leadership with
 ## ✅ Verify locally
 
 ```bash
-python3 -I tools/checks.py --self-test
-python3 -I tools/checks.py
-python3 -I scripts/validate_and_build.py --check
-python3 -I scripts/test_leaderboard.py
+node tools/checks.ts --self-test
+node tools/checks.ts
+node scripts/validate_and_build.ts --self-test
+node scripts/validate_and_build.ts --check
+node --test scripts/test_leaderboard.ts
+node --check mcp/core.mjs
+node --check mcp/stdio-server.mjs
+node --test mcp/test-stdio.mjs
+node --test worker/test/worker.test.mjs
 ```
 
 ## 🧭 Project and contribution paths

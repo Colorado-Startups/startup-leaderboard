@@ -39,7 +39,7 @@
     "Westminster": 2,
     "Windsor": 1
   },
-  "minimum_verified_ratings": 10,
+  "minimum_verified_ratings": 5,
   "schema_version": 1,
   "sectors": {
     "AI and data": 4,

@@ -30,7 +30,7 @@ flowchart TD
 | ---: | --- |
 | 1 | Read `AGENTS.md` before editing |
 | 2 | Keep changes small and public-safe |
-| 3 | Rebuild `dist/` after data or rubric edits with `python3 -I scripts/validate_and_build.py` |
+| 3 | Rebuild `dist/` after data or rubric edits with `node scripts/validate_and_build.ts` |
 | 4 | Run every gate in `AGENTS.md` before handoff |
 | 5 | Report files changed, commands run, exact results and unfinished work |
 

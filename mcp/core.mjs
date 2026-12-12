@@ -179,11 +179,11 @@ export function createHandlers(getData) {
 
     fan_favorites: withData((data, args) => {
       const limit = clampLimit(args.limit, 10);
-      const favorites = data.fan_favorites || { entries: [], status: "collecting", min_ratings: 10 };
+      const favorites = data.fan_favorites || { entries: [], status: "collecting", min_ratings: 5 };
       const entries = (favorites.entries || []).slice(0, limit);
       const message = entries.length
         ? markdownTable(["Company", "Score", "Verified ratings"], entries.map((entry) => [entry.name || entry.company, String(entry.score ?? ""), String(entry.verified_ratings ?? "")]))
-        : `Fan Favorites is collecting verified ratings. The minimum is ${favorites.min_ratings || 10} verified ratings.`;
+        : `Fan Favorites is collecting verified ratings. The minimum is ${favorites.min_ratings || 5} verified ratings.`;
       return result({ edition: favorites.edition, status: favorites.status, min_ratings: favorites.min_ratings, entries }, message);
     }),
 

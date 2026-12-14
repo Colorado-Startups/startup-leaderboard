@@ -31,14 +31,22 @@ export interface CorridorInfo {
 }
 
 export const CORRIDORS: readonly CorridorInfo[] = [
-  { id: "photon-mountain", domain: "photonmountain.co", coverage: "Boulder, Golden, Arvada, Denver" },
+  {
+    id: "photon-mountain",
+    domain: "photonmountain.co",
+    coverage: "North and West Denver, Boulder, Golden, Arvada, and surrounding suburbs",
+  },
   { id: "space-peak", domain: "spacepeak.co", coverage: "Colorado Springs, Fountain" },
   { id: "fusion-canyon", domain: "fusioncanyon.co", coverage: "Fort Collins, Loveland, Windsor" },
-  { id: "genome-basin", domain: "genomebasin.co", coverage: "Fitzsimons / CU Anschutz (Aurora life sciences)" },
+  {
+    id: "genome-basin",
+    domain: "genomebasin.co",
+    coverage: "South and Central Denver, Fitzsimons / CU Anschutz (Aurora), Englewood, Lakewood, Littleton, and surrounding suburbs",
+  },
   {
     id: "aero-plateau",
     domain: "aeroplateau.co",
-    coverage: "DIA / CASP through Aurora to Centennial Airport (Centennial, Englewood, Lone Tree)",
+    coverage: "DIA / CASP through Aurora to Centennial Airport (Centennial, Lone Tree, and surrounding suburbs)",
   },
   { id: "therma-mesa", domain: "thermamesa.co", coverage: "Durango / Southwest Colorado" },
   { id: "elsewhere", domain: "", coverage: "Colorado communities outside the 6 locked regions" },

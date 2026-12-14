@@ -31,6 +31,8 @@ interface RpcReply {
       readonly count?: number;
       readonly companies?: ReadonlyArray<{ readonly id?: string }>;
       readonly status?: string;
+      readonly track?: string;
+      readonly message?: string;
       readonly min_ratings?: number;
       readonly entries?: readonly unknown[];
     };
@@ -143,4 +145,15 @@ test("fan_favorites reports collecting status", async () => {
   assert.equal(response?.result?.structuredContent?.status, "collecting");
   assert.equal(response?.result?.structuredContent?.min_ratings, 5);
   assert.deepEqual(response?.result?.structuredContent?.entries, []);
+});
+
+test("top_growth distinguishes revenue-growth vs funding-growth past-year track messages", async () => {
+  const responses = await roundTrip([
+    { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "top_growth", arguments: { track: "revenue-growth" } } },
+    { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "top_growth", arguments: { track: "funding-growth" } } },
+  ]);
+  assert.equal(responses[0]?.result?.structuredContent?.track, "revenue-growth");
+  assert.match(responses[0]?.result?.structuredContent?.message ?? "", /Revenue \+ Fundraised Amount \+ Costs/);
+  assert.equal(responses[1]?.result?.structuredContent?.track, "funding-growth");
+  assert.match(responses[1]?.result?.structuredContent?.message ?? "", /past-year verified fundraised amount and total/);
 });

@@ -7,3 +7,8 @@ description: "Builds and runs data centers. Cloud, technology and AI customers u
 sources:
   - "https://www.stackinfra.com/about/contact/"
   - "https://stackinfra.com"
+corridor: genome-basin
+address: "1700 Broadway, Suite 1750, Denver, Colorado 80290"
+lat: 39.743415
+lon: -104.987303
+geo_source: "https://www.sec.gov/Archives/edgar/data/0001960581/000196058123000006/primary_doc.xml"

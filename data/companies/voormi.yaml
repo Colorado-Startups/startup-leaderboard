@@ -6,3 +6,8 @@ sector: "Consumer and retail"
 description: "Makes performance apparel and sensor-equipped clothing. It sells them online and through its own stores."
 sources:
   - "https://voormi.com/"
+corridor: therma-mesa
+address: "169 Pagosa Street, PAGOSA SPRINGS, Colorado 81147"
+lat: 37.268862
+lon: -107.004263
+geo_source: "https://voormi.com/"

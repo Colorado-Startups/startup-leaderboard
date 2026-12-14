@@ -7,3 +7,8 @@ sector: "Quantum and photonics"
 description: "Builds trapped-ion quantum computers and the software to program them. Research and commercial customers use them."
 sources:
   - "https://www.quantinuum.com/press-releases/introducing-quantinuum"
+corridor: photon-mountain
+address: "303 S Technology Court, Broomfield, Colorado 80021"
+lat: 39.917973
+lon: -105.114643
+geo_source: "https://www.quantinuum.com/company/about"

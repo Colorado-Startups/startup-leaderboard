@@ -6,3 +6,8 @@ sector: "Space and aerospace"
 description: "Makes telescopes, antennas and software. Its tools give government and commercial space operators a shared view of objects in orbit."
 sources:
   - "https://citra.space"
+corridor: space-peak
+address: "4815 List Drive, Suite 102, Colorado Springs, Colorado 80919"
+lat: 38.902199
+lon: -104.852543
+geo_source: "https://citra.space/"

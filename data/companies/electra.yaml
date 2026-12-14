@@ -7,3 +7,8 @@ sector: "Materials and manufacturing"
 description: "Makes high-purity iron from low-grade ores with an electrochemical process. The iron is for steelmakers and battery and magnet makers."
 sources:
   - "https://electra.earth/"
+corridor: photon-mountain
+address: "6400 Lookout Rd #200, Boulder, Colorado 80301"
+lat: 40.071781
+lon: -105.205007
+geo_source: "https://www.electra.earth/terms-conditions/"

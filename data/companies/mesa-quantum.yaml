@@ -6,3 +6,8 @@ sector: "Quantum and photonics"
 description: "Develops chip-scale quantum sensors and atomic clocks. Industry uses them for timing and navigation without relying on GPS."
 sources:
   - "https://mesaquantum.com"
+corridor: photon-mountain
+address: "2555 55th St, Suite 104, Boulder, Colorado 80301"
+lat: 40.025254
+lon: -105.225399
+geo_source: "https://www.sbir.gov/node/2684811"

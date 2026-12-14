@@ -8,3 +8,8 @@ description: "Develops laser-driven inertial fusion to make clean power. It also
 sources:
   - "https://xcimer.energy/faq/"
   - "https://xcimer.energy/"
+corridor: genome-basin
+address: "10325 East 47th Ave., Denver, Colorado 80238"
+lat: 39.782574
+lon: -104.868434
+geo_source: "https://xcimer.energy/"

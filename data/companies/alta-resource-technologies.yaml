@@ -6,3 +6,8 @@ sector: "Materials and manufacturing"
 description: "Develops protein-based separation technology for industrial supply chains. The technology recovers critical minerals and rare earths."
 sources:
   - "https://www.altatech.io/about"
+corridor: photon-mountain
+address: "955 10th St., Boulder, Colorado 80302"
+lat: 40.004667
+lon: -105.279964
+geo_source: "https://www.sec.gov/Archives/edgar/data/0002017047/000201704724000001/xslFormDX01/primary_doc.xml"

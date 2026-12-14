@@ -6,3 +6,8 @@ sector: "Software"
 description: "Runs a growth agency for small businesses. It builds websites, search visibility and data tracking systems."
 sources:
   - "https://sigdig.com/about/"
+corridor: photon-mountain
+address: "7133 Xavier Way, Westminster, Colorado 80030"
+lat: 39.82574
+lon: -105.049713
+geo_source: "https://myenglewoodchamber.org/list/member/sigdig-2253"

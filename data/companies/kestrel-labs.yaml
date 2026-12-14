@@ -6,3 +6,8 @@ sector: "Real estate and construction"
 description: "Builds software that checks building designs in BIM models against code requirements. Architects and engineers use it to catch violations early."
 sources:
   - "https://kestrellabs.com"
+corridor: photon-mountain
+address: "2420 17th St, 3rd Floor, Denver, Colorado 80202"
+lat: 39.758391
+lon: -105.00706
+geo_source: "https://kestrellabs.com/"

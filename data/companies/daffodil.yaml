@@ -8,3 +8,8 @@ description: "Builds donor-advised fund infrastructure and tools. Advisors, dono
 sources:
   - "https://www.prnewswire.com/news-releases/fintech-platform-daffodil-accelerates-philanthropic-giving-302484375.html"
   - "https://www.getdaffodil.com"
+corridor: photon-mountain
+address: "4534 Yates Street, Denver, Colorado 80212"
+lat: 39.779039
+lon: -105.050843
+geo_source: "https://www.getdaffodil.com/privacy"

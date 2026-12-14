@@ -6,3 +6,8 @@ sector: "Health care"
 description: "Provides virtual programs for teens and their families in Colorado. The programs help with substance use recovery and mental health."
 sources:
   - "https://anteloperecovery.com/about"
+corridor: photon-mountain
+address: "1035 Pearl St #313, Boulder, Colorado 80302"
+lat: 40.017506
+lon: -105.282148
+geo_source: "https://www.anteloperecovery.com/"

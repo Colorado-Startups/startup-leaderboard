@@ -6,3 +6,8 @@ sector: "Materials and manufacturing"
 description: "Makes a biochar-based cement replacement. Concrete producers use it to cut emissions and store carbon in concrete."
 sources:
   - "https://zerotwelve.com/"
+corridor: photon-mountain
+address: "1700 Washington Ave, Golden, Colorado 80401"
+lat: 39.751211
+lon: -105.217555
+geo_source: "https://www.zerotwelve.com/"

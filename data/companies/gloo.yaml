@@ -7,3 +7,8 @@ sector: "Software"
 description: "Provides a technology platform to help reach and care for people. Churches, faith-based groups and developers use it."
 sources:
   - "https://gloo.com/about"
+corridor: photon-mountain
+address: "831 Pearl Street, Boulder, Colorado 80302"
+lat: 40.016982
+lon: -105.284629
+geo_source: "https://www.sec.gov/Archives/edgar/data/2069785/000000000025010356/0000000000-25-010356-index.htm"

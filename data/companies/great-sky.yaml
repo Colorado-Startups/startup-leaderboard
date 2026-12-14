@@ -6,3 +6,4 @@ sector: "Quantum and photonics"
 description: "Develops hardware for AI computing. It pairs superconducting circuits with optical links to run models."
 sources:
   - "https://greatsky.ai"
+corridor: photon-mountain

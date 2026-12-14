@@ -7,3 +7,8 @@ description: "Runs a business travel platform. Companies use it to book hotels, 
 sources:
   - "https://engine.com/company-news/hotel-engine-denver-tech-employer"
   - "https://engine.com/company-news/hotel-engine-rebrands-to-engine-adds-new-services"
+corridor: photon-mountain
+address: "1601 Wewatta St STE 250, Denver, Colorado 80202"
+lat: 39.753275
+lon: -105.002579
+geo_source: "https://engine.com/"

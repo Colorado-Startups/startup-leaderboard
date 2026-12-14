@@ -6,3 +6,8 @@ sector: "Fintech and insurance"
 description: "Provides stablecoin custody, payments and operational accounts through APIs. They are for businesses."
 sources:
   - "https://dakota.xyz/"
+corridor: photon-mountain
+address: "805 Dewey Ave, Boulder, Colorado 80304"
+lat: 40.023736
+lon: -105.286702
+geo_source: "https://dakota.xyz/"

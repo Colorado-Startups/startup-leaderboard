@@ -7,3 +7,4 @@ sector: "Real estate and construction"
 description: "Runs a software platform that lets homeowners sell their homes. It uses a flat-fee agent model instead of traditional listing commissions."
 sources:
   - "https://getridley.com/"
+corridor: photon-mountain

@@ -6,3 +6,8 @@ sector: "Education"
 description: "Provides a shared AI workspace. Students, educators and teams use it to work with multiple AI models together."
 sources:
   - "https://oedit.colorado.gov/press-release/boodlebox-selects-colorado-springs-for-headquarters-relocation-accelerating-ai"
+corridor: space-peak
+address: "11590 Ridgeline Dr, Ste 130, Colorado Springs, Colorado 80921"
+lat: 39.00189
+lon: -104.797871
+geo_source: "https://boodlebox.ai/policy/tos"

@@ -7,3 +7,8 @@ description: "Makes an analytics engine that stores what business data means. Da
 sources:
   - "https://www.credibledata.com/about"
   - "https://www.credibledata.com/"
+corridor: photon-mountain
+address: "1007 Pearl Street, Suite 220, Boulder, Colorado 80302"
+lat: 40.017439
+lon: -105.282477
+geo_source: "https://www.credibledata.com/privacy"

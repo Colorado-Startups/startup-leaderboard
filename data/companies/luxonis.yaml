@@ -7,3 +7,8 @@ sector: "Hardware and robotics"
 description: "Makes AI vision cameras and open-source software. Robots and automated machines use them for depth perception."
 sources:
   - "https://www.luxonis.com/"
+corridor: genome-basin
+address: "7901 Shaffer Pkwy, Littleton, Colorado 80127"
+lat: 39.573556
+lon: -105.132162
+geo_source: "https://docs.luxonis.com/assets/pdf/Product-Guide.pdf"

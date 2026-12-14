@@ -24,11 +24,11 @@ It answers only from the read-only Colorado Startup Leaderboard MCP server at `h
 
 | `corridor` | Domain | Coverage |
 | --- | --- | --- |
-| `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, Denver |
+| `photon-mountain` | `photonmountain.co` | North and West Denver, Boulder, Golden, Arvada, and surrounding suburbs |
 | `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
 | `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
-| `genome-basin` | `genomebasin.co` | Fitzsimons / CU Anschutz (Aurora life sciences) |
-| `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport (Centennial, Englewood, Lone Tree) |
+| `genome-basin` | `genomebasin.co` | South and Central Denver, Fitzsimons / CU Anschutz (Aurora), Englewood, Lakewood, Littleton, and surrounding suburbs |
+| `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport (Centennial, Lone Tree, and surrounding suburbs) |
 | `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
 | `elsewhere` | none | Colorado communities outside the 6 locked regions |
 
@@ -47,7 +47,7 @@ It answers only from the read-only Colorado Startup Leaderboard MCP server at `h
 | Topic | Required answer |
 | --- | --- |
 | 2026 Honorees | Unranked and listed A to Z. |
-| April verified edition | The April verified edition will rank companies by 3-year revenue and funding growth. |
+| April verified edition | The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs). |
 | Fan Favorites | Community ratings use seven weighted criteria and Bayesian smoothing with `m = 10`. |
 | Missing facts | Say the directory does not publish them. |
 | People and contact data | The directory does not publish people or contact data. |

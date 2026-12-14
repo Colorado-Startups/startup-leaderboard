@@ -6,3 +6,8 @@ sector: "Education"
 description: "Provides AI tools to plan lessons, create materials and support students. Teachers and school leaders use them."
 sources:
   - "https://www.magicschool.ai/privacy-security/terms-of-service"
+corridor: photon-mountain
+address: "4845 Pearl East Cir, Ste 118, Boulder, Colorado 80301"
+lat: 40.021253
+lon: -105.239681
+geo_source: "https://magicschool.ai/privacy-policy"

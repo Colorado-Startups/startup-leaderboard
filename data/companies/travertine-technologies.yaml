@@ -8,3 +8,8 @@ description: "Develops electrochemical processes for phosphate ore. Its processe
 sources:
   - "https://travertinetech.com/about/"
   - "https://www.prweb.com/releases/travertine-selected-by-arianne-for-partnership-on-next-gen-phosphate-technology-302607632.html"
+corridor: photon-mountain
+address: "5311 Western Ave, Suite 100, Boulder, Colorado 80301"
+lat: 40.017477
+lon: -105.229796
+geo_source: "https://travertinetech.com/"

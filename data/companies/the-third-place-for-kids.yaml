@@ -6,3 +6,8 @@ sector: "Nonprofit and community"
 description: "Runs a sensory-friendly community center. It is for families with neurodivergent and disabled children."
 sources:
   - "https://thethirdplaceforkids.org"
+corridor: aero-plateau
+address: "18860 Clarke Rd Unit 111, Parker, Colorado 80134"
+lat: 39.523284
+lon: -104.770145
+geo_source: "https://www.thethirdplaceforkids.org/"

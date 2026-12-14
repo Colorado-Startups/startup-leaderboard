@@ -23,12 +23,12 @@ flowchart LR
 
 ## 🏆 3 official tracks
 
-The April verified edition will rank companies by 3-year revenue and funding growth.
+The April verified edition will rank companies by past-year verified economic activity (`Revenue + Fundraised Amount + Costs`).
 
 | Track | 🌱 March intake | ✅ Verification | 🏆 Early April reveal | Public display |
 | --- | --- | --- | --- | --- |
-| 📈 Revenue Growth | Private submission | Accountant or financial-record verification | Ranked by 3-year verified revenue growth percentage | Revenue shown as a range only |
-| 💰 Funding Growth | Private submission | SEC Form D, press release, investor or company attestation | Ranked by 3-year verified funding growth percentage and total | Verified funding total when public evidence supports it |
+| 📈 Revenue Growth | Private submission | Accountant or financial-record verification | Ranked by past-year verified economic activity (`Revenue + Fundraised Amount + Costs`, $) | Activity shown as a range only |
+| 💰 Funding Growth | Private submission | SEC Form D, press release, investor or company attestation | Ranked by past-year verified fundraised amount and total ($) | Verified funding total when public evidence supports it |
 | ⭐ Fan Favorites | Nominate and rate Colorado companies | Turnstile plus 1-click email verification | Community-rated ranking after Bayesian smoothing | Seven criterion scores plus an overall score |
 
 ## 🧭 Current edition
@@ -41,11 +41,11 @@ The April verified edition will rank companies by 3-year revenue and funding gro
 
 | Corridor | Domain | Coverage |
 | --- | --- | --- |
-| `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, Denver |
+| `photon-mountain` | `photonmountain.co` | North and West Denver, Boulder, Golden, Arvada, and surrounding suburbs |
 | `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
 | `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
-| `genome-basin` | `genomebasin.co` | Fitzsimons / CU Anschutz (Aurora life sciences) |
-| `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport (Centennial, Englewood, Lone Tree) |
+| `genome-basin` | `genomebasin.co` | South and Central Denver, Fitzsimons / CU Anschutz (Aurora), Englewood, Lakewood, Littleton, and surrounding suburbs |
+| `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport (Centennial, Lone Tree, and surrounding suburbs) |
 | `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
 | `elsewhere` | none | Colorado communities outside the 6 locked regions |
 
@@ -56,7 +56,7 @@ The April verified edition will rank companies by 3-year revenue and funding gro
 | 1 | Product Innovation & Craft | 20% |
 | 2 | Customer Love & Traction | 20% |
 | 3 | Founder Grit & Leadership | 15% |
-| 4 | Colorado Community Impact | 15% |
+| 4 | World Impact, Goodwill & Ecosystem Benefit | 15% |
 | 5 | Team Culture & Workplace | 10% |
 | 6 | Category & Market Ambition | 10% |
 | 7 | Momentum & Velocity | 10% |

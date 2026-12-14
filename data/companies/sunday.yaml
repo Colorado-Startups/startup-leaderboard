@@ -6,3 +6,8 @@ sector: "Consumer and retail"
 description: "Sells subscription lawn and garden care plans. Homeowners receive seasonal treatments matched to their soil."
 sources:
   - "https://getsunday.com/"
+corridor: photon-mountain
+address: "1434 Spruce Street, Suite 100, Boulder, Colorado 80302"
+lat: 40.019488
+lon: -105.27721
+geo_source: "https://www.sec.gov/Archives/edgar/data/0001766266/000176626619000001/primary_doc.xml"

@@ -8,3 +8,8 @@ sources:
   - "https://www.sunblink.com/privacy-policy-hellokittyislandadventure"
   - "https://www.sunblink.com/tos"
   - "https://www.sunblink.com/"
+corridor: photon-mountain
+address: "1300 Walnut St., Suite 101, Boulder, Colorado 80302"
+lat: 40.017094
+lon: -105.278229
+geo_source: "https://www.sunblink.com/privacy"

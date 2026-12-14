@@ -7,3 +7,4 @@ description: "Runs an app where local restaurants and shops sell unsold food at 
 sources:
   - "https://www.goodiebag.co/news/goodie-bag-app-to-save-money-and-food-waste-in-the-springs"
   - "https://www.goodiebag.co/"
+corridor: photon-mountain

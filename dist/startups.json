@@ -125,17 +125,13 @@
       "website_host": "anteloperecovery.com"
     },
     {
-      "address": "2000 S. Colorado Blvd, Bldg1-2000 #188, Denver, Colorado 80222",
       "corridor": "genome-basin",
       "description": "Makes a mobile food and wellness journal. Its built-in AI coach helps people spot patterns in meals, sleep and mood.",
       "edition_groups": [
         "Community Picks"
       ],
-      "geo_source": "https://www.atemate.com/",
       "hq_city": "Denver",
       "id": "atemate",
-      "lat": 39.680262,
-      "lon": -104.940578,
       "name": "AteMate",
       "sector": "Health care",
       "sources": [
@@ -561,17 +557,13 @@
       "website_host": "demandai.net"
     },
     {
-      "address": "1700 N Lincoln St, Unit 17-115 17th Fl Denver, Colorado 80203-4500",
       "corridor": "genome-basin",
       "description": "Builds autonomous manufacturing systems. Suppliers in the defense industrial base use them to grow production capacity.",
       "edition_groups": [
         "Startup"
       ],
-      "geo_source": "https://deterrence.com/privacy",
       "hq_city": "Denver",
       "id": "deterrence",
-      "lat": 39.743336,
-      "lon": -104.986041,
       "name": "Deterrence",
       "sector": "Defense and public safety",
       "sources": [
@@ -971,17 +963,13 @@
       "website_host": "intrace.ai"
     },
     {
-      "address": "201 Columbine St, Ste 6732, Denver, Colorado 80206",
       "corridor": "genome-basin",
       "description": "Makes a mental health app. It turns wearable and behavioral data into a personal score and alerts trusted peers.",
       "edition_groups": [
         "Startup"
       ],
-      "geo_source": "https://invimh.com/contact",
       "hq_city": "Denver",
       "id": "invi-mindhealth",
-      "lat": 39.719459,
-      "lon": -104.957137,
       "name": "INVI MindHealth",
       "sector": "Health care",
       "sources": [
@@ -1508,18 +1496,14 @@
       "website_host": "quantipath.bio"
     },
     {
-      "address": "2525 Arapahoe Ave, Ste E4 #1291, Boulder, Colorado 80302",
       "corridor": "photon-mountain",
       "description": "Runs a software platform that lets homeowners sell their homes. It uses a flat-fee agent model instead of traditional listing commissions.",
       "edition_groups": [
         "Startup"
       ],
       "founded_year": 2024,
-      "geo_source": "https://getridley.com/",
       "hq_city": "Boulder",
       "id": "ridley",
-      "lat": 40.014749,
-      "lon": -105.261781,
       "name": "Ridley",
       "sector": "Real estate and construction",
       "sources": [
@@ -1868,17 +1852,13 @@
       "website_host": "sunsationalwellness.com"
     },
     {
-      "address": "9615 E. County Line Road, ste B-409, Centennial, Colorado 80112",
       "corridor": "aero-plateau",
       "description": "Analyzes, benchmarks and certifies contracts as data. Software buyers and sellers use it to speed up deal reviews.",
       "edition_groups": [
         "Overall"
       ],
-      "geo_source": "https://www.termscout.com/",
       "hq_city": "Centennial",
       "id": "termscout",
-      "lat": 39.566083,
-      "lon": -104.876983,
       "name": "TermScout",
       "sector": "Software",
       "sources": [

@@ -24,11 +24,11 @@ It answers only from the read-only Colorado Startup Leaderboard MCP server at `h
 
 | `corridor` | Domain | Coverage |
 | --- | --- | --- |
-| `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, Denver |
+| `photon-mountain` | `photonmountain.co` | North and West Denver, Boulder, Golden, Arvada, and surrounding suburbs |
 | `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
 | `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
-| `genome-basin` | `genomebasin.co` | Fitzsimons / CU Anschutz (Aurora life sciences) |
-| `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport (Centennial, Englewood, Lone Tree) |
+| `genome-basin` | `genomebasin.co` | South and Central Denver, Fitzsimons / CU Anschutz (Aurora), Englewood, Lakewood, Littleton, and surrounding suburbs |
+| `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport (Centennial, Lone Tree, and surrounding suburbs) |
 | `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
 | `elsewhere` | none | Colorado communities outside the 6 locked regions |
 

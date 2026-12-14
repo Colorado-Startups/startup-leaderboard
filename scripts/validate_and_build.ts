@@ -30,6 +30,10 @@ export interface CompanyRecord {
   edition_groups?: string[];
   website_host?: string;
   note?: string;
+  address?: unknown;
+  lat?: unknown;
+  lon?: unknown;
+  geo_source?: unknown;
   [key: string]: unknown;
 }
 
@@ -153,7 +157,14 @@ export const REQUIRED_COMPANY_KEYS: ReadonlySet<string> = new Set([
   "sources",
 ]);
 
-export const OPTIONAL_COMPANY_KEYS: ReadonlySet<string> = new Set(["founded_year", "corridor"]);
+export const OPTIONAL_COMPANY_KEYS: ReadonlySet<string> = new Set([
+  "founded_year",
+  "corridor",
+  "address",
+  "lat",
+  "lon",
+  "geo_source",
+]);
 
 export const CORRIDOR_SLUGS: readonly string[] = [
   "photon-mountain",
@@ -259,8 +270,8 @@ export function yamlScalar(raw: string): YamlScalar {
   if (value.length >= 2 && value.startsWith("'") && value.endsWith("'")) {
     return value.slice(1, -1).replaceAll("''", "'");
   }
-  if (/^-?\d+$/.test(value)) {
-    return Number.parseInt(value, 10);
+  if (/^-?\d+(?:\.\d+)?$/.test(value)) {
+    return value.includes(".") ? Number.parseFloat(value) : Number.parseInt(value, 10);
   }
   if (value.toLowerCase() === "true") return true;
   if (value.toLowerCase() === "false") return false;
@@ -565,52 +576,91 @@ export function validateCompany(data: CompanyRecord, filePath: string): string[]
     }
   }
 
+  if (Object.hasOwn(data, "address")) {
+    const addr = data.address;
+    if (typeof addr !== "string" || !addr.trim() || addr.length > 200) {
+      findings.push(`${filePath}: address must be a non-empty string up to 200 characters`);
+    }
+  }
+  if (Object.hasOwn(data, "lat") !== Object.hasOwn(data, "lon")) {
+    findings.push(`${filePath}: lat and lon must appear together`);
+  }
+  if (Object.hasOwn(data, "lat") && Object.hasOwn(data, "lon")) {
+    const lat = data.lat;
+    const lon = data.lon;
+    if (typeof lat !== "number" || !Number.isFinite(lat) || lat < -90 || lat > 90) {
+      findings.push(`${filePath}: lat must be a number from -90 through 90`);
+    }
+    if (typeof lon !== "number" || !Number.isFinite(lon) || lon < -180 || lon > 180) {
+      findings.push(`${filePath}: lon must be a number from -180 through 180`);
+    }
+  }
+  if (Object.hasOwn(data, "geo_source")) {
+    findings.push(
+      ...validateApprovedSourceUrl(
+        data.geo_source,
+        "geo_source",
+        websiteHost,
+        filePath,
+        "geo_source must be first-party or an approved official source",
+      ),
+    );
+  }
+
   const sources = data.sources;
   if (!Array.isArray(sources) || sources.length === 0) {
     findings.push(`${filePath}: sources must be a non-empty list`);
   } else {
     for (let i = 0; i < sources.length; i += 1) {
-      const index = i + 1;
-      const source: unknown = sources[i];
-      if (typeof source !== "string") {
-        findings.push(`${filePath}: source ${index} must be an https URL`);
-        continue;
-      }
-      const parsedSource = tryParseUrl(source);
-      if (!parsedSource) {
-        if (hasInvalidPortSyntax(source)) {
-          findings.push(`${filePath}: source ${index} has an invalid port`);
-        } else {
-          findings.push(`${filePath}: source ${index} must be an https URL`);
-        }
-        continue;
-      }
-      if (parsedSource.protocol !== "https:") {
-        findings.push(`${filePath}: source ${index} must be an https URL`);
-        continue;
-      }
-      const host = normalizedHost(source);
-      let banned: string | undefined;
-      for (const domain of BANNED_SOURCE_HOSTS) {
-        if (hostIsOrIsUnder(host, domain)) {
-          banned = domain;
-          break;
-        }
-      }
-      if (banned !== undefined) {
-        findings.push(`${filePath}: source ${index} uses banned aggregator host ${banned}`);
-      }
-      const firstParty = websiteHost.length > 0 && hostIsOrIsUnder(host, websiteHost);
-      const sourcePath = parsedSource.pathname.toLowerCase();
-      const officialRecord = host === "sec.gov" || (host === "oedit.colorado.gov" && sourcePath.includes("/press-release/"));
-      const approvedPublication =
-        PRESS_RELEASE_HOSTS.has(host) || officialRecord || CURATED_PRESS_RELEASE_URLS.has(source);
-      if (!firstParty && !approvedPublication) {
-        findings.push(
-          `${filePath}: source ${index} must be first-party, an approved press release or an official public record`,
-        );
-      }
+      findings.push(
+        ...validateApprovedSourceUrl(
+          sources[i],
+          `source ${i + 1}`,
+          websiteHost,
+          filePath,
+          `source ${i + 1} must be first-party, an approved press release or an official public record`,
+        ),
+      );
     }
+  }
+  return findings;
+}
+
+function validateApprovedSourceUrl(
+  value: unknown,
+  label: string,
+  websiteHost: string,
+  filePath: string,
+  unapprovedMessage: string,
+): string[] {
+  const findings: string[] = [];
+  if (typeof value !== "string") {
+    return [`${filePath}: ${label} must be an https URL`];
+  }
+  const parsed = tryParseUrl(value);
+  if (!parsed) {
+    if (hasInvalidPortSyntax(value)) {
+      return [`${filePath}: ${label} has an invalid port`];
+    }
+    return [`${filePath}: ${label} must be an https URL`];
+  }
+  if (parsed.protocol !== "https:") {
+    return [`${filePath}: ${label} must be an https URL`];
+  }
+  const host = normalizedHost(value);
+  for (const domain of BANNED_SOURCE_HOSTS) {
+    if (hostIsOrIsUnder(host, domain)) {
+      findings.push(`${filePath}: ${label} uses banned aggregator host ${domain}`);
+      break;
+    }
+  }
+  const firstParty = websiteHost.length > 0 && hostIsOrIsUnder(host, websiteHost);
+  const urlPath = parsed.pathname.toLowerCase();
+  const officialRecord = host === "sec.gov" || (host === "oedit.colorado.gov" && urlPath.includes("/press-release/"));
+  const approvedPublication =
+    PRESS_RELEASE_HOSTS.has(host) || officialRecord || CURATED_PRESS_RELEASE_URLS.has(value);
+  if (!firstParty && !approvedPublication) {
+    findings.push(`${filePath}: ${unapprovedMessage}`);
   }
   return findings;
 }

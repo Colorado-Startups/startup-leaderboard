@@ -284,7 +284,9 @@ export function createHandlers(getData: StartupsBundle | (() => StartupsBundle))
       const published = rankings.length > 0;
       const message = published
         ? `Showing ${rankings.length} verified ${track} rows.`
-        : "The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs). No verified growth ranking is published yet.";
+        : track === "funding-growth"
+          ? "The April verified edition will rank companies by past-year verified fundraised amount and total ($). No verified growth ranking is published yet."
+          : "The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs). No verified growth ranking is published yet.";
       const text = published
         ? markdownTable(
             ["Rank", "Company", "Range", "Growth %"],

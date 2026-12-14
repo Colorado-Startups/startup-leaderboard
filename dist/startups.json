@@ -723,18 +723,14 @@
       "website_host": "drinkfabric.com"
     },
     {
-      "address": "7173 S. Havana St., Suite 100-63, Centennial, Colorado 80112",
       "corridor": "aero-plateau",
       "description": "Fights human trafficking. It runs an art exhibit and community education. It also trains law enforcement.",
       "edition_groups": [
         "Community Picks"
       ],
       "founded_year": 2009,
-      "geo_source": "https://freedom58project.com/contact-us",
       "hq_city": "Centennial",
       "id": "freedom-58-project",
-      "lat": 39.586438,
-      "lon": -104.866899,
       "name": "Freedom 58 Project",
       "sector": "Nonprofit and community",
       "sources": [

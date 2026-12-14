@@ -41,10 +41,6 @@ export interface EditionEntry {
   company?: unknown;
   group?: unknown;
   rank?: unknown;
-  address?: unknown;
-  lat?: unknown;
-  lon?: unknown;
-  geo_source?: unknown;
   [key: string]: unknown;
 }
 
@@ -56,10 +52,6 @@ export interface EditionRecord {
   summary?: unknown;
   method?: unknown;
   entries?: EditionEntry[];
-  address?: unknown;
-  lat?: unknown;
-  lon?: unknown;
-  geo_source?: unknown;
   [key: string]: unknown;
 }
 
@@ -97,10 +89,6 @@ export interface RubricTrack {
     };
     tiers?: RatingTierDef[];
   };
-  address?: unknown;
-  lat?: unknown;
-  lon?: unknown;
-  geo_source?: unknown;
   [key: string]: unknown;
 }
 
@@ -109,10 +97,6 @@ export interface RubricDoc {
   name?: string;
   publisher?: string;
   tracks?: RubricTrack[];
-  address?: unknown;
-  lat?: unknown;
-  lon?: unknown;
-  geo_source?: unknown;
   [key: string]: unknown;
 }
 
@@ -122,10 +106,6 @@ export interface SeedDoc {
   min_ratings?: unknown;
   criteria?: unknown;
   entries?: unknown;
-  address?: unknown;
-  lat?: unknown;
-  lon?: unknown;
-  geo_source?: unknown;
   [key: string]: unknown;
 }
 
@@ -221,35 +201,6 @@ export const PRESS_RELEASE_HOSTS: ReadonlySet<string> = new Set([
 
 export const CURATED_PRESS_RELEASE_URLS: ReadonlySet<string> = new Set([
   "https://www.mhi.com/news/241015.html",
-  "https://www.durangoherald.com/articles/news/agile-space-industries-will-fly-durango-to-the-moon/",
-  "https://bizwest.com/2025/01/12/out-of-stealth-mode/",
-  "https://business.aurorachamber.org/list/member/atlas-traffic-technologies-llc-17196",
-  "https://www.vaildaily.com/news/freeing-the-heel-bishop-telemark-company-expands-with-skis-gear-and-intense-love-for-free-heeling/",
-  "https://www.builtincolorado.com/articles/credo-health-raises-5m-seed-20240108",
-  "https://www.engine.is/news/startupseverywhere-centennial-colo",
-  "https://www.wgulabs.org/who-we-work-with/doowii",
-  "https://www.canarymedia.com/articles/green-steel/electra-meta-nucor-clean-iron-production",
-  "https://nmtccoalition.org/project/exum-instruments-inc/",
-  "https://www.investorideas.com/news/2026/water/09281-green-steel-environmental-returns-to-weftec-with-full-scale-pilot-results-for-its-game-changing-wastewater-treatment-solution.asp",
-  "https://www.denvergazette.com/2025/10/24/coolest-thing-made-in-colorado-this-year-a-shipping-container-farm/",
-  "https://abilitycentral.org/article/hapware-wins-ces-2026-health-innovation-challenge-with-aleye",
-  "https://www.theepochtimes.com/bright/tired-of-crowded-campgrounds-colorado-company-taps-businesses-to-host-rv-travelers-overnight-5670482",
-  "https://www.visitcoppermountain.com/hitballz",
-  "https://medcitynews.com/2023/02/we-do-not-raise-our-hands-former-navy-seal-combats-stigma-with-veteran-mental-health-app/",
-  "https://commercialobserver.com/2025/08/lighttable-seed-round/",
-  "https://www.denvergazette.com/2026/05/26/golden-startup-wins-220m-contract-to-build-first-fleet-of-lunar-rovers-for-nasas-moon-base/",
-  "https://siliconangle.com/2026/07/03/luxonis-raises-14m-develop-vision-layer-intelligent-automation/",
-  "https://www.colorado.edu/venturepartners/2026/09/24/external-news/mesa-quantum-raises-118m-scale-gps-independent-quantum-timing",
-  "https://careerconnect.amstat.org/job/228079/quality-inspector-cmm-pc-dmis-and-mechanical/",
-  "https://insta.vc/news/43",
-  "https://techcrunch.com/startup-battlefield/company/nim/",
-  "https://kmax943.com/ixp/49/p/laundry-folding-machine-greeley-colorado/",
-  "https://www.blocalcolorado.com/directory/peakstatecoffee",
-  "https://news.northeastern.edu/2023/04/06/mushroom-coffee-denver/",
-  "https://www.colorado.edu/venturepartners/startup-portfolio/prometheus-materials-inc",
-  "https://businessden.com/2022/03/15/shinesty-moves-hq-to-denver-leases-second-distribution-center/",
-  "https://denverchamber.org/members/sigma-digital/",
-  "https://bizwest.com/2021/10/06/boulder-lawn-care-startup-sunday-raises-50m-series-c-funding-round/",
 ]);
 
 const FORBIDDEN_TERMS: readonly string[] = [
@@ -645,26 +596,15 @@ export function validateCompany(data: CompanyRecord, filePath: string): string[]
     }
   }
   if (Object.hasOwn(data, "geo_source")) {
-    const gs = data.geo_source;
-    const parsedGs = typeof gs === "string" ? tryParseUrl(gs) : null;
-    if (typeof gs !== "string" || !parsedGs || parsedGs.protocol !== "https:") {
-      findings.push(`${filePath}: geo_source must be an https URL`);
-    } else {
-      const gsHost = normalizedHost(gs);
-      for (const banned of BANNED_SOURCE_HOSTS) {
-        if (hostIsOrIsUnder(gsHost, banned)) {
-          findings.push(`${filePath}: geo_source uses banned aggregator host ${banned}`);
-          break;
-        }
-      }
-      const firstParty = websiteHost.length > 0 && hostIsOrIsUnder(gsHost, websiteHost);
-      const gsPath = parsedGs.pathname.toLowerCase();
-      const officialRecord = gsHost === "sec.gov" || (gsHost === "oedit.colorado.gov" && gsPath.includes("/press-release/"));
-      const approved = firstParty || PRESS_RELEASE_HOSTS.has(gsHost) || officialRecord || CURATED_PRESS_RELEASE_URLS.has(gs);
-      if (!approved) {
-        findings.push(`${filePath}: geo_source must be first-party or an approved official source`);
-      }
-    }
+    findings.push(
+      ...validateApprovedSourceUrl(
+        data.geo_source,
+        "geo_source",
+        websiteHost,
+        filePath,
+        "geo_source must be first-party or an approved official source",
+      ),
+    );
   }
 
   const sources = data.sources;
@@ -672,47 +612,55 @@ export function validateCompany(data: CompanyRecord, filePath: string): string[]
     findings.push(`${filePath}: sources must be a non-empty list`);
   } else {
     for (let i = 0; i < sources.length; i += 1) {
-      const index = i + 1;
-      const source: unknown = sources[i];
-      if (typeof source !== "string") {
-        findings.push(`${filePath}: source ${index} must be an https URL`);
-        continue;
-      }
-      const parsedSource = tryParseUrl(source);
-      if (!parsedSource) {
-        if (hasInvalidPortSyntax(source)) {
-          findings.push(`${filePath}: source ${index} has an invalid port`);
-        } else {
-          findings.push(`${filePath}: source ${index} must be an https URL`);
-        }
-        continue;
-      }
-      if (parsedSource.protocol !== "https:") {
-        findings.push(`${filePath}: source ${index} must be an https URL`);
-        continue;
-      }
-      const host = normalizedHost(source);
-      let banned: string | undefined;
-      for (const domain of BANNED_SOURCE_HOSTS) {
-        if (hostIsOrIsUnder(host, domain)) {
-          banned = domain;
-          break;
-        }
-      }
-      if (banned !== undefined) {
-        findings.push(`${filePath}: source ${index} uses banned aggregator host ${banned}`);
-      }
-      const firstParty = websiteHost.length > 0 && hostIsOrIsUnder(host, websiteHost);
-      const sourcePath = parsedSource.pathname.toLowerCase();
-      const officialRecord = host === "sec.gov" || (host === "oedit.colorado.gov" && sourcePath.includes("/press-release/"));
-      const approvedPublication =
-        PRESS_RELEASE_HOSTS.has(host) || officialRecord || CURATED_PRESS_RELEASE_URLS.has(source);
-      if (!firstParty && !approvedPublication) {
-        findings.push(
-          `${filePath}: source ${index} must be first-party, an approved press release or an official public record`,
-        );
-      }
+      findings.push(
+        ...validateApprovedSourceUrl(
+          sources[i],
+          `source ${i + 1}`,
+          websiteHost,
+          filePath,
+          `source ${i + 1} must be first-party, an approved press release or an official public record`,
+        ),
+      );
     }
+  }
+  return findings;
+}
+
+function validateApprovedSourceUrl(
+  value: unknown,
+  label: string,
+  websiteHost: string,
+  filePath: string,
+  unapprovedMessage: string,
+): string[] {
+  const findings: string[] = [];
+  if (typeof value !== "string") {
+    return [`${filePath}: ${label} must be an https URL`];
+  }
+  const parsed = tryParseUrl(value);
+  if (!parsed) {
+    if (hasInvalidPortSyntax(value)) {
+      return [`${filePath}: ${label} has an invalid port`];
+    }
+    return [`${filePath}: ${label} must be an https URL`];
+  }
+  if (parsed.protocol !== "https:") {
+    return [`${filePath}: ${label} must be an https URL`];
+  }
+  const host = normalizedHost(value);
+  for (const domain of BANNED_SOURCE_HOSTS) {
+    if (hostIsOrIsUnder(host, domain)) {
+      findings.push(`${filePath}: ${label} uses banned aggregator host ${domain}`);
+      break;
+    }
+  }
+  const firstParty = websiteHost.length > 0 && hostIsOrIsUnder(host, websiteHost);
+  const urlPath = parsed.pathname.toLowerCase();
+  const officialRecord = host === "sec.gov" || (host === "oedit.colorado.gov" && urlPath.includes("/press-release/"));
+  const approvedPublication =
+    PRESS_RELEASE_HOSTS.has(host) || officialRecord || CURATED_PRESS_RELEASE_URLS.has(value);
+  if (!firstParty && !approvedPublication) {
+    findings.push(`${filePath}: ${unapprovedMessage}`);
   }
   return findings;
 }

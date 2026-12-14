@@ -611,15 +611,34 @@ test("test_optional_geo_fields_parse_and_validate", () => {
   const badLat = { ...data, lat: 95 };
   assert.ok(validateCompany(badLat, "geo-sample.yaml").some((f) => f.includes("lat must be")));
 
+  const minMaxBoundary = { ...data, lat: -90, lon: 180 };
+  assert.deepEqual(validateCompany(minMaxBoundary, "geo-sample.yaml"), []);
+
+  const maxMinBoundary = { ...data, lat: 90, lon: -180 };
+  assert.deepEqual(validateCompany(maxMinBoundary, "geo-sample.yaml"), []);
+
   const badLon = { ...data, lon: -190 };
   assert.ok(validateCompany(badLon, "geo-sample.yaml").some((f) => f.includes("lon must be")));
 
-  const badAddr = { ...data, address: "" };
-  assert.ok(validateCompany(badAddr, "geo-sample.yaml").some((f) => f.includes("address must be")));
+  const whitespaceAddr = { ...data, address: "   " };
+  assert.ok(validateCompany(whitespaceAddr, "geo-sample.yaml").some((f) => f.includes("address must be")));
+
+  const overlongAddr = { ...data, address: "1".repeat(201) };
+  assert.ok(validateCompany(overlongAddr, "geo-sample.yaml").some((f) => f.includes("address must be")));
 
   const unpaired = { ...data };
   delete unpaired.lon;
   assert.ok(validateCompany(unpaired, "geo-sample.yaml").some((f) => f.includes("lat and lon must appear together")));
+
+  const lonWithoutLat = { ...data };
+  delete lonWithoutLat.lat;
+  assert.ok(validateCompany(lonWithoutLat, "geo-sample.yaml").some((f) => f.includes("lat and lon must appear together")));
+
+  const invalidPortSource = { ...data, geo_source: "https://example.com:99999/contact/" };
+  assert.ok(validateCompany(invalidPortSource, "geo-sample.yaml").some((f) => f.includes("geo_source has an invalid port")));
+
+  const bannedSource = { ...data, geo_source: "https://www.crunchbase.com/organization/example" };
+  assert.ok(validateCompany(bannedSource, "geo-sample.yaml").some((f) => f.includes("geo_source uses banned aggregator host")));
 
   const offDomain = { ...data, geo_source: "https://other.invalid/contact/" };
   assert.ok(validateCompany(offDomain, "geo-sample.yaml").some((f) => f.includes("geo_source must be first-party")));

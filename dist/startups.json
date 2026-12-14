@@ -1925,17 +1925,12 @@
       "website_host": "thethirdplaceforkids.org"
     },
     {
-      "address": "1281 E. Magnolia Street, Unit D-B19, Fort Collins, Colorado 80524",
-      "corridor": "fusion-canyon",
       "description": "Provides leave management software. HR teams use it to run employee leave and accommodations.",
       "edition_groups": [
         "Overall"
       ],
-      "geo_source": "https://hellotilt.com/customer-terms-of-service/",
       "hq_city": "Denver",
       "id": "tilt",
-      "lat": 40.583283,
-      "lon": -105.052857,
       "name": "Tilt",
       "sector": "Software",
       "sources": [

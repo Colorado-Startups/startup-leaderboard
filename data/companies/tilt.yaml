@@ -7,3 +7,8 @@ description: "Provides leave management software. HR teams use it to run employe
 sources:
   - "https://hellotilt.com/tilt-in-the-news/"
   - "https://hellotilt.com/privacy-policy-2025/"
+corridor: fusion-canyon
+address: "1281 E. Magnolia Street, Unit D-B19, Fort Collins, Colorado 80524"
+lat: 40.583283
+lon: -105.052857
+geo_source: "https://hellotilt.com/customer-terms-of-service/"

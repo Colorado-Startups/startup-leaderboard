@@ -6,3 +6,8 @@ sector: "Life sciences"
 description: "Develops oral small-molecule drugs. Its drugs are for obesity and other metabolic disorders."
 sources:
   - "https://ambrosiabiosciences.com"
+corridor: photon-mountain
+address: "1885 33rd St, Boulder, Colorado 80301"
+lat: 40.019554
+lon: -105.249784
+geo_source: "https://ambrosiabiosciences.com/"

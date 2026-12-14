@@ -6,3 +6,4 @@ sector: "Space and aerospace"
 description: "Develops a magnetic propulsion engine. Its thrust efficiency is adjustable. It is for spacecraft, from small satellites upward."
 sources:
   - "https://leydenspace.org"
+corridor: photon-mountain

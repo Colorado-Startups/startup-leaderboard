@@ -8,3 +8,8 @@ description: "Fights human trafficking. It runs an art exhibit and community edu
 sources:
   - "https://freedom58project.com/who-we-are"
   - "https://freedom58project.com"
+corridor: aero-plateau
+address: "7173 S. Havana St., Suite 100-63, Centennial, Colorado 80112"
+lat: 39.586438
+lon: -104.866899
+geo_source: "https://freedom58project.com/contact-us"

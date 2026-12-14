@@ -1,13 +1,18 @@
 {
-  "april_verified_edition": "The April verified edition will rank companies by 3-year revenue and funding growth.",
+  "april_verified_edition": "The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs).",
   "companies": [
     {
+      "address": "2000 Central Ave, Suite 100, Boulder, Colorado 80301",
+      "corridor": "photon-mountain",
       "description": "Provides a white-label platform for translation agencies. Agencies sell and manage certified translations through its client portal.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://acudocx.com/",
       "hq_city": "Boulder",
       "id": "acudocx",
+      "lat": 40.020162,
+      "lon": -105.218883,
       "name": "AcudocX",
       "sector": "Software",
       "sources": [
@@ -17,13 +22,18 @@
       "website_host": "acudocx.com"
     },
     {
+      "address": "820 AIRPORT RD, DURANGO, Colorado 81303",
+      "corridor": "therma-mesa",
       "description": "Designs, additively manufactures and hot-fire tests rocket engines and thrusters. Its customers work on spacecraft and in-space propulsion.",
       "edition_groups": [
         "Overall"
       ],
       "founded_year": 2009,
+      "geo_source": "https://agilespaceindustries.com/contact",
       "hq_city": "Durango",
       "id": "agile-space-industries",
+      "lat": 37.164651,
+      "lon": -107.750396,
       "name": "Agile Space Industries",
       "sector": "Space and aerospace",
       "sources": [
@@ -34,12 +44,17 @@
       "website_host": "agilespaceindustries.com"
     },
     {
+      "address": "955 10th St., Boulder, Colorado 80302",
+      "corridor": "photon-mountain",
       "description": "Develops protein-based separation technology for industrial supply chains. The technology recovers critical minerals and rare earths.",
       "edition_groups": [
         "Startup"
       ],
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/0002017047/000201704724000001/xslFormDX01/primary_doc.xml",
       "hq_city": "Boulder",
       "id": "alta-resource-technologies",
+      "lat": 40.004667,
+      "lon": -105.279964,
       "name": "Alta Resource Technologies",
       "sector": "Materials and manufacturing",
       "sources": [
@@ -49,12 +64,17 @@
       "website_host": "altatech.io"
     },
     {
+      "address": "1941 Pearl Street, #200, Boulder, Colorado 80302",
+      "corridor": "photon-mountain",
       "description": "Connects people with state-licensed facilitators and healing centers for legal psilocybin sessions. It works in Colorado and Oregon.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://withalthea.com/terms-of-service/",
       "hq_city": "Boulder",
       "id": "althea",
+      "lat": 40.019983,
+      "lon": -105.270092,
       "name": "Althea",
       "sector": "Health care",
       "sources": [
@@ -64,12 +84,17 @@
       "website_host": "withalthea.com"
     },
     {
+      "address": "1885 33rd St, Boulder, Colorado 80301",
+      "corridor": "photon-mountain",
       "description": "Develops oral small-molecule drugs. Its drugs are for obesity and other metabolic disorders.",
       "edition_groups": [
         "Overall"
       ],
+      "geo_source": "https://ambrosiabiosciences.com/",
       "hq_city": "Boulder",
       "id": "ambrosia-biosciences",
+      "lat": 40.019554,
+      "lon": -105.249784,
       "name": "Ambrosia Biosciences",
       "sector": "Life sciences",
       "sources": [
@@ -79,13 +104,18 @@
       "website_host": "ambrosiabiosciences.com"
     },
     {
+      "address": "1035 Pearl St #313, Boulder, Colorado 80302",
+      "corridor": "photon-mountain",
       "description": "Provides virtual programs for teens and their families in Colorado. The programs help with substance use recovery and mental health.",
       "edition_groups": [
         "Community Picks",
         "Startup"
       ],
+      "geo_source": "https://www.anteloperecovery.com/",
       "hq_city": "Boulder",
       "id": "antelope-recovery",
+      "lat": 40.017506,
+      "lon": -105.282148,
       "name": "Antelope Recovery",
       "sector": "Health care",
       "sources": [
@@ -95,12 +125,17 @@
       "website_host": "anteloperecovery.com"
     },
     {
+      "address": "2000 S. Colorado Blvd, Bldg1-2000 #188, Denver, Colorado 80222",
+      "corridor": "genome-basin",
       "description": "Makes a mobile food and wellness journal. Its built-in AI coach helps people spot patterns in meals, sleep and mood.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://www.atemate.com/",
       "hq_city": "Denver",
       "id": "atemate",
+      "lat": 39.680262,
+      "lon": -104.940578,
       "name": "AteMate",
       "sector": "Health care",
       "sources": [
@@ -111,12 +146,17 @@
       "website_host": "atemate.com"
     },
     {
+      "address": "1801 California St, Ste 2400, Denver, Colorado 80202",
+      "corridor": "photon-mountain",
       "description": "Provides traffic management equipment and software. Both are built for signalized intersections.",
       "edition_groups": [
         "Startup"
       ],
+      "geo_source": "https://www.aurorachamber.org/list/member/atlas-traffic-technologies-llc-1801-california-st-ste-2400-denver-co-80202-6460",
       "hq_city": "Denver",
       "id": "atlas-traffic-technologies",
+      "lat": 39.747146,
+      "lon": -104.989783,
       "name": "ATLAS Traffic Technologies LLC",
       "sector": "Logistics and mobility",
       "sources": [
@@ -126,6 +166,7 @@
       "website_host": "atlastraffic.tech"
     },
     {
+      "corridor": "space-peak",
       "description": "Makes cannabis edibles and infusion products. Its work is for brands and wholesale partners.",
       "edition_groups": [
         "Overall"
@@ -141,6 +182,7 @@
       "website_host": "azuca.co"
     },
     {
+      "corridor": "elsewhere",
       "description": "Builds autonomous nano-tractors that weed and spray. They are made for small and midsize farms and aim to cut costs and chemical use.",
       "edition_groups": [
         "Community Picks"
@@ -157,13 +199,18 @@
       "website_host": "barnowlag.com"
     },
     {
+      "address": "1880 Industrial Cir., Suite A, Longmont, Colorado 80501",
+      "corridor": "photon-mountain",
       "description": "Makes rapid PFAS testing tools and sample prep. They are for testing labs and water treatment companies.",
       "edition_groups": [
         "Overall",
         "Startup"
       ],
+      "geo_source": "https://biota-labs.com/contact",
       "hq_city": "Longmont",
       "id": "biota",
+      "lat": 40.14674,
+      "lon": -105.125236,
       "name": "Biota",
       "sector": "Energy and climate",
       "sources": [
@@ -174,6 +221,7 @@
       "website_host": "biota-labs.com"
     },
     {
+      "corridor": "elsewhere",
       "description": "Designs and builds telemark skis, bindings and accessories. Its gear is for free-heel skiers.",
       "edition_groups": [
         "Community Picks"
@@ -189,13 +237,18 @@
       "website_host": "bishoptelemark.com"
     },
     {
+      "address": "2 South Cascade Ave, Suite 200, Colorado Springs, Colorado 80903",
+      "corridor": "space-peak",
       "description": "Builds and runs data infrastructure that moves and shares data. Defense, government and commercial groups use it.",
       "edition_groups": [
         "Community Picks"
       ],
       "founded_year": 2018,
+      "geo_source": "https://bluestaq.com/us/contact.html",
       "hq_city": "Colorado Springs",
       "id": "bluestaq",
+      "lat": 38.833805,
+      "lon": -104.825288,
       "name": "Bluestaq",
       "sector": "AI and data",
       "sources": [
@@ -206,13 +259,18 @@
       "website_host": "bluestaq.com"
     },
     {
+      "address": "11590 Ridgeline Dr, Ste 130, Colorado Springs, Colorado 80921",
+      "corridor": "space-peak",
       "description": "Provides a shared AI workspace. Students, educators and teams use it to work with multiple AI models together.",
       "edition_groups": [
         "Overall",
         "Startup"
       ],
+      "geo_source": "https://boodlebox.ai/policy/tos",
       "hq_city": "Colorado Springs",
       "id": "boodlebox",
+      "lat": 39.00189,
+      "lon": -104.797871,
       "name": "BoodleBox",
       "sector": "Education",
       "sources": [
@@ -222,12 +280,17 @@
       "website_host": "boodlebox.ai"
     },
     {
+      "address": "15455 Gleneagle Drive Suite 210, Colorado Springs, Colorado 80921",
+      "corridor": "space-peak",
       "description": "Provides neurofeedback brain training and counseling. It serves children and adults, in person and online.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://brightwaveneuro.com/",
       "hq_city": "Colorado Springs",
       "id": "bright-wave",
+      "lat": 39.05564,
+      "lon": -104.824186,
       "name": "Bright Wave",
       "sector": "Health care",
       "sources": [
@@ -237,12 +300,17 @@
       "website_host": "brightwaveneuro.com"
     },
     {
+      "address": "1880 S Flatiron Ct, Suite F, Boulder, Colorado 80301",
+      "corridor": "photon-mountain",
       "description": "Builds laser light sources and packaged micro-optics. Its customers work in science and imaging.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://chi3optics.com/",
       "hq_city": "Boulder",
       "id": "chi-3-optics",
+      "lat": 40.02,
+      "lon": -105.21869,
       "name": "Chi 3 Optics",
       "sector": "Quantum and photonics",
       "sources": [
@@ -253,13 +321,18 @@
       "website_host": "chi3optics.com"
     },
     {
+      "address": "815 14th St SW, Suite D180, Loveland, Colorado 80537",
+      "corridor": "fusion-canyon",
       "description": "Makes electronics that convert and condition power. They are for spacecraft and other space systems.",
       "edition_groups": [
         "Overall"
       ],
       "founded_year": 2019,
+      "geo_source": "https://www.sbir.gov/node/2384725",
       "hq_city": "Loveland",
       "id": "cislunar-industries",
+      "lat": 40.378335,
+      "lon": -105.091595,
       "name": "CisLunar Industries",
       "sector": "Space and aerospace",
       "sources": [
@@ -270,12 +343,17 @@
       "website_host": "cislunarindustries.com"
     },
     {
+      "address": "4815 List Drive, Suite 102, Colorado Springs, Colorado 80919",
+      "corridor": "space-peak",
       "description": "Makes telescopes, antennas and software. Its tools give government and commercial space operators a shared view of objects in orbit.",
       "edition_groups": [
         "Startup"
       ],
+      "geo_source": "https://citra.space/",
       "hq_city": "Colorado Springs",
       "id": "citra",
+      "lat": 38.902199,
+      "lon": -104.852543,
       "name": "Citra",
       "sector": "Space and aerospace",
       "sources": [
@@ -285,13 +363,18 @@
       "website_host": "citra.space"
     },
     {
+      "address": "8149 W Virginia Ave, Lakewood, Colorado 80226",
+      "corridor": "genome-basin",
       "description": "Provides a digital asset management platform. Growing brands use it to store, organize and share images, video and other content.",
       "edition_groups": [
         "Community Picks"
       ],
       "founded_year": 2024,
+      "geo_source": "https://www.collage.inc/privacy-policy",
       "hq_city": "Denver",
       "id": "collage",
+      "lat": 39.707214,
+      "lon": -105.088523,
       "name": "Collage",
       "sector": "Software",
       "sources": [
@@ -302,13 +385,18 @@
       "website_host": "collage.inc"
     },
     {
+      "address": "1007 Pearl Street, Suite 220, Boulder, Colorado 80302",
+      "corridor": "photon-mountain",
       "description": "Makes an analytics engine that stores what business data means. Dashboards, apps and AI agents then give consistent answers.",
       "edition_groups": [
         "Overall",
         "Startup"
       ],
+      "geo_source": "https://www.credibledata.com/privacy",
       "hq_city": "Boulder",
       "id": "credible-data",
+      "lat": 40.017439,
+      "lon": -105.282477,
       "name": "Credible Data",
       "sector": "AI and data",
       "sources": [
@@ -319,12 +407,17 @@
       "website_host": "credibledata.com"
     },
     {
+      "address": "205 Detroit St., Denver, Colorado 80206",
+      "corridor": "genome-basin",
       "description": "Sells software that uses medical record data. It helps physician groups and health plans with value-based care.",
       "edition_groups": [
         "Startup"
       ],
+      "geo_source": "https://www.credohealth.com/privacy",
       "hq_city": "Denver",
       "id": "credo-health",
+      "lat": 39.719517,
+      "lon": -104.954699,
       "name": "Credo Health",
       "sector": "Health care",
       "sources": [
@@ -334,13 +427,18 @@
       "website_host": "credohealth.com"
     },
     {
+      "address": "255 Fillmore Street, #400, Denver, Colorado 80206",
+      "corridor": "genome-basin",
       "description": "Builds and runs AI data centers and GPU cloud capacity. It is for companies that train and serve AI models.",
       "edition_groups": [
         "Overall"
       ],
       "founded_year": 2018,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1802958/000180295824000001/xslFormDX01/primary_doc.xml",
       "hq_city": "Denver",
       "id": "crusoe",
+      "lat": 39.720267,
+      "lon": -104.953493,
       "name": "Crusoe",
       "sector": "Cloud and infrastructure",
       "sources": [
@@ -351,13 +449,18 @@
       "website_host": "crusoe.ai"
     },
     {
+      "address": "4534 Yates Street, Denver, Colorado 80212",
+      "corridor": "photon-mountain",
       "description": "Builds donor-advised fund infrastructure and tools. Advisors, donors and nonprofits use them to manage their charitable giving.",
       "edition_groups": [
         "Community Picks"
       ],
       "founded_year": 2024,
+      "geo_source": "https://www.getdaffodil.com/privacy",
       "hq_city": "Denver",
       "id": "daffodil",
+      "lat": 39.779039,
+      "lon": -105.050843,
       "name": "Daffodil",
       "sector": "Fintech and insurance",
       "sources": [
@@ -384,12 +487,17 @@
       "website_host": "daitadynamics.com"
     },
     {
+      "address": "805 Dewey Ave, Boulder, Colorado 80304",
+      "corridor": "photon-mountain",
       "description": "Provides stablecoin custody, payments and operational accounts through APIs. They are for businesses.",
       "edition_groups": [
         "Startup"
       ],
+      "geo_source": "https://dakota.xyz/",
       "hq_city": "Boulder",
       "id": "dakota",
+      "lat": 40.023736,
+      "lon": -105.286702,
       "name": "Dakota",
       "sector": "Fintech and insurance",
       "sources": [
@@ -399,6 +507,7 @@
       "website_host": "dakota.xyz"
     },
     {
+      "corridor": "aero-plateau",
       "description": "Builds passwordless login for businesses. It turns a fingerprint into a passkey on demand and stores no biometric data.",
       "edition_groups": [
         "Startup"
@@ -431,13 +540,18 @@
       "website_host": "deduction.com"
     },
     {
+      "address": "5350 S Valentia Way, Greenwood Village, Colorado 80111",
+      "corridor": "aero-plateau",
       "description": "Provides AI-driven demand generation and marketing services. Its clients sell to other businesses.",
       "edition_groups": [
         "Overall",
         "Startup"
       ],
+      "geo_source": "https://www.demandai.net/contact-us/",
       "hq_city": "Denver",
       "id": "demand-ai-group",
+      "lat": 39.618198,
+      "lon": -104.892184,
       "name": "Demand AI Group",
       "sector": "Software",
       "sources": [
@@ -447,12 +561,17 @@
       "website_host": "demandai.net"
     },
     {
+      "address": "1700 N Lincoln St, Unit 17-115 17th Fl Denver, Colorado 80203-4500",
+      "corridor": "genome-basin",
       "description": "Builds autonomous manufacturing systems. Suppliers in the defense industrial base use them to grow production capacity.",
       "edition_groups": [
         "Startup"
       ],
+      "geo_source": "https://deterrence.com/privacy",
       "hq_city": "Denver",
       "id": "deterrence",
+      "lat": 39.743336,
+      "lon": -104.986041,
       "name": "Deterrence",
       "sector": "Defense and public safety",
       "sources": [
@@ -463,13 +582,18 @@
       "website_host": "deterrence.com"
     },
     {
+      "address": "1550 Wewatta St, 2nd Floor, Denver, Colorado 80202",
+      "corridor": "photon-mountain",
       "description": "Runs a managed data platform for schools and colleges. It unites institutional data with analytics and AI.",
       "edition_groups": [
         "Startup"
       ],
       "founded_year": 2023,
+      "geo_source": "https://www.doowii.io/",
       "hq_city": "Denver",
       "id": "doowii",
+      "lat": 39.752163,
+      "lon": -105.0026,
       "name": "Doowii",
       "sector": "Education",
       "sources": [
@@ -479,13 +603,18 @@
       "website_host": "doowii.io"
     },
     {
+      "address": "6400 Lookout Rd #200, Boulder, Colorado 80301",
+      "corridor": "photon-mountain",
       "description": "Makes high-purity iron from low-grade ores with an electrochemical process. The iron is for steelmakers and battery and magnet makers.",
       "edition_groups": [
         "Overall"
       ],
       "founded_year": 2020,
+      "geo_source": "https://www.electra.earth/terms-conditions/",
       "hq_city": "Boulder",
       "id": "electra",
+      "lat": 40.071781,
+      "lon": -105.205007,
       "name": "Electra",
       "sector": "Materials and manufacturing",
       "sources": [
@@ -495,13 +624,18 @@
       "website_host": "electra.earth"
     },
     {
+      "address": "1601 Wewatta St STE 250, Denver, Colorado 80202",
+      "corridor": "photon-mountain",
       "description": "Runs a business travel platform. Companies use it to book hotels, flights and cars, set travel policy and manage spend.",
       "edition_groups": [
         "Community Picks",
         "Overall"
       ],
+      "geo_source": "https://engine.com/",
       "hq_city": "Denver",
       "id": "engine",
+      "lat": 39.753275,
+      "lon": -105.002579,
       "name": "Engine",
       "sector": "Travel, hospitality and events",
       "sources": [
@@ -512,13 +646,18 @@
       "website_host": "engine.com"
     },
     {
+      "address": "5700 Flatiron Parkway, Boulder, Colorado 80301",
+      "corridor": "photon-mountain",
       "description": "Finds new medicines in natural compounds with machine learning and mass spectrometry. The goal is to treat inflammatory and immune diseases.",
       "edition_groups": [
         "Overall"
       ],
       "founded_year": 2019,
+      "geo_source": "https://enveda.com/",
       "hq_city": "Boulder",
       "id": "enveda",
+      "lat": 40.022949,
+      "lon": -105.22132,
       "name": "Enveda",
       "sector": "Life sciences",
       "sources": [
@@ -528,12 +667,17 @@
       "website_host": "enveda.com"
     },
     {
+      "address": "1873 South Bellaire Street, Suite 1420, Denver, Colorado 80222",
+      "corridor": "genome-basin",
       "description": "Makes software that uses a camera to measure how patients move. Clinicians use it to assess and track musculoskeletal conditions.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://www.exer.ai/",
       "hq_city": "Denver",
       "id": "exer-labs",
+      "lat": 39.683109,
+      "lon": -104.93743,
       "name": "Exer Labs",
       "sector": "Health care",
       "sources": [
@@ -543,12 +687,17 @@
       "website_host": "exer.ai"
     },
     {
+      "address": "747 Sheridan Blvd, Unit 9A, Denver, Colorado 80214",
+      "corridor": "genome-basin",
       "description": "Makes a desktop mass spectrometer for manufacturers and labs. It analyzes what elements make up solid materials.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://www.exuminstruments.com/",
       "hq_city": "Denver",
       "id": "exum-instruments",
+      "lat": 39.728369,
+      "lon": -105.053326,
       "name": "Exum Instruments",
       "sector": "Hardware and robotics",
       "sources": [
@@ -558,6 +707,7 @@
       "website_host": "exuminstruments.com"
     },
     {
+      "corridor": "photon-mountain",
       "description": "Makes THC-infused and non-alcoholic sparkling hop water. It is for adults in states where it is legal.",
       "edition_groups": [
         "Community Picks"
@@ -573,13 +723,18 @@
       "website_host": "drinkfabric.com"
     },
     {
+      "address": "7173 S. Havana St., Suite 100-63, Centennial, Colorado 80112",
+      "corridor": "aero-plateau",
       "description": "Fights human trafficking. It runs an art exhibit and community education. It also trains law enforcement.",
       "edition_groups": [
         "Community Picks"
       ],
       "founded_year": 2009,
+      "geo_source": "https://freedom58project.com/contact-us",
       "hq_city": "Centennial",
       "id": "freedom-58-project",
+      "lat": 39.586438,
+      "lon": -104.866899,
       "name": "Freedom 58 Project",
       "sector": "Nonprofit and community",
       "sources": [
@@ -590,6 +745,7 @@
       "website_host": "freedom58project.com"
     },
     {
+      "corridor": "photon-mountain",
       "description": "Provides outsourced accounting, tax, fractional CFO, data and automation services. Its clients are growing companies.",
       "edition_groups": [
         "Community Picks"
@@ -605,12 +761,17 @@
       "website_host": "thefullsend.com"
     },
     {
+      "address": "1630 Welton Suite 600-A, Denver, Colorado 80202",
+      "corridor": "photon-mountain",
       "description": "Sells an identity and authentication platform. Developers add it to their apps to manage logins, users and access.",
       "edition_groups": [
         "Overall"
       ],
+      "geo_source": "https://fusionauth.io/about-us",
       "hq_city": "Denver",
       "id": "fusionauth",
+      "lat": 39.744767,
+      "lon": -104.990872,
       "name": "FusionAuth",
       "sector": "Cybersecurity",
       "sources": [
@@ -620,6 +781,7 @@
       "website_host": "fusionauth.io"
     },
     {
+      "corridor": "elsewhere",
       "description": "Designs and sells ski goggles, helmets and sunglasses for skiers and snowboarders. It sells mainly direct to consumers online.",
       "edition_groups": [
         "Community Picks"
@@ -636,13 +798,18 @@
       "website_host": "shopglade.com"
     },
     {
+      "address": "831 Pearl Street, Boulder, Colorado 80302",
+      "corridor": "photon-mountain",
       "description": "Provides a technology platform to help reach and care for people. Churches, faith-based groups and developers use it.",
       "edition_groups": [
         "Community Picks"
       ],
       "founded_year": 2013,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/2069785/000000000025010356/0000000000-25-010356-index.htm",
       "hq_city": "Boulder",
       "id": "gloo",
+      "lat": 40.016982,
+      "lon": -105.284629,
       "name": "Gloo",
       "sector": "Software",
       "sources": [
@@ -652,6 +819,7 @@
       "website_host": "gloo.com"
     },
     {
+      "corridor": "photon-mountain",
       "description": "Runs an app where local restaurants and shops sell unsold food at a discount. The food comes as mystery bags that shoppers pick up.",
       "edition_groups": [
         "Community Picks"
@@ -668,6 +836,7 @@
       "website_host": "goodiebag.co"
     },
     {
+      "corridor": "photon-mountain",
       "description": "Sells an AI analyst product. It connects to data warehouses and BI tools and explains metric changes to business teams.",
       "edition_groups": [
         "Community Picks",
@@ -684,6 +853,7 @@
       "website_host": "bygravity.com"
     },
     {
+      "corridor": "photon-mountain",
       "description": "Develops hardware for AI computing. It pairs superconducting circuits with optical links to run models.",
       "edition_groups": [
         "Startup"
@@ -699,6 +869,7 @@
       "website_host": "greatsky.ai"
     },
     {
+      "corridor": "photon-mountain",
       "description": "Makes an iron-rich additive from steel byproduct. Wastewater and biogas operators use it to control phosphorus and hydrogen sulfide.",
       "edition_groups": [
         "Community Picks"
@@ -714,12 +885,17 @@
       "website_host": "greensteelenvironmental.com"
     },
     {
+      "address": "1500 Wynkoop Street, Suite 500, Denver, Colorado 80202",
+      "corridor": "photon-mountain",
       "description": "Designs technical ski and snow apparel cut for women. It sells online and through a Denver flagship store.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://www.halfdays.com/policies/terms-of-service",
       "hq_city": "Denver",
       "id": "halfdays",
+      "lat": 39.750955,
+      "lon": -105.002011,
       "name": "Halfdays",
       "sector": "Consumer and retail",
       "sources": [
@@ -730,6 +906,7 @@
       "website_host": "halfdays.com"
     },
     {
+      "corridor": "photon-mountain",
       "description": "Makes a wearable that turns facial expressions and gestures into touch feedback. It is for blind, low-vision and neurodiverse users.",
       "edition_groups": [
         "Community Picks",
@@ -747,6 +924,7 @@
       "website_host": "hapware.com"
     },
     {
+      "corridor": "elsewhere",
       "description": "Runs a paid membership network. RV travelers join to stay overnight at farms, wineries, breweries and attractions.",
       "edition_groups": [
         "Community Picks"
@@ -764,6 +942,7 @@
       "website_host": "harvesthosts.com"
     },
     {
+      "corridor": "elsewhere",
       "description": "Runs an indoor golf simulator studio at a mountain resort. Visitors get club fitting, lessons and rentals.",
       "edition_groups": [
         "Community Picks"
@@ -779,6 +958,7 @@
       "website_host": "ihitballz.com"
     },
     {
+      "corridor": "elsewhere",
       "description": "Provides a protective intelligence platform that monitors threats online and in the real world. It is for executive protection and corporate security teams.",
       "edition_groups": [
         "Community Picks"
@@ -795,12 +975,17 @@
       "website_host": "intrace.ai"
     },
     {
+      "address": "201 Columbine St, Ste 6732, Denver, Colorado 80206",
+      "corridor": "genome-basin",
       "description": "Makes a mental health app. It turns wearable and behavioral data into a personal score and alerts trusted peers.",
       "edition_groups": [
         "Startup"
       ],
+      "geo_source": "https://invimh.com/contact",
       "hq_city": "Denver",
       "id": "invi-mindhealth",
+      "lat": 39.719459,
+      "lon": -104.957137,
       "name": "INVI MindHealth",
       "sector": "Health care",
       "sources": [
@@ -826,13 +1011,18 @@
       "website_host": "kaihealth.ai"
     },
     {
+      "address": "2420 17th St, 3rd Floor, Denver, Colorado 80202",
+      "corridor": "photon-mountain",
       "description": "Builds software that checks building designs in BIM models against code requirements. Architects and engineers use it to catch violations early.",
       "edition_groups": [
         "Overall",
         "Startup"
       ],
+      "geo_source": "https://kestrellabs.com/",
       "hq_city": "Denver",
       "id": "kestrel-labs",
+      "lat": 39.758391,
+      "lon": -105.00706,
       "name": "Kestrel Labs",
       "sector": "Real estate and construction",
       "sources": [
@@ -842,6 +1032,7 @@
       "website_host": "kestrellabs.com"
     },
     {
+      "corridor": "photon-mountain",
       "description": "Sells slim low-voltage LED lights. Its lights are for truck beds, trailers, campers and SUVs.",
       "edition_groups": [
         "Community Picks"
@@ -858,12 +1049,17 @@
       "website_host": "kingpinequipped.com"
     },
     {
+      "address": "1900 Grant Street, Suite 1250, Denver, Colorado 80203",
+      "corridor": "genome-basin",
       "description": "Explores for geologic hydrogen that forms naturally, a clean fuel source. It uses data-driven methods to find and produce it.",
       "edition_groups": [
         "Overall"
       ],
+      "geo_source": "https://www.koloma.com/",
       "hq_city": "Denver",
       "id": "koloma",
+      "lat": 39.74624,
+      "lon": -104.983514,
       "name": "Koloma",
       "sector": "Energy and climate",
       "sources": [
@@ -874,6 +1070,7 @@
       "website_host": "koloma.com"
     },
     {
+      "corridor": "photon-mountain",
       "description": "Offers an AI website builder. It creates and edits small-business sites from a chat prompt.",
       "edition_groups": [
         "Community Picks"
@@ -890,6 +1087,7 @@
       "website_host": "landingsite.ai"
     },
     {
+      "corridor": "photon-mountain",
       "description": "Builds clinical software. Doctors use it to recognize and diagnose chronic pelvic pain faster.",
       "edition_groups": [
         "Startup"
@@ -906,6 +1104,7 @@
       "website_host": "lasahealth.com"
     },
     {
+      "corridor": "photon-mountain",
       "description": "Develops a magnetic propulsion engine. Its thrust efficiency is adjustable. It is for spacecraft, from small satellites upward.",
       "edition_groups": [
         "Community Picks"
@@ -921,13 +1120,18 @@
       "website_host": "leydenspace.org"
     },
     {
+      "address": "1800 Wazee Street, STE 300, Denver, Colorado 80202",
+      "corridor": "photon-mountain",
       "description": "Checks construction and real estate design documents with software to catch errors before building starts. It is for developers and contractors.",
       "edition_groups": [
         "Community Picks"
       ],
       "founded_year": 2024,
+      "geo_source": "https://www.lighttable.ai/terms",
       "hq_city": "Denver",
       "id": "lighttable",
+      "lat": 39.753084,
+      "lon": -104.997519,
       "name": "LightTable",
       "sector": "Real estate and construction",
       "sources": [
@@ -937,14 +1141,19 @@
       "website_host": "lighttable.ai"
     },
     {
+      "address": "12555 West 52nd Avenue, Arvada, Colorado 80002-1803",
+      "corridor": "photon-mountain",
       "description": "Builds lunar rovers and robotic systems that carry payloads and crews. It builds them for space agencies and commercial customers.",
       "edition_groups": [
         "Community Picks",
         "Overall"
       ],
       "founded_year": 2017,
+      "geo_source": "https://www.lunaroutpost.com/",
       "hq_city": "Golden",
       "id": "lunar-outpost",
+      "lat": 39.790999,
+      "lon": -105.139803,
       "name": "Lunar Outpost",
       "sector": "Space and aerospace",
       "sources": [
@@ -954,12 +1163,17 @@
       "website_host": "lunaroutpost.com"
     },
     {
+      "address": "2300 E 76th Ave, Suite D400, Denver, Colorado 80229",
+      "corridor": "genome-basin",
       "description": "Develops a reusable satellite that can return to Earth so payloads can be retrieved after orbit.",
       "edition_groups": [
         "Startup"
       ],
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/0002112118/000211211826000001/0002112118-26-000001-index.htm",
       "hq_city": "Denver",
       "id": "lux-aeterna",
+      "lat": 39.834498,
+      "lon": -104.95908,
       "name": "Lux Aeterna",
       "sector": "Space and aerospace",
       "sources": [
@@ -969,13 +1183,18 @@
       "website_host": "luxaeterna.com"
     },
     {
+      "address": "7901 Shaffer Pkwy, Littleton, Colorado 80127",
+      "corridor": "genome-basin",
       "description": "Makes AI vision cameras and open-source software. Robots and automated machines use them for depth perception.",
       "edition_groups": [
         "Overall"
       ],
       "founded_year": 2019,
+      "geo_source": "https://docs.luxonis.com/assets/pdf/Product-Guide.pdf",
       "hq_city": "Denver",
       "id": "luxonis",
+      "lat": 39.573556,
+      "lon": -105.132162,
       "name": "Luxonis",
       "sector": "Hardware and robotics",
       "sources": [
@@ -985,12 +1204,17 @@
       "website_host": "luxonis.com"
     },
     {
+      "address": "4845 Pearl East Cir, Ste 118, Boulder, Colorado 80301",
+      "corridor": "photon-mountain",
       "description": "Provides AI tools to plan lessons, create materials and support students. Teachers and school leaders use them.",
       "edition_groups": [
         "Overall"
       ],
+      "geo_source": "https://magicschool.ai/privacy-policy",
       "hq_city": "Boulder",
       "id": "magicschool",
+      "lat": 40.021253,
+      "lon": -105.239681,
       "name": "MagicSchool",
       "sector": "Education",
       "sources": [
@@ -1000,12 +1224,17 @@
       "website_host": "magicschool.ai"
     },
     {
+      "address": "2555 55th St, Suite 104, Boulder, Colorado 80301",
+      "corridor": "photon-mountain",
       "description": "Develops chip-scale quantum sensors and atomic clocks. Industry uses them for timing and navigation without relying on GPS.",
       "edition_groups": [
         "Startup"
       ],
+      "geo_source": "https://www.sbir.gov/node/2684811",
       "hq_city": "Boulder",
       "id": "mesa-quantum",
+      "lat": 40.025254,
+      "lon": -105.225399,
       "name": "Mesa Quantum",
       "sector": "Quantum and photonics",
       "sources": [
@@ -1015,12 +1244,17 @@
       "website_host": "mesaquantum.com"
     },
     {
+      "address": "12430 W. Cedar Dr., Lakewood, Colorado 80228",
+      "corridor": "photon-mountain",
       "description": "Runs a five-axis precision machine shop. Its tight-tolerance parts go to aerospace and defense customers. The work runs from prototype to production.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://metronmachining.com/contact/",
       "hq_city": "Lakewood",
       "id": "metron-machining",
+      "lat": 39.712137,
+      "lon": -105.137004,
       "name": "Metron Machining",
       "sector": "Materials and manufacturing",
       "sources": [
@@ -1031,12 +1265,17 @@
       "website_host": "metronmachining.com"
     },
     {
+      "address": "8461 Turnpike Drive, Suite 110, Westminster, Colorado 80031",
+      "corridor": "photon-mountain",
       "description": "Runs a licensed Colorado healing center. Its therapy uses psilocybin and ketamine. It works with trained facilitators.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://www.microhealingcenter.com/resources/amenities-and-services",
       "hq_city": "Westminster",
       "id": "micro-healing-center",
+      "lat": 39.849954,
+      "lon": -105.04917,
       "name": "Micro Healing Center",
       "sector": "Health care",
       "sources": [
@@ -1047,12 +1286,17 @@
       "website_host": "microhealingcenter.com"
     },
     {
+      "address": "5340 S. Quebec St., Suite 230S, Greenwood Village, Colorado 80111",
+      "corridor": "aero-plateau",
       "description": "Runs a mental health clinic with a focus on veterans and first responders. It offers magnetic stimulation, ketamine infusion, hyperbaric oxygen and psychotherapy.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://www.mindspadenver.com/",
       "hq_city": "Greenwood Village",
       "id": "mind-spa",
+      "lat": 39.620268,
+      "lon": -104.903946,
       "name": "Mind Spa",
       "sector": "Health care",
       "sources": [
@@ -1078,12 +1322,17 @@
       "website_host": "nim.video"
     },
     {
+      "address": "1200 17th St, 10th Floor, Denver, Colorado 80202",
+      "corridor": "photon-mountain",
       "description": "Builds AI apps on Palantir software. Large enterprise and government customers use them.",
       "edition_groups": [
         "Startup"
       ],
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/0002070753/000207075325000001/0002070753-25-000001-index.html",
       "hq_city": "Denver",
       "id": "northslope",
+      "lat": 39.749459,
+      "lon": -104.995438,
       "name": "Northslope",
       "sector": "AI and data",
       "sources": [
@@ -1093,12 +1342,17 @@
       "website_host": "northslope.com"
     },
     {
+      "address": "1519 Pine Street, Unit 1, Boulder, Colorado 80302",
+      "corridor": "photon-mountain",
       "description": "Provides software to fund, buy equipment for and run distributed solar projects. It serves financiers and solar companies in emerging markets.",
       "edition_groups": [
         "Overall"
       ],
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1707251/000170725122000003/0001707251-22-000003-index.html",
       "hq_city": "Boulder",
       "id": "odyssey-energy-solutions",
+      "lat": 40.020833,
+      "lon": -105.276484,
       "name": "Odyssey Energy Solutions",
       "sector": "Energy and climate",
       "sources": [
@@ -1109,6 +1363,7 @@
       "website_host": "odysseyenergysolutions.com"
     },
     {
+      "corridor": "fusion-canyon",
       "description": "Develops a smart dresser for households. The dresser folds and stores clean laundry on its own.",
       "edition_groups": [
         "Community Picks"
@@ -1124,12 +1379,17 @@
       "website_host": "origamimotion.com"
     },
     {
+      "address": "3000 Airport Drive, Erie, Colorado 80516",
+      "corridor": "photon-mountain",
       "description": "Builds fleet software and robots that automate ground operations at airports. Baggage and cargo movement is one example.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://www.patternlabs.ai/",
       "hq_city": "Erie",
       "id": "pattern-labs",
+      "lat": 40.005452,
+      "lon": -105.051088,
       "name": "Pattern Labs",
       "sector": "Logistics and mobility",
       "sources": [
@@ -1139,6 +1399,7 @@
       "website_host": "patternlabs.ai"
     },
     {
+      "corridor": "photon-mountain",
       "description": "Sells whole bean and ready-to-drink coffee infused with functional mushroom extracts. Health-minded coffee drinkers buy it.",
       "edition_groups": [
         "Community Picks"
@@ -1155,6 +1416,7 @@
       "website_host": "peakstatecoffee.com"
     },
     {
+      "corridor": "elsewhere",
       "description": "Builds energy-efficient custom homes and accessory dwellings from parts made off site. They are for homeowners and builders in the West.",
       "edition_groups": [
         "Community Picks"
@@ -1171,12 +1433,17 @@
       "website_host": "phoenixhaus.com"
     },
     {
+      "address": "1822 Sunset Place, Longmont, Colorado 80501",
+      "corridor": "photon-mountain",
       "description": "Grows microalgae to make a cement replacement. Concrete producers blend it into their mix.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/0001914946/000191494624000001/primary_doc.xml",
       "hq_city": "Longmont",
       "id": "prometheus-materials",
+      "lat": 40.145863,
+      "lon": -105.121863,
       "name": "Prometheus Materials",
       "sector": "Materials and manufacturing",
       "sources": [
@@ -1186,13 +1453,18 @@
       "website_host": "prometheusmaterials.com"
     },
     {
+      "address": "1800 Gaylord Street, Denver, Colorado 80206",
+      "corridor": "genome-basin",
       "description": "Provides software for law firms to order and track service of legal documents. The software works through a network of process servers.",
       "edition_groups": [
         "Overall"
       ],
       "founded_year": 2017,
+      "geo_source": "https://www.proofserve.com/",
       "hq_city": "Denver",
       "id": "proof",
+      "lat": 39.744861,
+      "lon": -104.960927,
       "name": "Proof",
       "sector": "Software",
       "sources": [
@@ -1203,13 +1475,18 @@
       "website_host": "proofserve.com"
     },
     {
+      "address": "303 S Technology Court, Broomfield, Colorado 80021",
+      "corridor": "photon-mountain",
       "description": "Builds trapped-ion quantum computers and the software to program them. Research and commercial customers use them.",
       "edition_groups": [
         "Overall"
       ],
       "founded_year": 2021,
+      "geo_source": "https://www.quantinuum.com/company/about",
       "hq_city": "Broomfield",
       "id": "quantinuum",
+      "lat": 39.917973,
+      "lon": -105.114643,
       "name": "Quantinuum",
       "sector": "Quantum and photonics",
       "sources": [
@@ -1235,13 +1512,18 @@
       "website_host": "quantipath.bio"
     },
     {
+      "address": "2525 Arapahoe Ave, Ste E4 #1291, Boulder, Colorado 80302",
+      "corridor": "photon-mountain",
       "description": "Runs a software platform that lets homeowners sell their homes. It uses a flat-fee agent model instead of traditional listing commissions.",
       "edition_groups": [
         "Startup"
       ],
       "founded_year": 2024,
+      "geo_source": "https://getridley.com/",
       "hq_city": "Boulder",
       "id": "ridley",
+      "lat": 40.014749,
+      "lon": -105.261781,
       "name": "Ridley",
       "sector": "Real estate and construction",
       "sources": [
@@ -1251,6 +1533,7 @@
       "website_host": "getridley.com"
     },
     {
+      "corridor": "elsewhere",
       "description": "Hosts retreats, sound events and integration sessions in Crested Butte.",
       "edition_groups": [
         "Community Picks"
@@ -1267,14 +1550,19 @@
       "website_host": "safespacecolorado.org"
     },
     {
+      "address": "1012 Hawthorn Ave, Boulder, Colorado 80304",
+      "corridor": "photon-mountain",
       "description": "Sells billing software that handles metering, pricing and feature access. It is for software companies and their product teams.",
       "edition_groups": [
         "Community Picks",
         "Overall",
         "Startup"
       ],
+      "geo_source": "https://schematichq.com/privacy",
       "hq_city": "Boulder",
       "id": "schematic",
+      "lat": 40.034939,
+      "lon": -105.28411,
       "name": "Schematic",
       "sector": "Software",
       "sources": [
@@ -1300,12 +1588,17 @@
       "website_host": "scotchpos.com"
     },
     {
+      "address": "1990 57th Court, Unit A, Boulder, Colorado 80301",
+      "corridor": "photon-mountain",
       "description": "Sells novelty underwear, apparel and accessories. Shoppers buy direct, online and in a few stores.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://shinesty.com/policies/privacy-policy",
       "hq_city": "Denver",
       "id": "shinesty",
+      "lat": 40.020912,
+      "lon": -105.220711,
       "name": "Shinesty",
       "sector": "Consumer and retail",
       "sources": [
@@ -1315,12 +1608,17 @@
       "website_host": "shinesty.com"
     },
     {
+      "address": "885 Arapahoe Ave, Suite 30 Boulder, Colorado 80302",
+      "corridor": "photon-mountain",
       "description": "Offers a private app and trained human supporters. They are for people who want to work through personal and emotional concerns.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://sholder.com/terms/",
       "hq_city": "Boulder",
       "id": "sholder",
+      "lat": 40.013121,
+      "lon": -105.283887,
       "name": "Sholder",
       "sector": "Health care",
       "sources": [
@@ -1330,12 +1628,17 @@
       "website_host": "sholder.com"
     },
     {
+      "address": "2000 Taylor Ave, Louisville, Colorado 80027",
+      "corridor": "photon-mountain",
       "description": "Designs and builds satellites, spacecraft, reusable spaceplanes and propulsion systems. They are for national security, civil and commercial customers.",
       "edition_groups": [
         "Overall"
       ],
+      "geo_source": "https://www.sierraspace.com/contact/",
       "hq_city": "Louisville",
       "id": "sierra-space",
+      "lat": 39.970775,
+      "lon": -105.112624,
       "name": "Sierra Space",
       "sector": "Space and aerospace",
       "sources": [
@@ -1345,12 +1648,17 @@
       "website_host": "sierraspace.com"
     },
     {
+      "address": "7133 Xavier Way, Westminster, Colorado 80030",
+      "corridor": "photon-mountain",
       "description": "Runs a growth agency for small businesses. It builds websites, search visibility and data tracking systems.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://myenglewoodchamber.org/list/member/sigdig-2253",
       "hq_city": "Westminster",
       "id": "sigdig",
+      "lat": 39.82574,
+      "lon": -105.049713,
       "name": "SigDig",
       "sector": "Software",
       "sources": [
@@ -1360,12 +1668,17 @@
       "website_host": "sigdig.com"
     },
     {
+      "address": "109 Cottonwood Ave, Buena Vista, Colorado 81211",
+      "corridor": "elsewhere",
       "description": "Makes camping tents with a clear roof for stargazing.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://skyviewtents.com/",
       "hq_city": "Buena Vista",
       "id": "sky-view-tents",
+      "lat": 38.840216,
+      "lon": -106.132476,
       "name": "Sky View Tents",
       "sector": "Consumer and retail",
       "sources": [
@@ -1375,13 +1688,18 @@
       "website_host": "skyviewtents.com"
     },
     {
+      "address": "7292 Greenridge Rd, Suite 108, Windsor, Colorado 80550",
+      "corridor": "fusion-canyon",
       "description": "Sells software and training tools for space domain awareness. Government and commercial satellite operators buy them.",
       "edition_groups": [
         "Overall"
       ],
       "founded_year": 2017,
+      "geo_source": "https://www.slingshot.space/contact-sales",
       "hq_city": "Windsor",
       "id": "slingshot-aerospace",
+      "lat": 40.438921,
+      "lon": -104.968574,
       "name": "Slingshot Aerospace",
       "sector": "Space and aerospace",
       "sources": [
@@ -1392,13 +1710,18 @@
       "website_host": "slingshot.space"
     },
     {
+      "address": "3301 Lawrence St Suite #1, Denver, Colorado 80205",
+      "corridor": "genome-basin",
       "description": "Sells software for sales and revenue teams. The software puts training, answers and guidance inside the tools those teams already use.",
       "edition_groups": [
         "Overall"
       ],
       "founded_year": 2018,
+      "geo_source": "https://www.spekit.com/contact",
       "hq_city": "Denver",
       "id": "spekit",
+      "lat": 39.764493,
+      "lon": -104.976023,
       "name": "Spekit",
       "sector": "Software",
       "sources": [
@@ -1409,12 +1732,17 @@
       "website_host": "spekit.com"
     },
     {
+      "address": "1700 Broadway, Suite 1750, Denver, Colorado 80290",
+      "corridor": "genome-basin",
       "description": "Builds and runs data centers. Cloud, technology and AI customers use them.",
       "edition_groups": [
         "Overall"
       ],
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/0001960581/000196058123000006/primary_doc.xml",
       "hq_city": "Denver",
       "id": "stack-infrastructure",
+      "lat": 39.743415,
+      "lon": -104.987303,
       "name": "STACK Infrastructure",
       "sector": "Cloud and infrastructure",
       "sources": [
@@ -1425,12 +1753,17 @@
       "website_host": "stackinfra.com"
     },
     {
+      "address": "1615 Platte Street, 2nd Floor, Denver, Colorado 80202",
+      "corridor": "photon-mountain",
       "description": "Sells application security testing. Developers run it in their build pipelines to find and fix bugs.",
       "edition_groups": [
         "Overall"
       ],
+      "geo_source": "https://www.stackhawk.com/terms-of-service/",
       "hq_city": "Denver",
       "id": "stackhawk",
+      "lat": 39.757597,
+      "lon": -105.007937,
       "name": "StackHawk",
       "sector": "Cybersecurity",
       "sources": [
@@ -1441,12 +1774,17 @@
       "website_host": "stackhawk.com"
     },
     {
+      "address": "5610 Ward Rd, STE 300, Arvada, Colorado 80002",
+      "corridor": "photon-mountain",
       "description": "Provides a networking and onboarding platform. Trade professionals and contractors use it to connect and manage compliance.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://www.sublynk.com/",
       "hq_city": "Arvada",
       "id": "sublynk",
+      "lat": 39.797158,
+      "lon": -105.137907,
       "name": "Sublynk",
       "sector": "Software",
       "sources": [
@@ -1457,12 +1795,17 @@
       "website_host": "sublynk.com"
     },
     {
+      "address": "1300 Walnut St., Suite 101, Boulder, Colorado 80302",
+      "corridor": "photon-mountain",
       "description": "Makes and publishes video games for players on consoles and PC. Its games include a cozy life-sim adventure.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://www.sunblink.com/privacy",
       "hq_city": "Boulder",
       "id": "sunblink",
+      "lat": 40.017094,
+      "lon": -105.278229,
       "name": "Sunblink",
       "sector": "Media and entertainment",
       "sources": [
@@ -1474,12 +1817,17 @@
       "website_host": "sunblink.com"
     },
     {
+      "address": "1434 Spruce Street, Suite 100, Boulder, Colorado 80302",
+      "corridor": "photon-mountain",
       "description": "Sells subscription lawn and garden care plans. Homeowners receive seasonal treatments matched to their soil.",
       "edition_groups": [
         "Overall"
       ],
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/0001766266/000176626619000001/primary_doc.xml",
       "hq_city": "Boulder",
       "id": "sunday",
+      "lat": 40.019488,
+      "lon": -105.27721,
       "name": "Sunday",
       "sector": "Consumer and retail",
       "sources": [
@@ -1504,12 +1852,17 @@
       "website_host": "sunforgedsolutions.com"
     },
     {
+      "address": "225 Main St Suite G2, Edwards, Colorado 81632",
+      "corridor": "elsewhere",
       "description": "Offers massage, skin care, body sculpting and hair services. The recovery and wellness studio is in the Vail Valley.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://www.sunsationalwellness.com/",
       "hq_city": "Edwards",
       "id": "sunsational-wellness",
+      "lat": 39.642493,
+      "lon": -106.590126,
       "name": "Sunsational Wellness",
       "sector": "Consumer and retail",
       "sources": [
@@ -1519,12 +1872,17 @@
       "website_host": "sunsationalwellness.com"
     },
     {
+      "address": "9615 E. County Line Road, ste B-409, Centennial, Colorado 80112",
+      "corridor": "aero-plateau",
       "description": "Analyzes, benchmarks and certifies contracts as data. Software buyers and sellers use it to speed up deal reviews.",
       "edition_groups": [
         "Overall"
       ],
+      "geo_source": "https://www.termscout.com/",
       "hq_city": "Centennial",
       "id": "termscout",
+      "lat": 39.566083,
+      "lon": -104.876983,
       "name": "TermScout",
       "sector": "Software",
       "sources": [
@@ -1534,12 +1892,17 @@
       "website_host": "termscout.com"
     },
     {
+      "address": "7750 N Union Blvd suite 204, Colorado Springs, Colorado 80920",
+      "corridor": "space-peak",
       "description": "Offers kidney-focused nutrition counseling, courses and guides. They are for people managing chronic kidney disease.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://theckddietitian.com/",
       "hq_city": "Colorado Springs",
       "id": "the-ckd-dietitian",
+      "lat": 38.945131,
+      "lon": -104.774223,
       "name": "The CKD Dietitian",
       "sector": "Health care",
       "sources": [
@@ -1549,6 +1912,7 @@
       "website_host": "theckddietitian.com"
     },
     {
+      "corridor": "elsewhere",
       "description": "Teaches mindfulness and breathing skills to children. Its programs are school classes, camps and kids yoga parties.",
       "edition_groups": [
         "Community Picks"
@@ -1565,12 +1929,17 @@
       "website_host": "themindfultoolbox.org"
     },
     {
+      "address": "18860 Clarke Rd Unit 111, Parker, Colorado 80134",
+      "corridor": "aero-plateau",
       "description": "Runs a sensory-friendly community center. It is for families with neurodivergent and disabled children.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://www.thethirdplaceforkids.org/",
       "hq_city": "Parker",
       "id": "the-third-place-for-kids",
+      "lat": 39.523284,
+      "lon": -104.770145,
       "name": "The Third Place for Kids",
       "sector": "Nonprofit and community",
       "sources": [
@@ -1580,12 +1949,17 @@
       "website_host": "thethirdplaceforkids.org"
     },
     {
+      "address": "1281 E. Magnolia Street, Unit D-B19, Fort Collins, Colorado 80524",
+      "corridor": "fusion-canyon",
       "description": "Provides leave management software. HR teams use it to run employee leave and accommodations.",
       "edition_groups": [
         "Overall"
       ],
+      "geo_source": "https://hellotilt.com/customer-terms-of-service/",
       "hq_city": "Denver",
       "id": "tilt",
+      "lat": 40.583283,
+      "lon": -105.052857,
       "name": "Tilt",
       "sector": "Software",
       "sources": [
@@ -1596,13 +1970,18 @@
       "website_host": "hellotilt.com"
     },
     {
+      "address": "5311 Western Ave, Suite 100, Boulder, Colorado 80301",
+      "corridor": "photon-mountain",
       "description": "Develops electrochemical processes for phosphate ore. Its processes turn the ore into purified phosphoric acid and cement materials, not landfilled waste.",
       "edition_groups": [
         "Startup"
       ],
       "founded_year": 2022,
+      "geo_source": "https://travertinetech.com/",
       "hq_city": "Boulder",
       "id": "travertine-technologies",
+      "lat": 40.017477,
+      "lon": -105.229796,
       "name": "Travertine Technologies",
       "sector": "Materials and manufacturing",
       "sources": [
@@ -1613,12 +1992,17 @@
       "website_host": "travertinetech.com"
     },
     {
+      "address": "12250 E. Arapahoe Rd., Suite B, Centennial, Colorado 80112",
+      "corridor": "aero-plateau",
       "description": "Builds spacecraft and autonomy software. Defense customers use them to run and inspect assets in orbit.",
       "edition_groups": [
         "Overall"
       ],
+      "geo_source": "https://www.sbir.gov/node/2689531",
       "hq_city": "Centennial",
       "id": "true-anomaly",
+      "lat": 39.595009,
+      "lon": -104.846404,
       "name": "True Anomaly",
       "sector": "Space and aerospace",
       "sources": [
@@ -1644,13 +2028,18 @@
       "website_host": "twoboxes.com"
     },
     {
+      "address": "1855 S. 57th Court, Suite 110, Boulder, Colorado 80301",
+      "corridor": "photon-mountain",
       "description": "Makes thin switchable tinting films that darken on demand. They are for smart eyewear and building glass.",
       "edition_groups": [
         "Community Picks"
       ],
       "founded_year": 2020,
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/0001878540/000187854025000003/0001878540-25-000003-index.html",
       "hq_city": "Boulder",
       "id": "tynt-technologies",
+      "lat": 40.019338,
+      "lon": -105.220857,
       "name": "Tynt Technologies",
       "sector": "Materials and manufacturing",
       "sources": [
@@ -1661,6 +2050,7 @@
       "website_host": "tynt.io"
     },
     {
+      "corridor": "photon-mountain",
       "description": "Designs and sells lightweight meditation seats and benches. Each one supports the hips and back.",
       "edition_groups": [
         "Community Picks"
@@ -1677,6 +2067,7 @@
       "website_host": "ungloo.com"
     },
     {
+      "corridor": "elsewhere",
       "description": "Provides a compliance calendar and AI assistant. Small water and wastewater utilities use them to manage permits, reports and lab samples.",
       "edition_groups": [
         "Community Picks"
@@ -1692,13 +2083,18 @@
       "website_host": "getupstream.ai"
     },
     {
+      "address": "1755 Telstar Drive, Suite 501, Colorado Springs, Colorado 80920",
+      "corridor": "space-peak",
       "description": "Owns and runs music venues, amphitheaters, restaurants and bars. They are for live entertainment audiences.",
       "edition_groups": [
         "Overall"
       ],
       "founded_year": 2017,
+      "geo_source": "https://venu.live/privacy/",
       "hq_city": "Colorado Springs",
       "id": "venu-holding",
+      "lat": 38.959269,
+      "lon": -104.796287,
       "name": "Venu Holding",
       "sector": "Travel, hospitality and events",
       "sources": [
@@ -1723,12 +2119,17 @@
       "website_host": "vibecare.org"
     },
     {
+      "address": "169 Pagosa Street, PAGOSA SPRINGS, Colorado 81147",
+      "corridor": "therma-mesa",
       "description": "Makes performance apparel and sensor-equipped clothing. It sells them online and through its own stores.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://voormi.com/",
       "hq_city": "Pagosa Springs",
       "id": "voormi",
+      "lat": 37.268862,
+      "lon": -107.004263,
       "name": "Voormi",
       "sector": "Consumer and retail",
       "sources": [
@@ -1738,13 +2139,18 @@
       "website_host": "voormi.com"
     },
     {
+      "address": "1225 17th Street Suite 110, Denver, Colorado 80202",
+      "corridor": "photon-mountain",
       "description": "Provides space systems and defense technology. It also develops space stations. Government and commercial customers use its work.",
       "edition_groups": [
         "Overall"
       ],
       "founded_year": 2019,
+      "geo_source": "https://voyagertechnologies.com/",
       "hq_city": "Denver",
       "id": "voyager-technologies",
+      "lat": 39.749687,
+      "lon": -104.995521,
       "name": "Voyager Technologies",
       "sector": "Space and aerospace",
       "sources": [
@@ -1771,13 +2177,18 @@
       "website_host": "wyecliff.ai"
     },
     {
+      "address": "10325 East 47th Ave., Denver, Colorado 80238",
+      "corridor": "genome-basin",
       "description": "Develops laser-driven inertial fusion to make clean power. It also develops lasers for defense uses.",
       "edition_groups": [
         "Overall"
       ],
       "founded_year": 2022,
+      "geo_source": "https://xcimer.energy/",
       "hq_city": "Denver",
       "id": "xcimer-energy",
+      "lat": 39.782574,
+      "lon": -104.868434,
       "name": "Xcimer Energy",
       "sector": "Energy and climate",
       "sources": [
@@ -1804,12 +2215,17 @@
       "website_host": "yeshid.com"
     },
     {
+      "address": "1700 Washington Ave, Golden, Colorado 80401",
+      "corridor": "photon-mountain",
       "description": "Makes a biochar-based cement replacement. Concrete producers use it to cut emissions and store carbon in concrete.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://www.zerotwelve.com/",
       "hq_city": "Golden",
       "id": "zerotwelve",
+      "lat": 39.751211,
+      "lon": -105.217555,
       "name": "ZeroTwelve",
       "sector": "Materials and manufacturing",
       "sources": [
@@ -2359,7 +2775,7 @@
       },
       {
         "id": "colorado_impact",
-        "label": "Colorado Community Impact",
+        "label": "World Impact, Goodwill & Ecosystem Benefit",
         "weight": 0.15
       },
       {
@@ -2406,7 +2822,7 @@
         "submission_type": "private"
       },
       "kind": "verified-growth",
-      "metric": "3-year verified revenue growth percentage",
+      "metric": "Past-year verified economic activity: Revenue + Fundraised Amount + Costs ($)",
       "name": "Revenue Growth",
       "publication": {
         "growth_percentage_display": "exact",
@@ -2421,7 +2837,8 @@
           "first-party financial records"
         ],
         "required": true
-      }
+      },
+      "window_years": 1
     },
     {
       "eligibility": {
@@ -2438,7 +2855,7 @@
         "submission_type": "private"
       },
       "kind": "verified-growth",
-      "metric": "3-year verified funding growth percentage and total",
+      "metric": "Past-year verified fundraised amount and total ($)",
       "name": "Funding Growth",
       "publication": {
         "funding_total_display": "exact_when_verified",
@@ -2453,7 +2870,8 @@
           "investor or company attestation"
         ],
         "required": true
-      }
+      },
+      "window_years": 1
     },
     {
       "criteria": [
@@ -2474,7 +2892,7 @@
         },
         {
           "id": "colorado_impact",
-          "label": "Colorado Community Impact",
+          "label": "World Impact, Goodwill & Ecosystem Benefit",
           "weight": 0.15
         },
         {

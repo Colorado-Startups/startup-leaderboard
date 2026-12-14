@@ -6,3 +6,8 @@ sector: "Health care"
 description: "Sells software that uses medical record data. It helps physician groups and health plans with value-based care."
 sources:
   - "https://credohealth.com"
+corridor: genome-basin
+address: "205 Detroit St., Denver, Colorado 80206"
+lat: 39.719517
+lon: -104.954699
+geo_source: "https://www.credohealth.com/privacy"

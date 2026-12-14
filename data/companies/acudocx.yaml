@@ -6,3 +6,8 @@ sector: "Software"
 description: "Provides a white-label platform for translation agencies. Agencies sell and manage certified translations through its client portal."
 sources:
   - "https://acudocx.com"
+corridor: photon-mountain
+address: "2000 Central Ave, Suite 100, Boulder, Colorado 80301"
+lat: 40.020162
+lon: -105.218883
+geo_source: "https://acudocx.com/"

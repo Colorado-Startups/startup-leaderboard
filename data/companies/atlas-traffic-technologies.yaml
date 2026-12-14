@@ -6,3 +6,8 @@ sector: "Logistics and mobility"
 description: "Provides traffic management equipment and software. Both are built for signalized intersections."
 sources:
   - "https://atlastraffic.tech"
+corridor: photon-mountain
+address: "1801 California St, Ste 2400, Denver, Colorado 80202"
+lat: 39.747146
+lon: -104.989783
+geo_source: "https://www.aurorachamber.org/list/member/atlas-traffic-technologies-llc-1801-california-st-ste-2400-denver-co-80202-6460"

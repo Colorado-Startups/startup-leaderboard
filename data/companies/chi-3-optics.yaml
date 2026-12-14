@@ -7,3 +7,8 @@ description: "Builds laser light sources and packaged micro-optics. Its customer
 sources:
   - "https://chi3optics.com"
   - "https://chi3optics.com/contact"
+corridor: photon-mountain
+address: "1880 S Flatiron Ct, Suite F, Boulder, Colorado 80301"
+lat: 40.02
+lon: -105.21869
+geo_source: "https://chi3optics.com/"

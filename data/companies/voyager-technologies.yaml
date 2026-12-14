@@ -8,3 +8,8 @@ description: "Provides space systems and defense technology. It also develops sp
 sources:
   - "https://www.sec.gov/Archives/edgar/data/1788060/000162828026016543/voyg-20251231.htm"
   - "https://voyagertechnologies.com/"
+corridor: photon-mountain
+address: "1225 17th Street Suite 110, Denver, Colorado 80202"
+lat: 39.749687
+lon: -104.995521
+geo_source: "https://voyagertechnologies.com/"

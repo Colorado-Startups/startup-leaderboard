@@ -7,3 +7,8 @@ description: "Explores for geologic hydrogen that forms naturally, a clean fuel 
 sources:
   - "https://www.mhi.com/news/241015.html"
   - "https://www.koloma.com/what-we-do/about-koloma/"
+corridor: genome-basin
+address: "1900 Grant Street, Suite 1250, Denver, Colorado 80203"
+lat: 39.74624
+lon: -104.983514
+geo_source: "https://www.koloma.com/"

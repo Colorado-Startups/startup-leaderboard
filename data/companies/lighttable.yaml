@@ -7,3 +7,8 @@ sector: "Real estate and construction"
 description: "Checks construction and real estate design documents with software to catch errors before building starts. It is for developers and contractors."
 sources:
   - "https://lighttable.ai"
+corridor: photon-mountain
+address: "1800 Wazee Street, STE 300, Denver, Colorado 80202"
+lat: 39.753084
+lon: -104.997519
+geo_source: "https://www.lighttable.ai/terms"

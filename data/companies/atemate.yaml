@@ -7,3 +7,8 @@ description: "Makes a mobile food and wellness journal. Its built-in AI coach he
 sources:
   - "https://www.atemate.com/terms"
   - "https://atemate.com"
+corridor: genome-basin
+address: "2000 S. Colorado Blvd, Bldg1-2000 #188, Denver, Colorado 80222"
+lat: 39.680262
+lon: -104.940578
+geo_source: "https://www.atemate.com/"

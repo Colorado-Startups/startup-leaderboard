@@ -7,3 +7,4 @@ sector: "Hardware and robotics"
 description: "Makes a wearable that turns facial expressions and gestures into touch feedback. It is for blind, low-vision and neurodiverse users."
 sources:
   - "https://hapware.com/"
+corridor: photon-mountain

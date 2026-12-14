@@ -7,3 +7,8 @@ description: "Provides software to fund, buy equipment for and run distributed s
 sources:
   - "https://www.prnewswire.com/news-releases/investment-and-asset-management-platform-odyssey-acquires-ferntech-301379003.html"
   - "https://odysseyenergysolutions.com"
+corridor: photon-mountain
+address: "1519 Pine Street, Unit 1, Boulder, Colorado 80302"
+lat: 40.020833
+lon: -105.276484
+geo_source: "https://www.sec.gov/Archives/edgar/data/1707251/000170725122000003/0001707251-22-000003-index.html"

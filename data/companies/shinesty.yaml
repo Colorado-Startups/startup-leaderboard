@@ -6,3 +6,8 @@ sector: "Consumer and retail"
 description: "Sells novelty underwear, apparel and accessories. Shoppers buy direct, online and in a few stores."
 sources:
   - "https://shinesty.com"
+corridor: photon-mountain
+address: "1990 57th Court, Unit A, Boulder, Colorado 80301"
+lat: 40.020912
+lon: -105.220711
+geo_source: "https://shinesty.com/policies/privacy-policy"

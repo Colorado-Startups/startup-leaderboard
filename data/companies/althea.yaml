@@ -6,3 +6,8 @@ sector: "Health care"
 description: "Connects people with state-licensed facilitators and healing centers for legal psilocybin sessions. It works in Colorado and Oregon."
 sources:
   - "https://withalthea.com"
+corridor: photon-mountain
+address: "1941 Pearl Street, #200, Boulder, Colorado 80302"
+lat: 40.019983
+lon: -105.270092
+geo_source: "https://withalthea.com/terms-of-service/"

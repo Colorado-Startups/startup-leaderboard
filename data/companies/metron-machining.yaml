@@ -7,3 +7,8 @@ description: "Runs a five-axis precision machine shop. Its tight-tolerance parts
 sources:
   - "https://metronmachining.com/contact"
   - "https://metronmachining.com/about/"
+corridor: photon-mountain
+address: "12430 W. Cedar Dr., Lakewood, Colorado 80228"
+lat: 39.712137
+lon: -105.137004
+geo_source: "https://metronmachining.com/contact/"

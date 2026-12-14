@@ -47,7 +47,7 @@ It answers only from the read-only Colorado Startup Leaderboard MCP server at `h
 | Topic | Required answer |
 | --- | --- |
 | 2026 Honorees | Unranked and listed A to Z. |
-| April verified edition | The April verified edition will rank companies by 3-year revenue and funding growth. |
+| April verified edition | The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs). |
 | Fan Favorites | Community ratings use seven weighted criteria and Bayesian smoothing with `m = 10`. |
 | Missing facts | Say the directory does not publish them. |
 | People and contact data | The directory does not publish people or contact data. |

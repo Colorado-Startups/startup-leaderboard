@@ -8,3 +8,8 @@ description: "Builds and runs data infrastructure that moves and shares data. De
 sources:
   - "https://www.prnewswire.com/apac/news-releases/bluestaq-launches-bluestaq--arq-in-australia-302827076.html"
   - "https://www.bluestaq.com"
+corridor: space-peak
+address: "2 South Cascade Ave, Suite 200, Colorado Springs, Colorado 80903"
+lat: 38.833805
+lon: -104.825288
+geo_source: "https://bluestaq.com/us/contact.html"

@@ -7,7 +7,8 @@
       "id": "revenue-growth",
       "name": "Revenue Growth",
       "kind": "verified-growth",
-      "metric": "3-year verified revenue growth percentage",
+      "window_years": 1,
+      "metric": "Past-year verified economic activity: Revenue + Fundraised Amount + Costs ($)",
       "ranking_direction": "descending",
       "eligibility": {
         "tiers": ["Startup", "Growth"],
@@ -32,7 +33,8 @@
       "id": "funding-growth",
       "name": "Funding Growth",
       "kind": "verified-growth",
-      "metric": "3-year verified funding growth percentage and total",
+      "window_years": 1,
+      "metric": "Past-year verified fundraised amount and total ($)",
       "ranking_direction": "descending",
       "eligibility": {
         "tiers": ["Startup", "Growth"],
@@ -133,7 +135,7 @@
         },
         {
           "id": "colorado_impact",
-          "label": "Colorado Community Impact",
+          "label": "World Impact, Goodwill & Ecosystem Benefit",
           "weight": 0.15
         },
         {

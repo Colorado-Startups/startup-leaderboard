@@ -640,6 +640,9 @@ test("test_optional_geo_fields_parse_and_validate", () => {
   const bannedSource = { ...data, geo_source: "https://www.crunchbase.com/organization/example" };
   assert.ok(validateCompany(bannedSource, "geo-sample.yaml").some((f) => f.includes("geo_source uses banned aggregator host")));
 
+  const publicGeo = { ...data, geo_source: "https://www.sec.gov/Archives/edgar/data/123456/primary_doc.xml" };
+  assert.deepEqual(validateCompany(publicGeo, "geo-sample.yaml"), []);
+
   const offDomain = { ...data, geo_source: "https://other.invalid/contact/" };
   assert.ok(validateCompany(offDomain, "geo-sample.yaml").some((f) => f.includes("geo_source must be first-party")));
 });

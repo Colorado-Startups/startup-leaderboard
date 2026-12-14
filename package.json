@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "license": "CC0-1.0",
   "type": "module",
-  "description": "Colorado Startup Leaderboard: 3-year verified Revenue & Funding Growth ($), 7-criteria Startup Karma, and Ascendus MCP.",
+  "description": "Colorado Startup Leaderboard: past-year verified Revenue + Fundraised Amount + Costs ($), 7-criteria Startup Karma, and Ascendus MCP.",
   "engines": {
     "node": ">=24"
   },

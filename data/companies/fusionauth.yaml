@@ -6,3 +6,8 @@ sector: "Cybersecurity"
 description: "Sells an identity and authentication platform. Developers add it to their apps to manage logins, users and access."
 sources:
   - "https://fusionauth.io/about-us"
+corridor: photon-mountain
+address: "1630 Welton Suite 600-A, Denver, Colorado 80202"
+lat: 39.744767
+lon: -104.990872
+geo_source: "https://fusionauth.io/about-us"

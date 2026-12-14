@@ -7,3 +7,8 @@ sector: "Education"
 description: "Runs a managed data platform for schools and colleges. It unites institutional data with analytics and AI."
 sources:
   - "https://doowii.io"
+corridor: photon-mountain
+address: "1550 Wewatta St, 2nd Floor, Denver, Colorado 80202"
+lat: 39.752163
+lon: -105.0026
+geo_source: "https://www.doowii.io/"

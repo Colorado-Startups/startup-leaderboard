@@ -7,3 +7,8 @@ description: "Sells application security testing. Developers run it in their bui
 sources:
   - "https://www.stackhawk.com/terms-of-service"
   - "https://www.stackhawk.com/contact-us/"
+corridor: photon-mountain
+address: "1615 Platte Street, 2nd Floor, Denver, Colorado 80202"
+lat: 39.757597
+lon: -105.007937
+geo_source: "https://www.stackhawk.com/terms-of-service/"

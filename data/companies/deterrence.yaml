@@ -7,3 +7,8 @@ description: "Builds autonomous manufacturing systems. Suppliers in the defense 
 sources:
   - "https://deterrence.com/privacy"
   - "https://deterrence.com/"
+corridor: genome-basin
+address: "1700 N Lincoln St, Unit 17-115 17th Fl Denver, Colorado 80203-4500"
+lat: 39.743336
+lon: -104.986041
+geo_source: "https://deterrence.com/privacy"

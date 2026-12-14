@@ -8,3 +8,8 @@ description: "Makes electronics that convert and condition power. They are for s
 sources:
   - "https://www.cislunarindustries.com/post/cislunar-industries-raises-2-6m-in-oversubscribed-seed-round"
   - "https://cislunarindustries.com"
+corridor: fusion-canyon
+address: "815 14th St SW, Suite D180, Loveland, Colorado 80537"
+lat: 40.378335
+lon: -105.091595
+geo_source: "https://www.sbir.gov/node/2384725"

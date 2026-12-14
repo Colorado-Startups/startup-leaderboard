@@ -7,3 +7,8 @@ description: "Runs a licensed Colorado healing center. Its therapy uses psilocyb
 sources:
   - "https://www.microhealingcenter.com/contact"
   - "https://www.microhealingcenter.com/"
+corridor: photon-mountain
+address: "8461 Turnpike Drive, Suite 110, Westminster, Colorado 80031"
+lat: 39.849954
+lon: -105.04917
+geo_source: "https://www.microhealingcenter.com/resources/amenities-and-services"

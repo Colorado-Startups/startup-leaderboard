@@ -8,3 +8,8 @@ description: "Provides a digital asset management platform. Growing brands use i
 sources:
   - "https://collage.inc/about"
   - "https://collage.inc"
+corridor: genome-basin
+address: "8149 W Virginia Ave, Lakewood, Colorado 80226"
+lat: 39.707214
+lon: -105.088523
+geo_source: "https://www.collage.inc/privacy-policy"

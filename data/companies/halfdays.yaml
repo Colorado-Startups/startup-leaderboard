@@ -7,3 +7,8 @@ description: "Designs technical ski and snow apparel cut for women. It sells onl
 sources:
   - "https://www.halfdays.com/policies/terms-of-service"
   - "https://www.halfdays.com/pages/about-us"
+corridor: photon-mountain
+address: "1500 Wynkoop Street, Suite 500, Denver, Colorado 80202"
+lat: 39.750955
+lon: -105.002011
+geo_source: "https://www.halfdays.com/policies/terms-of-service"

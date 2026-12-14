@@ -203,6 +203,18 @@ export const CURATED_PRESS_RELEASE_URLS: ReadonlySet<string> = new Set([
   "https://www.mhi.com/news/241015.html",
 ]);
 
+export const APPROVED_PUBLIC_GEO_HOSTS: ReadonlySet<string> = new Set([
+  "sec.gov",
+  "adviserinfo.sec.gov",
+  "sbir.gov",
+  "sba.gov",
+  "oedit.colorado.gov",
+  "aurorachamber.org",
+  "myenglewoodchamber.org",
+  "denverchamber.org",
+  "boulderchamber.com",
+]);
+
 const FORBIDDEN_TERMS: readonly string[] = [
   "vo" + "te",
   "vo" + "tes",
@@ -603,6 +615,7 @@ export function validateCompany(data: CompanyRecord, filePath: string): string[]
         websiteHost,
         filePath,
         "geo_source must be first-party or an approved official source",
+        true,
       ),
     );
   }
@@ -632,6 +645,7 @@ function validateApprovedSourceUrl(
   websiteHost: string,
   filePath: string,
   unapprovedMessage: string,
+  allowPublicGeoHosts = false,
 ): string[] {
   const findings: string[] = [];
   if (typeof value !== "string") {
@@ -657,8 +671,10 @@ function validateApprovedSourceUrl(
   const firstParty = websiteHost.length > 0 && hostIsOrIsUnder(host, websiteHost);
   const urlPath = parsed.pathname.toLowerCase();
   const officialRecord = host === "sec.gov" || (host === "oedit.colorado.gov" && urlPath.includes("/press-release/"));
+  const approvedPublicGeo =
+    allowPublicGeoHosts && [...APPROVED_PUBLIC_GEO_HOSTS].some((d) => hostIsOrIsUnder(host, d));
   const approvedPublication =
-    PRESS_RELEASE_HOSTS.has(host) || officialRecord || CURATED_PRESS_RELEASE_URLS.has(value);
+    PRESS_RELEASE_HOSTS.has(host) || officialRecord || approvedPublicGeo || CURATED_PRESS_RELEASE_URLS.has(value);
   if (!firstParty && !approvedPublication) {
     findings.push(`${filePath}: ${unapprovedMessage}`);
   }
@@ -969,7 +985,7 @@ export function buildPayload(data: DataBundle): LeaderboardPayload {
     publisher: "Colorado Startups",
     latest_edition: "2026-honorees",
     latest_edition_status: "unranked honorees",
-    april_verified_edition: "The April verified edition will rank companies by 3-year revenue and funding growth.",
+    april_verified_edition: "The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs).",
     companies,
     editions,
     notes: data.notes,

@@ -7,3 +7,8 @@ description: "Makes a mental health app. It turns wearable and behavioral data i
 sources:
   - "https://www.prweb.com/releases/invi-mindhealth-and-epitel-bring-24-hour-eeg-brain-monitoring-to-veteran-mental-health-research-302850659.html"
   - "https://invimh.com"
+corridor: genome-basin
+address: "201 Columbine St, Ste 6732, Denver, Colorado 80206"
+lat: 39.719459
+lon: -104.957137
+geo_source: "https://invimh.com/contact"

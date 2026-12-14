@@ -6,3 +6,8 @@ sector: "Space and aerospace"
 description: "Builds spacecraft and autonomy software. Defense customers use them to run and inspect assets in orbit."
 sources:
   - "https://www.trueanomaly.space/newsroom/true-anomaly-announces-significant-expansion-into-california-with-long-beach-campus"
+corridor: aero-plateau
+address: "12250 E. Arapahoe Rd., Suite B, Centennial, Colorado 80112"
+lat: 39.595009
+lon: -104.846404
+geo_source: "https://www.sbir.gov/node/2689531"

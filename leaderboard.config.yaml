@@ -7,9 +7,9 @@ keeperName: Ascendus
 coreRegisterOnly: false
 
 proof:
-  metricName: "3-Year Verified Revenue & Funding Growth ($)"
-  unit: usd_and_pct
-  rollingYears: 3
+  metricName: "Past-Year Economic Activity ($ = Revenue + Fundraised + Costs)"
+  unit: usd
+  rollingYears: 1
   intakeMonth: March
   revealMonth: April
   rawPurgeDays: 90
@@ -31,7 +31,7 @@ karma:
       label: "Founder Grit & Leadership"
       weight: 0.15
     - id: colorado_impact
-      label: "Colorado Community Impact"
+      label: "World Impact, Goodwill & Ecosystem Benefit"
       weight: 0.15
     - id: team_culture
       label: "Team Culture & Workplace"

@@ -28,7 +28,7 @@ export const STARTUP_CRITERIA: readonly CriterionSpec[] = [
   { id: "product_innovation", label: "Product Innovation & Craft", weight: 0.2 },
   { id: "customer_traction", label: "Customer Love & Traction", weight: 0.2 },
   { id: "founder_grit", label: "Founder Grit & Leadership", weight: 0.15 },
-  { id: "colorado_impact", label: "Colorado Community Impact", weight: 0.15 },
+  { id: "colorado_impact", label: "World Impact, Goodwill & Ecosystem Benefit", weight: 0.15 },
   { id: "team_culture", label: "Team Culture & Workplace", weight: 0.1 },
   { id: "market_ambition", label: "Category & Market Ambition", weight: 0.1 },
   { id: "momentum", label: "Momentum & Velocity", weight: 0.1 },

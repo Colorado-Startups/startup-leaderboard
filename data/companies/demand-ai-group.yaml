@@ -6,3 +6,8 @@ sector: "Software"
 description: "Provides AI-driven demand generation and marketing services. Its clients sell to other businesses."
 sources:
   - "https://www.demandai.net/press/2-5-million-funding/"
+corridor: aero-plateau
+address: "5350 S Valentia Way, Greenwood Village, Colorado 80111"
+lat: 39.618198
+lon: -104.892184
+geo_source: "https://www.demandai.net/contact-us/"

@@ -6,3 +6,8 @@ sector: "AI and data"
 description: "Builds AI apps on Palantir software. Large enterprise and government customers use them."
 sources:
   - "https://northslope.com/"
+corridor: photon-mountain
+address: "1200 17th St, 10th Floor, Denver, Colorado 80202"
+lat: 39.749459
+lon: -104.995438
+geo_source: "https://www.sec.gov/Archives/edgar/data/0002070753/000207075325000001/0002070753-25-000001-index.html"

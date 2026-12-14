@@ -6,3 +6,8 @@ sector: "Consumer and retail"
 description: "Makes camping tents with a clear roof for stargazing."
 sources:
   - "https://skyviewtents.com"
+corridor: elsewhere
+address: "109 Cottonwood Ave, Buena Vista, Colorado 81211"
+lat: 38.840216
+lon: -106.132476
+geo_source: "https://skyviewtents.com/"

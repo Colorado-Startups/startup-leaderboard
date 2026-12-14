@@ -6,3 +6,8 @@ sector: "Consumer and retail"
 description: "Offers massage, skin care, body sculpting and hair services. The recovery and wellness studio is in the Vail Valley."
 sources:
   - "https://sunsationalwellness.com"
+corridor: elsewhere
+address: "225 Main St Suite G2, Edwards, Colorado 81632"
+lat: 39.642493
+lon: -106.590126
+geo_source: "https://www.sunsationalwellness.com/"

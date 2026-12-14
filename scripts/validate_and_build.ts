@@ -30,6 +30,10 @@ export interface CompanyRecord {
   edition_groups?: string[];
   website_host?: string;
   note?: string;
+  address?: unknown;
+  lat?: unknown;
+  lon?: unknown;
+  geo_source?: unknown;
   [key: string]: unknown;
 }
 
@@ -37,6 +41,10 @@ export interface EditionEntry {
   company?: unknown;
   group?: unknown;
   rank?: unknown;
+  address?: unknown;
+  lat?: unknown;
+  lon?: unknown;
+  geo_source?: unknown;
   [key: string]: unknown;
 }
 
@@ -48,6 +56,10 @@ export interface EditionRecord {
   summary?: unknown;
   method?: unknown;
   entries?: EditionEntry[];
+  address?: unknown;
+  lat?: unknown;
+  lon?: unknown;
+  geo_source?: unknown;
   [key: string]: unknown;
 }
 
@@ -85,6 +97,10 @@ export interface RubricTrack {
     };
     tiers?: RatingTierDef[];
   };
+  address?: unknown;
+  lat?: unknown;
+  lon?: unknown;
+  geo_source?: unknown;
   [key: string]: unknown;
 }
 
@@ -93,6 +109,10 @@ export interface RubricDoc {
   name?: string;
   publisher?: string;
   tracks?: RubricTrack[];
+  address?: unknown;
+  lat?: unknown;
+  lon?: unknown;
+  geo_source?: unknown;
   [key: string]: unknown;
 }
 
@@ -102,6 +122,10 @@ export interface SeedDoc {
   min_ratings?: unknown;
   criteria?: unknown;
   entries?: unknown;
+  address?: unknown;
+  lat?: unknown;
+  lon?: unknown;
+  geo_source?: unknown;
   [key: string]: unknown;
 }
 
@@ -153,7 +177,14 @@ export const REQUIRED_COMPANY_KEYS: ReadonlySet<string> = new Set([
   "sources",
 ]);
 
-export const OPTIONAL_COMPANY_KEYS: ReadonlySet<string> = new Set(["founded_year", "corridor"]);
+export const OPTIONAL_COMPANY_KEYS: ReadonlySet<string> = new Set([
+  "founded_year",
+  "corridor",
+  "address",
+  "lat",
+  "lon",
+  "geo_source",
+]);
 
 export const CORRIDOR_SLUGS: readonly string[] = [
   "photon-mountain",
@@ -190,6 +221,35 @@ export const PRESS_RELEASE_HOSTS: ReadonlySet<string> = new Set([
 
 export const CURATED_PRESS_RELEASE_URLS: ReadonlySet<string> = new Set([
   "https://www.mhi.com/news/241015.html",
+  "https://www.durangoherald.com/articles/news/agile-space-industries-will-fly-durango-to-the-moon/",
+  "https://bizwest.com/2025/01/12/out-of-stealth-mode/",
+  "https://business.aurorachamber.org/list/member/atlas-traffic-technologies-llc-17196",
+  "https://www.vaildaily.com/news/freeing-the-heel-bishop-telemark-company-expands-with-skis-gear-and-intense-love-for-free-heeling/",
+  "https://www.builtincolorado.com/articles/credo-health-raises-5m-seed-20240108",
+  "https://www.engine.is/news/startupseverywhere-centennial-colo",
+  "https://www.wgulabs.org/who-we-work-with/doowii",
+  "https://www.canarymedia.com/articles/green-steel/electra-meta-nucor-clean-iron-production",
+  "https://nmtccoalition.org/project/exum-instruments-inc/",
+  "https://www.investorideas.com/news/2026/water/09281-green-steel-environmental-returns-to-weftec-with-full-scale-pilot-results-for-its-game-changing-wastewater-treatment-solution.asp",
+  "https://www.denvergazette.com/2025/10/24/coolest-thing-made-in-colorado-this-year-a-shipping-container-farm/",
+  "https://abilitycentral.org/article/hapware-wins-ces-2026-health-innovation-challenge-with-aleye",
+  "https://www.theepochtimes.com/bright/tired-of-crowded-campgrounds-colorado-company-taps-businesses-to-host-rv-travelers-overnight-5670482",
+  "https://www.visitcoppermountain.com/hitballz",
+  "https://medcitynews.com/2023/02/we-do-not-raise-our-hands-former-navy-seal-combats-stigma-with-veteran-mental-health-app/",
+  "https://commercialobserver.com/2025/08/lighttable-seed-round/",
+  "https://www.denvergazette.com/2026/05/26/golden-startup-wins-220m-contract-to-build-first-fleet-of-lunar-rovers-for-nasas-moon-base/",
+  "https://siliconangle.com/2026/07/03/luxonis-raises-14m-develop-vision-layer-intelligent-automation/",
+  "https://www.colorado.edu/venturepartners/2026/09/24/external-news/mesa-quantum-raises-118m-scale-gps-independent-quantum-timing",
+  "https://careerconnect.amstat.org/job/228079/quality-inspector-cmm-pc-dmis-and-mechanical/",
+  "https://insta.vc/news/43",
+  "https://techcrunch.com/startup-battlefield/company/nim/",
+  "https://kmax943.com/ixp/49/p/laundry-folding-machine-greeley-colorado/",
+  "https://www.blocalcolorado.com/directory/peakstatecoffee",
+  "https://news.northeastern.edu/2023/04/06/mushroom-coffee-denver/",
+  "https://www.colorado.edu/venturepartners/startup-portfolio/prometheus-materials-inc",
+  "https://businessden.com/2022/03/15/shinesty-moves-hq-to-denver-leases-second-distribution-center/",
+  "https://denverchamber.org/members/sigma-digital/",
+  "https://bizwest.com/2021/10/06/boulder-lawn-care-startup-sunday-raises-50m-series-c-funding-round/",
 ]);
 
 const FORBIDDEN_TERMS: readonly string[] = [
@@ -259,8 +319,8 @@ export function yamlScalar(raw: string): YamlScalar {
   if (value.length >= 2 && value.startsWith("'") && value.endsWith("'")) {
     return value.slice(1, -1).replaceAll("''", "'");
   }
-  if (/^-?\d+$/.test(value)) {
-    return Number.parseInt(value, 10);
+  if (/^-?\d+(?:\.\d+)?$/.test(value)) {
+    return value.includes(".") ? Number.parseFloat(value) : Number.parseInt(value, 10);
   }
   if (value.toLowerCase() === "true") return true;
   if (value.toLowerCase() === "false") return false;
@@ -562,6 +622,48 @@ export function validateCompany(data: CompanyRecord, filePath: string): string[]
     const year = data.founded_year;
     if (typeof year !== "number" || !Number.isInteger(year) || year < 1800 || year > 2100) {
       findings.push(`${filePath}: founded_year must be an integer from 1800 through 2100`);
+    }
+  }
+
+  if (Object.hasOwn(data, "address")) {
+    const addr = data.address;
+    if (typeof addr !== "string" || !addr.trim() || addr.length > 200) {
+      findings.push(`${filePath}: address must be a non-empty string up to 200 characters`);
+    }
+  }
+  if (Object.hasOwn(data, "lat") !== Object.hasOwn(data, "lon")) {
+    findings.push(`${filePath}: lat and lon must appear together`);
+  }
+  if (Object.hasOwn(data, "lat") && Object.hasOwn(data, "lon")) {
+    const lat = data.lat;
+    const lon = data.lon;
+    if (typeof lat !== "number" || !Number.isFinite(lat) || lat < -90 || lat > 90) {
+      findings.push(`${filePath}: lat must be a number from -90 through 90`);
+    }
+    if (typeof lon !== "number" || !Number.isFinite(lon) || lon < -180 || lon > 180) {
+      findings.push(`${filePath}: lon must be a number from -180 through 180`);
+    }
+  }
+  if (Object.hasOwn(data, "geo_source")) {
+    const gs = data.geo_source;
+    const parsedGs = typeof gs === "string" ? tryParseUrl(gs) : null;
+    if (typeof gs !== "string" || !parsedGs || parsedGs.protocol !== "https:") {
+      findings.push(`${filePath}: geo_source must be an https URL`);
+    } else {
+      const gsHost = normalizedHost(gs);
+      for (const banned of BANNED_SOURCE_HOSTS) {
+        if (hostIsOrIsUnder(gsHost, banned)) {
+          findings.push(`${filePath}: geo_source uses banned aggregator host ${banned}`);
+          break;
+        }
+      }
+      const firstParty = websiteHost.length > 0 && hostIsOrIsUnder(gsHost, websiteHost);
+      const gsPath = parsedGs.pathname.toLowerCase();
+      const officialRecord = gsHost === "sec.gov" || (gsHost === "oedit.colorado.gov" && gsPath.includes("/press-release/"));
+      const approved = firstParty || PRESS_RELEASE_HOSTS.has(gsHost) || officialRecord || CURATED_PRESS_RELEASE_URLS.has(gs);
+      if (!approved) {
+        findings.push(`${filePath}: geo_source must be first-party or an approved official source`);
+      }
     }
   }
 

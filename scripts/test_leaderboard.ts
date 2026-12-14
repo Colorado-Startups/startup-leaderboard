@@ -592,3 +592,35 @@ test("test_skill_discloses_agent_and_lists_five_tools", () => {
     assert.ok(skill.includes(tool), tool);
   }
 });
+
+test("test_optional_geo_fields_parse_and_validate", () => {
+  const geoYaml = [
+    companyText("geo-sample", "example.com"),
+    'address: "100 Example St, Boulder, Colorado 80302"',
+    "lat: 40.015",
+    "lon: -105.2705",
+    'geo_source: "https://example.com/contact/"',
+    "",
+  ].join("\n");
+  const [data, errors] = parseCompanyYaml(geoYaml, "geo-sample.yaml");
+  assert.deepEqual(errors, []);
+  assert.equal(data.lat, 40.015);
+  assert.equal(data.lon, -105.2705);
+  assert.deepEqual(validateCompany(data, "geo-sample.yaml"), []);
+
+  const badLat = { ...data, lat: 95 };
+  assert.ok(validateCompany(badLat, "geo-sample.yaml").some((f) => f.includes("lat must be")));
+
+  const badLon = { ...data, lon: -190 };
+  assert.ok(validateCompany(badLon, "geo-sample.yaml").some((f) => f.includes("lon must be")));
+
+  const badAddr = { ...data, address: "" };
+  assert.ok(validateCompany(badAddr, "geo-sample.yaml").some((f) => f.includes("address must be")));
+
+  const unpaired = { ...data };
+  delete unpaired.lon;
+  assert.ok(validateCompany(unpaired, "geo-sample.yaml").some((f) => f.includes("lat and lon must appear together")));
+
+  const offDomain = { ...data, geo_source: "https://other.invalid/contact/" };
+  assert.ok(validateCompany(offDomain, "geo-sample.yaml").some((f) => f.includes("geo_source must be first-party")));
+});

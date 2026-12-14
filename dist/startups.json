@@ -28,7 +28,8 @@
       "sector": "Space and aerospace",
       "sources": [
         "https://agilespaceindustries.com/press/agile-space-tec-contract",
-        "https://agilespaceindustries.com/contact"
+        "https://agilespaceindustries.com/contact",
+        "https://www.durangoherald.com/articles/news/agile-space-industries-will-fly-durango-to-the-moon/"
       ],
       "website": "https://agilespaceindustries.com",
       "website_host": "agilespaceindustries.com"
@@ -43,7 +44,8 @@
       "name": "Alta Resource Technologies",
       "sector": "Materials and manufacturing",
       "sources": [
-        "https://www.altatech.io/about"
+        "https://www.altatech.io/about",
+        "https://bizwest.com/2025/01/12/out-of-stealth-mode/"
       ],
       "website": "https://www.altatech.io/",
       "website_host": "altatech.io"
@@ -120,7 +122,8 @@
       "name": "ATLAS Traffic Technologies LLC",
       "sector": "Logistics and mobility",
       "sources": [
-        "https://atlastraffic.tech"
+        "https://atlastraffic.tech",
+        "https://business.aurorachamber.org/list/member/atlas-traffic-technologies-llc-17196"
       ],
       "website": "https://atlastraffic.tech",
       "website_host": "atlastraffic.tech"
@@ -183,7 +186,8 @@
       "name": "Bishop Telemark",
       "sector": "Consumer and retail",
       "sources": [
-        "https://bishoptelemark.com"
+        "https://bishoptelemark.com",
+        "https://www.vaildaily.com/news/freeing-the-heel-bishop-telemark-company-expands-with-skis-gear-and-intense-love-for-free-heeling/"
       ],
       "website": "https://bishoptelemark.com",
       "website_host": "bishoptelemark.com"
@@ -328,7 +332,8 @@
       "name": "Credo Health",
       "sector": "Health care",
       "sources": [
-        "https://credohealth.com"
+        "https://credohealth.com",
+        "https://www.builtincolorado.com/articles/credo-health-raises-5m-seed-20240108"
       ],
       "website": "https://credohealth.com",
       "website_host": "credohealth.com"
@@ -409,7 +414,8 @@
       "name": "Dapple Security",
       "sector": "Cybersecurity",
       "sources": [
-        "https://www.prweb.com/releases/cybersecurity-startup-dapple-security-raises-2-3-million-in-pre-seed-round-302062740.html"
+        "https://www.prweb.com/releases/cybersecurity-startup-dapple-security-raises-2-3-million-in-pre-seed-round-302062740.html",
+        "https://www.engine.is/news/startupseverywhere-centennial-colo"
       ],
       "website": "https://dapplesecurity.com/",
       "website_host": "dapplesecurity.com"
@@ -473,7 +479,8 @@
       "name": "Doowii",
       "sector": "Education",
       "sources": [
-        "https://doowii.io"
+        "https://doowii.io",
+        "https://www.wgulabs.org/who-we-work-with/doowii"
       ],
       "website": "https://doowii.io",
       "website_host": "doowii.io"
@@ -489,7 +496,8 @@
       "name": "Electra",
       "sector": "Materials and manufacturing",
       "sources": [
-        "https://electra.earth/"
+        "https://electra.earth/",
+        "https://www.canarymedia.com/articles/green-steel/electra-meta-nucor-clean-iron-production"
       ],
       "website": "https://electra.earth/",
       "website_host": "electra.earth"
@@ -552,7 +560,8 @@
       "name": "Exum Instruments",
       "sector": "Hardware and robotics",
       "sources": [
-        "https://www.exuminstruments.com/contact"
+        "https://www.exuminstruments.com/contact",
+        "https://nmtccoalition.org/project/exum-instruments-inc/"
       ],
       "website": "https://www.exuminstruments.com/",
       "website_host": "exuminstruments.com"
@@ -708,7 +717,8 @@
       "name": "Green Steel Environmental",
       "sector": "Energy and climate",
       "sources": [
-        "https://greensteelenvironmental.com"
+        "https://greensteelenvironmental.com",
+        "https://www.investorideas.com/news/2026/water/09281-green-steel-environmental-returns-to-weftec-with-full-scale-pilot-results-for-its-game-changing-wastewater-treatment-solution.asp"
       ],
       "website": "https://greensteelenvironmental.com",
       "website_host": "greensteelenvironmental.com"
@@ -741,7 +751,9 @@
       "name": "HapWare",
       "sector": "Hardware and robotics",
       "sources": [
-        "https://hapware.com/"
+        "https://hapware.com/",
+        "https://www.denvergazette.com/2025/10/24/coolest-thing-made-in-colorado-this-year-a-shipping-container-farm/",
+        "https://abilitycentral.org/article/hapware-wins-ces-2026-health-innovation-challenge-with-aleye"
       ],
       "website": "https://hapware.com/",
       "website_host": "hapware.com"
@@ -758,7 +770,8 @@
       "note": "Acquisition announced 2026-09-30.",
       "sector": "Travel, hospitality and events",
       "sources": [
-        "https://harvesthosts.com/pages/about"
+        "https://harvesthosts.com/pages/about",
+        "https://www.theepochtimes.com/bright/tired-of-crowded-campgrounds-colorado-company-taps-businesses-to-host-rv-travelers-overnight-5670482"
       ],
       "website": "https://harvesthosts.com",
       "website_host": "harvesthosts.com"
@@ -773,7 +786,8 @@
       "name": "Hit Ballz Golf Studios",
       "sector": "Travel, hospitality and events",
       "sources": [
-        "https://www.ihitballz.com/"
+        "https://www.ihitballz.com/",
+        "https://www.visitcoppermountain.com/hitballz"
       ],
       "website": "https://www.ihitballz.com/",
       "website_host": "ihitballz.com"
@@ -805,7 +819,8 @@
       "sector": "Health care",
       "sources": [
         "https://www.prweb.com/releases/invi-mindhealth-and-epitel-bring-24-hour-eeg-brain-monitoring-to-veteran-mental-health-research-302850659.html",
-        "https://invimh.com"
+        "https://invimh.com",
+        "https://medcitynews.com/2023/02/we-do-not-raise-our-hands-former-navy-seal-combats-stigma-with-veteran-mental-health-app/"
       ],
       "website": "https://invimh.com",
       "website_host": "invimh.com"
@@ -931,7 +946,8 @@
       "name": "LightTable",
       "sector": "Real estate and construction",
       "sources": [
-        "https://lighttable.ai"
+        "https://lighttable.ai",
+        "https://commercialobserver.com/2025/08/lighttable-seed-round/"
       ],
       "website": "https://lighttable.ai",
       "website_host": "lighttable.ai"
@@ -948,7 +964,8 @@
       "name": "Lunar Outpost",
       "sector": "Space and aerospace",
       "sources": [
-        "https://www.lunaroutpost.com/"
+        "https://www.lunaroutpost.com/",
+        "https://www.denvergazette.com/2026/05/26/golden-startup-wins-220m-contract-to-build-first-fleet-of-lunar-rovers-for-nasas-moon-base/"
       ],
       "website": "https://www.lunaroutpost.com/",
       "website_host": "lunaroutpost.com"
@@ -979,7 +996,8 @@
       "name": "Luxonis",
       "sector": "Hardware and robotics",
       "sources": [
-        "https://www.luxonis.com/"
+        "https://www.luxonis.com/",
+        "https://siliconangle.com/2026/07/03/luxonis-raises-14m-develop-vision-layer-intelligent-automation/"
       ],
       "website": "https://www.luxonis.com/",
       "website_host": "luxonis.com"
@@ -1009,7 +1027,8 @@
       "name": "Mesa Quantum",
       "sector": "Quantum and photonics",
       "sources": [
-        "https://mesaquantum.com"
+        "https://mesaquantum.com",
+        "https://www.colorado.edu/venturepartners/2026/09/24/external-news/mesa-quantum-raises-118m-scale-gps-independent-quantum-timing"
       ],
       "website": "https://mesaquantum.com",
       "website_host": "mesaquantum.com"
@@ -1025,7 +1044,8 @@
       "sector": "Materials and manufacturing",
       "sources": [
         "https://metronmachining.com/contact",
-        "https://metronmachining.com/about/"
+        "https://metronmachining.com/about/",
+        "https://careerconnect.amstat.org/job/228079/quality-inspector-cmm-pc-dmis-and-mechanical/"
       ],
       "website": "https://metronmachining.com",
       "website_host": "metronmachining.com"
@@ -1072,7 +1092,9 @@
       "name": "Nim",
       "sector": "Media and entertainment",
       "sources": [
-        "https://nim.video/"
+        "https://nim.video/",
+        "https://insta.vc/news/43",
+        "https://techcrunch.com/startup-battlefield/company/nim/"
       ],
       "website": "https://nim.video/",
       "website_host": "nim.video"
@@ -1118,7 +1140,8 @@
       "name": "Origami Motion",
       "sector": "Hardware and robotics",
       "sources": [
-        "https://origamimotion.com/"
+        "https://origamimotion.com/",
+        "https://kmax943.com/ixp/49/p/laundry-folding-machine-greeley-colorado/"
       ],
       "website": "https://origamimotion.com/",
       "website_host": "origamimotion.com"
@@ -1149,7 +1172,9 @@
       "name": "Peak State Coffee",
       "sector": "Food and beverage",
       "sources": [
-        "https://peakstatecoffee.com"
+        "https://peakstatecoffee.com",
+        "https://www.blocalcolorado.com/directory/peakstatecoffee",
+        "https://news.northeastern.edu/2023/04/06/mushroom-coffee-denver/"
       ],
       "website": "https://peakstatecoffee.com",
       "website_host": "peakstatecoffee.com"
@@ -1180,7 +1205,8 @@
       "name": "Prometheus Materials",
       "sector": "Materials and manufacturing",
       "sources": [
-        "https://prometheusmaterials.com/"
+        "https://prometheusmaterials.com/",
+        "https://www.colorado.edu/venturepartners/startup-portfolio/prometheus-materials-inc"
       ],
       "website": "https://prometheusmaterials.com/",
       "website_host": "prometheusmaterials.com"
@@ -1309,7 +1335,8 @@
       "name": "Shinesty",
       "sector": "Consumer and retail",
       "sources": [
-        "https://shinesty.com"
+        "https://shinesty.com",
+        "https://businessden.com/2022/03/15/shinesty-moves-hq-to-denver-leases-second-distribution-center/"
       ],
       "website": "https://shinesty.com",
       "website_host": "shinesty.com"
@@ -1354,7 +1381,8 @@
       "name": "SigDig",
       "sector": "Software",
       "sources": [
-        "https://sigdig.com/about/"
+        "https://sigdig.com/about/",
+        "https://denverchamber.org/members/sigma-digital/"
       ],
       "website": "https://sigdig.com",
       "website_host": "sigdig.com"
@@ -1483,7 +1511,8 @@
       "name": "Sunday",
       "sector": "Consumer and retail",
       "sources": [
-        "https://getsunday.com/"
+        "https://getsunday.com/",
+        "https://bizwest.com/2021/10/06/boulder-lawn-care-startup-sunday-raises-50m-series-c-funding-round/"
       ],
       "website": "https://getsunday.com/",
       "website_host": "getsunday.com"

@@ -7,7 +7,3 @@ description: "Develops a smart dresser for households. The dresser folds and sto
 sources:
   - "https://origamimotion.com/"
 corridor: fusion-canyon
-address: "2511 28th Ave, Greeley, Colorado 80634"
-lat: 40.397162
-lon: -104.727403
-geo_source: "https://origamimotion.com/terms"

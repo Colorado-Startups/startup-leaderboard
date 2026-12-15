@@ -507,18 +507,14 @@
       "website_host": "dakota.xyz"
     },
     {
-      "address": "6563 E Costilla Pl, Centennial, Colorado 80112",
       "corridor": "aero-plateau",
       "description": "Builds passwordless login for businesses. It turns a fingerprint into a passkey on demand and stores no biometric data.",
       "edition_groups": [
         "Startup"
       ],
       "founded_year": 2022,
-      "geo_source": "https://www.sec.gov/Archives/edgar/data/2005492/000200549223000001/primary_doc.xml",
       "hq_city": "Centennial",
       "id": "dapple-security",
-      "lat": 39.591038,
-      "lon": -104.912909,
       "name": "Dapple Security",
       "sector": "Cybersecurity",
       "sources": [
@@ -727,18 +723,14 @@
       "website_host": "drinkfabric.com"
     },
     {
-      "address": "7173 S Havana St, Suite 100-63, Centennial, Colorado 80112",
       "corridor": "aero-plateau",
       "description": "Fights human trafficking. It runs an art exhibit and community education. It also trains law enforcement.",
       "edition_groups": [
         "Community Picks"
       ],
       "founded_year": 2009,
-      "geo_source": "https://freedom58project.com/",
       "hq_city": "Centennial",
       "id": "freedom-58-project",
-      "lat": 39.586438,
-      "lon": -104.866899,
       "name": "Freedom 58 Project",
       "sector": "Nonprofit and community",
       "sources": [
@@ -983,17 +975,13 @@
       "website_host": "intrace.ai"
     },
     {
-      "address": "201 Columbine St, Ste 6732, Denver, Colorado 80206",
       "corridor": "genome-basin",
       "description": "Makes a mental health app. It turns wearable and behavioral data into a personal score and alerts trusted peers.",
       "edition_groups": [
         "Startup"
       ],
-      "geo_source": "https://invimh.com/contact",
       "hq_city": "Denver",
       "id": "invi-mindhealth",
-      "lat": 39.719459,
-      "lon": -104.957137,
       "name": "INVI MindHealth",
       "sector": "Health care",
       "sources": [
@@ -1371,17 +1359,13 @@
       "website_host": "odysseyenergysolutions.com"
     },
     {
-      "address": "2511 28th Ave, Greeley, Colorado 80634",
       "corridor": "fusion-canyon",
       "description": "Develops a smart dresser for households. The dresser folds and stores clean laundry on its own.",
       "edition_groups": [
         "Community Picks"
       ],
-      "geo_source": "https://origamimotion.com/terms",
       "hq_city": "Greeley",
       "id": "origami-motion",
-      "lat": 40.397162,
-      "lon": -104.727403,
       "name": "Origami Motion",
       "sector": "Hardware and robotics",
       "sources": [
@@ -1524,18 +1508,14 @@
       "website_host": "quantipath.bio"
     },
     {
-      "address": "2525 Arapahoe Ave, Boulder, Colorado 80302",
       "corridor": "photon-mountain",
       "description": "Runs a software platform that lets homeowners sell their homes. It uses a flat-fee agent model instead of traditional listing commissions.",
       "edition_groups": [
         "Startup"
       ],
       "founded_year": 2024,
-      "geo_source": "https://getridley.com/privacy",
       "hq_city": "Boulder",
       "id": "ridley",
-      "lat": 40.014749,
-      "lon": -105.261781,
       "name": "Ridley",
       "sector": "Real estate and construction",
       "sources": [
@@ -1884,17 +1864,13 @@
       "website_host": "sunsationalwellness.com"
     },
     {
-      "address": "9615 E County Line Rd, Ste B-409, Centennial, Colorado 80112",
       "corridor": "aero-plateau",
       "description": "Analyzes, benchmarks and certifies contracts as data. Software buyers and sellers use it to speed up deal reviews.",
       "edition_groups": [
         "Overall"
       ],
-      "geo_source": "https://www.termscout.com/privacy-policy",
       "hq_city": "Centennial",
       "id": "termscout",
-      "lat": 39.566083,
-      "lon": -104.876983,
       "name": "TermScout",
       "sector": "Software",
       "sources": [

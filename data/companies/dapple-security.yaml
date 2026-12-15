@@ -8,7 +8,3 @@ description: "Builds passwordless login for businesses. It turns a fingerprint i
 sources:
   - "https://www.prweb.com/releases/cybersecurity-startup-dapple-security-raises-2-3-million-in-pre-seed-round-302062740.html"
 corridor: aero-plateau
-address: "6563 E Costilla Pl, Centennial, Colorado 80112"
-lat: 39.591038
-lon: -104.912909
-geo_source: "https://www.sec.gov/Archives/edgar/data/2005492/000200549223000001/primary_doc.xml"

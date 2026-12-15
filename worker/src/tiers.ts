@@ -6,6 +6,7 @@ export const BAYESIAN_PRIOR_MEAN = 3.0;
 export const DECAY_HALF_LIFE_MONTHS = 24;
 export const DEFAULT_VISIBILITY_MODE = "top-public" as const;
 export const RAW_PROOF_PURGE_DAYS = 90;
+export const RUBRIC_VERSION = "2026-world-impact-v1" as const;
 
 export type VisibilityMode = "top-public" | "full-public";
 export type ProofTrack = "revenue-growth" | "funding-growth";
@@ -43,6 +44,11 @@ export const RATING_TIERS: readonly RatingTier[] = [
 ];
 
 const MS_PER_DAY = 86_400_000;
+
+export function clampPercentile(value: number): number {
+  if (!Number.isFinite(value)) return 0;
+  return Math.max(0, Math.min(100, Math.round(value)));
+}
 
 function clampRating(score: number): number {
   return Math.max(1, Math.min(5, score));

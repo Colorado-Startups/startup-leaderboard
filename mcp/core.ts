@@ -76,6 +76,7 @@ export interface GrowthRankingEntry {
   readonly company?: string;
   readonly display_range?: string;
   readonly growth_percentage?: number | string | null;
+  readonly growth_percentile?: number | null;
 }
 
 export interface FanFavoriteEntry {

@@ -178,13 +178,17 @@
       "website_host": "azuca.co"
     },
     {
+      "address": "220 Santa Fe Ave, La Junta, Colorado 81050",
       "corridor": "elsewhere",
       "description": "Builds autonomous nano-tractors that weed and spray. They are made for small and midsize farms and aim to cut costs and chemical use.",
       "edition_groups": [
         "Community Picks"
       ],
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1977710/000197771026000004/primary_doc.xml",
       "hq_city": "La Junta",
       "id": "barn-owl-precision-agriculture",
+      "lat": 37.98671,
+      "lon": -103.544551,
       "name": "Barn Owl Precision Agriculture",
       "sector": "Food and beverage",
       "sources": [
@@ -841,13 +845,17 @@
       "website_host": "bygravity.com"
     },
     {
+      "address": "5755 Central Ave, Suite 100, Boulder, Colorado 80301",
       "corridor": "photon-mountain",
       "description": "Develops hardware for AI computing. It pairs superconducting circuits with optical links to run models.",
       "edition_groups": [
         "Startup"
       ],
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/2041183/000204118326000002/primary_doc.xml",
       "hq_city": "Boulder",
       "id": "great-sky",
+      "lat": 40.022194,
+      "lon": -105.218074,
       "name": "Great Sky",
       "sector": "Quantum and photonics",
       "sources": [

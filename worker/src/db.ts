@@ -187,10 +187,12 @@ export async function recomputeCompanyAggregates(
     )
     .all<ProofSubmissionRow>();
 
-  const latestProofByTarget = new Map<string, ProofSubmissionRow>();
+  const proofRowsByTarget = new Map<string, ProofSubmissionRow[]>();
   for (const row of proofRes.results) {
-    if (!allowedIds.has(row.target_id) || latestProofByTarget.has(row.target_id)) continue;
-    latestProofByTarget.set(row.target_id, row);
+    if (!allowedIds.has(row.target_id)) continue;
+    const rows = proofRowsByTarget.get(row.target_id) ?? [];
+    rows.push(row);
+    proofRowsByTarget.set(row.target_id, rows);
   }
 
   const existingRes = await db
@@ -212,9 +214,10 @@ export async function recomputeCompanyAggregates(
   const existingByTarget = new Map(existingRes.results.map((r) => [r.target_id, r]));
 
   // Compute USD-ordered competition rank and percentile per (track, cycle_year) before raw submissions purge.
+  const allLiveProofRows = [...proofRowsByTarget.values()].flat();
   const expiredProofIds = new Set(
     selectExpiredProofIds(
-      [...latestProofByTarget.values()].map((r) => ({
+      allLiveProofRows.map((r) => ({
         id: r.id,
         publishedAt: r.published_at,
         purgeAfter: r.purge_after,
@@ -226,7 +229,7 @@ export async function recomputeCompanyAggregates(
   const purgedCohorts = new Set<string>();
   const earliestExpiryByCohort = new Map<string, number>();
   for (const row of existingByTarget.values()) {
-    const liveRow = latestProofByTarget.get(row.target_id);
+    if (!allowedIds.has(row.target_id)) continue;
     if (
       row.proof_verified === 1 &&
       row.proof_track &&
@@ -234,37 +237,62 @@ export async function recomputeCompanyAggregates(
       row.proof_rank !== null
     ) {
       const key = `${row.proof_track}:${row.proof_cycle_year}`;
-      if (!liveRow) {
+      const targetCohortRows = (proofRowsByTarget.get(row.target_id) ?? []).filter(
+        (r) => r.track === row.proof_track && r.cycle_year === row.proof_cycle_year,
+      );
+      if (targetCohortRows.length === 0) {
         purgedCohorts.add(key);
-      } else if (expiredProofIds.has(liveRow.id)) {
-        const effPurgeIso =
-          liveRow.purge_after ??
-          new Date(Date.parse(liveRow.published_at!) + RAW_PROOF_PURGE_DAYS * 86_400_000).toISOString();
-        const effPurgeMs = Date.parse(effPurgeIso);
-        if (Number.isFinite(effPurgeMs)) {
-          const prev = earliestExpiryByCohort.get(key);
-          if (prev === undefined || effPurgeMs < prev) earliestExpiryByCohort.set(key, effPurgeMs);
+      } else {
+        for (const liveRow of targetCohortRows) {
+          if (!expiredProofIds.has(liveRow.id)) continue;
+          const effPurgeIso =
+            liveRow.purge_after ??
+            new Date(Date.parse(liveRow.published_at!) + RAW_PROOF_PURGE_DAYS * 86_400_000).toISOString();
+          const effPurgeMs = Date.parse(effPurgeIso);
+          if (Number.isFinite(effPurgeMs)) {
+            const prev = earliestExpiryByCohort.get(key);
+            if (prev === undefined || effPurgeMs < prev) earliestExpiryByCohort.set(key, effPurgeMs);
+          }
         }
       }
     }
   }
 
   const liveByCohort = new Map<string, ProofSubmissionRow[]>();
-  for (const row of latestProofByTarget.values()) {
-    const cohortKey = `${row.track}:${row.cycle_year}`;
+  const snapshotProofByTarget = new Map<string, ProofSubmissionRow>();
+  for (const [targetId, rows] of proofRowsByTarget) {
+    const latestRow = rows[0]!;
+    const cohortKey = `${latestRow.track}:${latestRow.cycle_year}`;
+    const preserved = existingByTarget.get(targetId);
+    const preservedMatchesLatest =
+      preserved?.proof_verified === 1 &&
+      preserved.proof_track === latestRow.track &&
+      preserved.proof_cycle_year === latestRow.cycle_year;
+
     if (purgedCohorts.has(cohortKey)) {
+      // Once a cohort is frozen by purge, preserve existing snapshot fields rather than overwriting with late replacements.
+      if (!preservedMatchesLatest) snapshotProofByTarget.set(targetId, latestRow);
       continue;
     }
+
     const cutoffMs = earliestExpiryByCohort.get(cohortKey);
-    if (cutoffMs !== undefined) {
-      const pubMs = row.published_at ? Date.parse(row.published_at) : Number.POSITIVE_INFINITY;
-      if (!Number.isFinite(pubMs) || pubMs >= cutoffMs) {
-        continue;
-      }
+    const eligibleRow =
+      cutoffMs === undefined
+        ? latestRow
+        : rows.find((r) => {
+            if (r.track !== latestRow.track || r.cycle_year !== latestRow.cycle_year) return false;
+            const pubMs = r.published_at ? Date.parse(r.published_at) : Number.POSITIVE_INFINITY;
+            return Number.isFinite(pubMs) && pubMs < cutoffMs;
+          });
+
+    if (eligibleRow) {
+      const list = liveByCohort.get(cohortKey) ?? [];
+      list.push(eligibleRow);
+      liveByCohort.set(cohortKey, list);
+      snapshotProofByTarget.set(targetId, eligibleRow);
+    } else {
+      snapshotProofByTarget.set(targetId, latestRow);
     }
-    const list = liveByCohort.get(cohortKey) ?? [];
-    list.push(row);
-    liveByCohort.set(cohortKey, list);
   }
 
   const computedProofStandings = new Map<string, { readonly rank: number; readonly percentile: number }>();
@@ -283,7 +311,7 @@ export async function recomputeCompanyAggregates(
 
   const targetIds = new Set<string>([
     ...groupedRatings.keys(),
-    ...latestProofByTarget.keys(),
+    ...proofRowsByTarget.keys(),
     ...existingByTarget.keys(),
   ]);
 
@@ -337,7 +365,7 @@ export async function recomputeCompanyAggregates(
       );
     }
 
-    const liveProof = latestProofByTarget.get(targetId);
+    const liveProof = snapshotProofByTarget.get(targetId);
     const preserved = existingByTarget.get(targetId);
     const computedStanding = computedProofStandings.get(targetId);
     const proofCycleYear =

@@ -508,13 +508,29 @@ test("USD-ordered proof_rank, rubric_version, and clamped growth_percentile pers
     .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id = ?")
     .run("2026-07-01T00:00:00.000Z", "2026-09-29T00:00:00.000Z", preExpiryId);
 
-  // Advance past firstCompany's July 4 expiry; latecomer fourthCompany published July 5 (>= expiry) must NOT materialize
+  // Already-ranked thirdCompany replaces its April proof after July 4 expiry (July 5, $99M): cohort must fall back to its April eligible proof ($2M), never freeze peers as rank 1 or leak the post-cutoff $99M range.
   currentNow = "2026-07-05T00:00:00.000Z";
+  const lateReplacementId = await submitProof(thirdCompany.id, 2026, 99_000_000, 999);
+  sqlite
+    .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id = ?")
+    .run("2026-07-05T00:00:00.000Z", "2026-10-03T00:00:00.000Z", lateReplacementId);
+
+  // Removed company in 2026 aggregate row must NOT falsely freeze unpurged 2026 cohort before purge runs
+  sqlite
+    .prepare(
+      `INSERT INTO company_aggregates (
+        target_id, edition, ratings_count, public_tier, proof_cycle_year, proof_track, proof_display_range, proof_rank, proof_percentile, proof_verified, rubric_version, updated_at
+      ) VALUES ('stale-removed-2026', '2026-honorees', 0, 0, 2026, 'revenue-growth', '$1M to $10M', 9, 10, 1, '2026-world-impact-v1', '2026-04-05T00:00:00.000Z')`,
+    )
+    .run();
+
+  // Advance past firstCompany's July 4 expiry; latecomer fourthCompany published July 5 (>= expiry) must NOT materialize
   const lateId = await submitProof(fourthCompany.id, 2026, 50_000, 900);
   sqlite
     .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id = ?")
     .run("2026-07-05T00:00:00.000Z", "2026-10-03T00:00:00.000Z", lateId);
   await app.scheduled({ cron: "0 6 * * 1" }, env);
+  sqlite.prepare("DELETE FROM company_aggregates WHERE target_id = 'stale-removed-2026'").run();
 
   const midRankings = (await readPublicGrowthRankings(db, distStartups))["revenue-growth"] ?? [];
   const tiedFirstTwo = midRankings.slice(0, 2);
@@ -525,6 +541,11 @@ test("USD-ordered proof_rank, rubric_version, and clamped growth_percentile pers
   const rankedThird = midRankings.find((e) => e.id === thirdCompany.id);
   assert.equal(rankedThird?.rank, 4);
   assert.equal(rankedThird?.growth_percentile, 0);
+  const thirdAgg = sqlite
+    .prepare("SELECT proof_growth_pct, proof_display_range FROM company_aggregates WHERE target_id = ?")
+    .get(thirdCompany.id) as { proof_growth_pct: number; proof_display_range: string };
+  assert.equal(thirdAgg.proof_growth_pct, 450);
+  assert.equal(thirdAgg.proof_display_range.includes("99"), false);
   const lateRow = midRankings.find((e) => e.id === fourthCompany.id);
   assert.equal(lateRow?.growth_percentile, undefined);
 

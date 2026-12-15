@@ -524,16 +524,24 @@ test("USD-ordered proof_rank, rubric_version, and clamped growth_percentile pers
   await app.scheduled({ cron: "0 6 * * 1" }, env);
   assert.equal(sqlite.prepare("SELECT id FROM proof_submissions").all().length, 0);
 
-  // New 2027 cycle excludes stale 2026 leaders from readPublicGrowthRankings
+  // New 2027 cycle excludes stale 2026 leaders from readPublicGrowthRankings, while a removed 2028 company never blanks valid 2027 rows
   const id2027 = await submitProof(fourthCompany.id, 2027, 2_000_000, 95);
   sqlite
     .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id = ?")
     .run("2027-04-05T00:00:00.000Z", "2027-07-04T00:00:00.000Z", id2027);
   await app.scheduled({ cron: "0 6 * * 1" }, env);
+  sqlite
+    .prepare(
+      `INSERT INTO company_aggregates (
+        target_id, edition, ratings_count, public_tier, proof_cycle_year, proof_track, proof_display_range, proof_rank, proof_percentile, proof_verified, rubric_version, updated_at
+      ) VALUES ('removed-company', '2026-honorees', 0, 0, 2028, 'revenue-growth', '$1M to $10M', 1, 100, 1, '2026-world-impact-v1', '2028-04-05T00:00:00.000Z')`,
+    )
+    .run();
   const cy2027 = (await readPublicGrowthRankings(db, distStartups))["revenue-growth"] ?? [];
   assert.equal(cy2027.length, 1);
   assert.equal(cy2027[0]?.id, fourthCompany.id);
   assert.equal(cy2027[0]?.rank, 1);
+  sqlite.prepare("DELETE FROM company_aggregates WHERE target_id = 'removed-company'").run();
 
   // Null proof_percentile omits growth_percentile (no proof_growth_pct fabrication); out-of-bounds clamps to [0, 100]
   sqlite.prepare("UPDATE company_aggregates SET proof_percentile = NULL WHERE target_id = ?").run(fourthCompany.id);

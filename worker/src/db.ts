@@ -476,12 +476,15 @@ export async function readPublicGrowthRankings(
       >
     >();
 
+  const validResults = res.results.filter(
+    (row) =>
+      nameById.has(row.target_id) &&
+      (row.proof_track === "revenue-growth" || row.proof_track === "funding-growth"),
+  );
+
   const latestCycleByTrack = new Map<string, number>();
-  for (const row of res.results) {
-    if (
-      (row.proof_track === "revenue-growth" || row.proof_track === "funding-growth") &&
-      row.proof_cycle_year !== null
-    ) {
+  for (const row of validResults) {
+    if (row.proof_track && row.proof_cycle_year !== null) {
       const prev = latestCycleByTrack.get(row.proof_track);
       if (prev === undefined || row.proof_cycle_year > prev) {
         latestCycleByTrack.set(row.proof_track, row.proof_cycle_year);
@@ -494,10 +497,9 @@ export async function readPublicGrowthRankings(
     "funding-growth": [],
   };
 
-  for (const row of res.results) {
-    const name = nameById.get(row.target_id);
-    const track = row.proof_track;
-    if (!name || (track !== "revenue-growth" && track !== "funding-growth")) continue;
+  for (const row of validResults) {
+    const name = nameById.get(row.target_id)!;
+    const track = row.proof_track!;
     const latestCycle = latestCycleByTrack.get(track);
     if (latestCycle !== undefined && row.proof_cycle_year !== latestCycle) continue;
     const list = tracks[track]!;

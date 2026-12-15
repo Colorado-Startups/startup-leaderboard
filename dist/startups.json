@@ -184,7 +184,7 @@
       "edition_groups": [
         "Community Picks"
       ],
-      "geo_source": "https://www.sec.gov/Archives/edgar/data/1977710/000197771026000003/primary_doc.xml",
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/1977710/000197771026000004/primary_doc.xml",
       "hq_city": "La Junta",
       "id": "barn-owl-precision-agriculture",
       "lat": 37.98671,
@@ -561,17 +561,13 @@
       "website_host": "demandai.net"
     },
     {
-      "address": "205 Detroit St, 2nd Floor, Denver, Colorado 80206",
       "corridor": "genome-basin",
       "description": "Builds autonomous manufacturing systems. Suppliers in the defense industrial base use them to grow production capacity.",
       "edition_groups": [
         "Startup"
       ],
-      "geo_source": "https://www.sec.gov/Archives/edgar/data/2020563/000202056324000001/primary_doc.xml",
       "hq_city": "Denver",
       "id": "deterrence",
-      "lat": 39.719517,
-      "lon": -104.954699,
       "name": "Deterrence",
       "sector": "Defense and public safety",
       "sources": [
@@ -849,17 +845,17 @@
       "website_host": "bygravity.com"
     },
     {
-      "address": "75 Manhattan Dr, Suite 307, Boulder, Colorado 80303",
+      "address": "5755 Central Ave, Suite 100, Boulder, Colorado 80301",
       "corridor": "photon-mountain",
       "description": "Develops hardware for AI computing. It pairs superconducting circuits with optical links to run models.",
       "edition_groups": [
         "Startup"
       ],
-      "geo_source": "https://www.sec.gov/Archives/edgar/data/2041183/000204118325000001/primary_doc.xml",
+      "geo_source": "https://www.sec.gov/Archives/edgar/data/2041183/000204118326000002/primary_doc.xml",
       "hq_city": "Boulder",
       "id": "great-sky",
-      "lat": 39.987247,
-      "lon": -105.227569,
+      "lat": 40.022194,
+      "lon": -105.218074,
       "name": "Great Sky",
       "sector": "Quantum and photonics",
       "sources": [

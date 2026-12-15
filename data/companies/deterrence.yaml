@@ -8,7 +8,3 @@ sources:
   - "https://deterrence.com/privacy"
   - "https://deterrence.com/"
 corridor: genome-basin
-address: "205 Detroit St, 2nd Floor, Denver, Colorado 80206"
-lat: 39.719517
-lon: -104.954699
-geo_source: "https://www.sec.gov/Archives/edgar/data/2020563/000202056324000001/primary_doc.xml"

@@ -7,13 +7,18 @@ import { fileURLToPath } from "node:url";
 
 import type { StartupsBundle } from "../../mcp/core.ts";
 import type { D1Database, D1PreparedStatement, D1Result, WorkerEnv } from "../src/db.ts";
+import { readPublicGrowthRankings } from "../src/db.ts";
 import { createWorkerApp, type StatsBundle } from "../src/index.ts";
-import { isTierPublic, recencyDecayWeight, tierForScore } from "../src/tiers.ts";
+import { RUBRIC_VERSION, clampPercentile, isTierPublic, recencyDecayWeight, tierForScore } from "../src/tiers.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const distStartups = JSON.parse(readFileSync(path.join(root, "dist/startups.json"), "utf8")) as StartupsBundle;
 const distStats = JSON.parse(readFileSync(path.join(root, "dist/stats.json"), "utf8")) as StatsBundle;
 const initSql = readFileSync(path.join(root, "worker/migrations/0001_init.sql"), "utf8");
+const migration002Sql = readFileSync(
+  path.join(root, "worker/migrations/0002_proof_rank_and_rubric.sql"),
+  "utf8",
+);
 
 function createSqliteD1Adapter(sqlite: DatabaseSync): D1Database {
   function makeStatement(query: string, bound: unknown[] = []): D1PreparedStatement {
@@ -181,6 +186,7 @@ test("worker handles dual-spec Streamable HTTP /mcp and /mcp/ascendus calls (202
 test("D1 verified ratings, 24m recency decay, top-public gating, and 90-day Proof purge work end-to-end", async () => {
   const sqlite = new DatabaseSync(":memory:");
   sqlite.exec(initSql);
+  sqlite.exec(migration002Sql);
   let currentNow = "2026-12-12T00:00:00.000Z";
   const db = createSqliteD1Adapter(sqlite);
   const env: WorkerEnv = {
@@ -402,4 +408,119 @@ test("tier rubric, 24-month decay, XSS guard, and redacted scheduled() behave co
   assert.equal(logs.length, 1);
   assert.ok(logs[0]?.includes('"target":"rebuild-webhook"'));
   assert.ok(!logs[0]?.includes("do-not-log"));
+});
+
+test("USD-ordered proof_rank, rubric_version, and clamped growth_percentile persist after 90-day Proof purge", async () => {
+  assert.equal(RUBRIC_VERSION, "2026-world-impact-v1");
+  assert.equal(clampPercentile(-12), 0);
+  assert.equal(clampPercentile(145.4), 100);
+  assert.equal(clampPercentile(Number.NaN), 0);
+
+  const sqlite = new DatabaseSync(":memory:");
+  sqlite.exec(initSql);
+  sqlite.exec(migration002Sql);
+  const db = createSqliteD1Adapter(sqlite);
+  let currentNow = "2026-04-05T00:00:00.000Z";
+  const env: WorkerEnv = {
+    DB: db,
+    DEMO_ALLOW_TEST_TOKENS: "1",
+    ALLOW_DEMO_TOKEN_PREVIEW: "1",
+  };
+  const app = createWorkerApp(distStartups, distStats, {
+    now: () => currentNow,
+    fetchImpl: async () => new Response(null, { status: 204 }),
+  });
+
+  const companies = distStartups.companies ?? [];
+  const firstCompany = companies[0]!;
+  const secondCompany = companies[1]!;
+
+  // Insert verified rating and check rubric_version persistence
+  const rateRes = await app.fetch(
+    new Request("https://ascendus.example.com/api/ratings", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        targetId: firstCompany.id,
+        email: "rubric-rater@example.com",
+        criteria: fullCriteria(4.8),
+        turnstileToken: "turnstile-ok-token",
+      }),
+    }),
+    env,
+  );
+  assert.equal(rateRes.status, 202);
+  const preview = ((await rateRes.json()) as { previewToken: string }).previewToken;
+  const confirmRes = await app.fetch(
+    new Request(`https://ascendus.example.com/api/ratings?token=${encodeURIComponent(preview)}`),
+    env,
+  );
+  assert.equal(confirmRes.status, 200);
+  const ratingRubric = sqlite
+    .prepare("SELECT rubric_version FROM verified_ratings WHERE target_id = ?")
+    .get(firstCompany.id) as { rubric_version: string } | undefined;
+  assert.equal(ratingRubric?.rubric_version, "2026-world-impact-v1");
+
+  // Submit two revenue-growth Proof rows where higher USD has lower growth_pct
+  const highUsdRes = await app.fetch(
+    new Request("https://ascendus.example.com/api/proof-intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        targetId: firstCompany.id,
+        cycleYear: 2026,
+        track: "revenue-growth",
+        amountUsd: 8_400_000,
+        growthPct: 80,
+        turnstileToken: "turnstile-ok-token",
+      }),
+    }),
+    env,
+  );
+  const lowUsdRes = await app.fetch(
+    new Request("https://ascendus.example.com/api/proof-intake", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        targetId: secondCompany.id,
+        cycleYear: 2026,
+        track: "revenue-growth",
+        amountUsd: 650_000,
+        growthPct: 450,
+        turnstileToken: "turnstile-ok-token",
+      }),
+    }),
+    env,
+  );
+  const highId = ((await highUsdRes.json()) as { id: string }).id;
+  const lowId = ((await lowUsdRes.json()) as { id: string }).id;
+
+  sqlite
+    .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id IN (?, ?)")
+    .run("2026-04-05T00:00:00.000Z", "2026-07-04T00:00:00.000Z", highId, lowId);
+
+  // Trigger scheduled purge past 90 days; pre-purge recompute materializes USD rank, then post-purge retains it
+  await app.scheduled({ cron: "0 6 * * 1" }, env);
+  currentNow = "2026-07-05T00:00:00.000Z";
+  await app.scheduled({ cron: "0 6 * * 1" }, env);
+
+  const remaining = sqlite.prepare("SELECT id FROM proof_submissions").all();
+  assert.equal(remaining.length, 0);
+
+  const rankings = await readPublicGrowthRankings(db, distStartups);
+  const rev = rankings["revenue-growth"] ?? [];
+  assert.equal(rev.length, 2);
+  assert.equal(rev[0]?.id, firstCompany.id);
+  assert.equal(rev[0]?.rank, 1);
+  assert.equal(rev[0]?.growth_percentile, 100);
+  assert.equal(rev[1]?.id, secondCompany.id);
+  assert.equal(rev[1]?.rank, 2);
+  assert.equal(rev[1]?.growth_percentile, 0);
+
+  // Out-of-bounds persisted percentile still clamps to [0, 100] at read time
+  sqlite.prepare("UPDATE company_aggregates SET proof_percentile = 240 WHERE target_id = ?").run(firstCompany.id);
+  sqlite.prepare("UPDATE company_aggregates SET proof_percentile = -15 WHERE target_id = ?").run(secondCompany.id);
+  const clampedRankings = await readPublicGrowthRankings(db, distStartups);
+  assert.equal(clampedRankings["revenue-growth"]?.[0]?.growth_percentile, 100);
+  assert.equal(clampedRankings["revenue-growth"]?.[1]?.growth_percentile, 0);
 });

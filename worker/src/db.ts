@@ -8,8 +8,10 @@ import {
   DEFAULT_VISIBILITY_MODE,
   RATING_MIN_PUBLIC,
   RAW_PROOF_PURGE_DAYS,
+  RUBRIC_VERSION,
   STARTUP_CRITERIA,
   bayesianScore,
+  clampPercentile,
   decayedWeightedMean,
   formatProofRangeUsd,
   isTierPublic,
@@ -106,7 +108,10 @@ interface AggregateRow {
   readonly proof_track: string | null;
   readonly proof_display_range: string | null;
   readonly proof_growth_pct: number | null;
+  readonly proof_rank: number | null;
+  readonly proof_percentile: number | null;
   readonly proof_verified: number;
+  readonly rubric_version: string | null;
   readonly updated_at: string;
 }
 
@@ -190,7 +195,7 @@ export async function recomputeCompanyAggregates(
 
   const existingRes = await db
     .prepare(
-      `SELECT target_id, proof_cycle_year, proof_track, proof_display_range, proof_growth_pct, proof_verified
+      `SELECT target_id, proof_cycle_year, proof_track, proof_display_range, proof_growth_pct, proof_rank, proof_percentile, proof_verified
        FROM company_aggregates`,
     )
     .all<Pick<
@@ -200,9 +205,50 @@ export async function recomputeCompanyAggregates(
       | "proof_track"
       | "proof_display_range"
       | "proof_growth_pct"
+      | "proof_rank"
+      | "proof_percentile"
       | "proof_verified"
     >>();
   const existingByTarget = new Map(existingRes.results.map((r) => [r.target_id, r]));
+
+  // Compute USD-ordered competition rank and percentile per (track, cycle_year) before raw submissions purge.
+  const purgedCohorts = new Set<string>();
+  for (const row of existingByTarget.values()) {
+    if (
+      row.proof_verified === 1 &&
+      row.proof_track &&
+      row.proof_cycle_year !== null &&
+      row.proof_rank !== null &&
+      !latestProofByTarget.has(row.target_id)
+    ) {
+      purgedCohorts.add(`${row.proof_track}:${row.proof_cycle_year}`);
+    }
+  }
+
+  const liveByCohort = new Map<string, ProofSubmissionRow[]>();
+  for (const row of latestProofByTarget.values()) {
+    const cohortKey = `${row.track}:${row.cycle_year}`;
+    if (purgedCohorts.has(cohortKey) && existingByTarget.get(row.target_id)?.proof_rank != null) {
+      continue;
+    }
+    const list = liveByCohort.get(cohortKey) ?? [];
+    list.push(row);
+    liveByCohort.set(cohortKey, list);
+  }
+
+  const computedProofStandings = new Map<string, { readonly rank: number; readonly percentile: number }>();
+  for (const cohortRows of liveByCohort.values()) {
+    const sorted = [...cohortRows].sort(
+      (a, b) => b.amount_usd - a.amount_usd || a.target_id.localeCompare(b.target_id, "en"),
+    );
+    const total = sorted.length;
+    for (const row of sorted) {
+      const firstTieIdx = sorted.findIndex((other) => other.amount_usd === row.amount_usd);
+      const rank = firstTieIdx + 1;
+      const percentile = total === 1 ? 100 : clampPercentile(((total - 1 - firstTieIdx) / (total - 1)) * 100);
+      computedProofStandings.set(row.target_id, { rank, percentile });
+    }
+  }
 
   const targetIds = new Set<string>([
     ...groupedRatings.keys(),
@@ -262,6 +308,7 @@ export async function recomputeCompanyAggregates(
 
     const liveProof = latestProofByTarget.get(targetId);
     const preserved = existingByTarget.get(targetId);
+    const computedStanding = computedProofStandings.get(targetId);
     const proofCycleYear =
       liveProof?.cycle_year ?? (preserved?.proof_verified === 1 ? preserved.proof_cycle_year : null);
     const proofTrack = liveProof?.track ?? (preserved?.proof_verified === 1 ? preserved.proof_track : null);
@@ -275,6 +322,14 @@ export async function recomputeCompanyAggregates(
       : preserved?.proof_verified === 1
         ? preserved.proof_growth_pct
         : null;
+    const proofRank =
+      computedStanding?.rank ??
+      (preserved?.proof_verified === 1 ? preserved.proof_rank : null);
+    const proofPercentile =
+      computedStanding?.percentile ??
+      (preserved?.proof_verified === 1 && preserved.proof_percentile !== null
+        ? clampPercentile(preserved.proof_percentile)
+        : null);
     const proofVerified = liveProof || preserved?.proof_verified === 1 ? 1 : 0;
 
     statements.push(
@@ -283,8 +338,8 @@ export async function recomputeCompanyAggregates(
           `INSERT INTO company_aggregates (
             target_id, edition, ratings_count, decayed_mean, bayesian_score, tier_id, tier_label,
             public_tier, criteria_averages_json, proof_cycle_year, proof_track, proof_display_range,
-            proof_growth_pct, proof_verified, updated_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            proof_growth_pct, proof_rank, proof_percentile, proof_verified, rubric_version, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
           ON CONFLICT(target_id) DO UPDATE SET
             edition = excluded.edition,
             ratings_count = excluded.ratings_count,
@@ -298,7 +353,10 @@ export async function recomputeCompanyAggregates(
             proof_track = excluded.proof_track,
             proof_display_range = excluded.proof_display_range,
             proof_growth_pct = excluded.proof_growth_pct,
+            proof_rank = excluded.proof_rank,
+            proof_percentile = excluded.proof_percentile,
             proof_verified = excluded.proof_verified,
+            rubric_version = excluded.rubric_version,
             updated_at = excluded.updated_at`,
         )
         .bind(
@@ -315,7 +373,10 @@ export async function recomputeCompanyAggregates(
           proofTrack,
           proofDisplayRange,
           proofGrowthPct,
+          proofRank,
+          proofPercentile,
           proofVerified,
+          RUBRIC_VERSION,
           latestUpdated,
         ),
     );
@@ -376,15 +437,24 @@ export async function readPublicGrowthRankings(
   const nameById = new Map((bundle.companies ?? []).map((c) => [c.id, c.name]));
   const res = await db
     .prepare(
-      `SELECT target_id, proof_track, proof_display_range, proof_growth_pct
+      `SELECT target_id, proof_track, proof_display_range, proof_growth_pct, proof_rank, proof_percentile
        FROM company_aggregates
        WHERE proof_verified = 1 AND proof_track IS NOT NULL
-       ORDER BY COALESCE(proof_growth_pct, 0) DESC, target_id ASC`,
+       ORDER BY
+         CASE WHEN proof_rank IS NOT NULL THEN 0 ELSE 1 END ASC,
+         COALESCE(proof_rank, 2147483647) ASC,
+         COALESCE(proof_growth_pct, 0) DESC,
+         target_id ASC`,
     )
     .all<
       Pick<
         AggregateRow,
-        "target_id" | "proof_track" | "proof_display_range" | "proof_growth_pct"
+        | "target_id"
+        | "proof_track"
+        | "proof_display_range"
+        | "proof_growth_pct"
+        | "proof_rank"
+        | "proof_percentile"
       >
     >();
 
@@ -398,12 +468,19 @@ export async function readPublicGrowthRankings(
     const track = row.proof_track;
     if (!name || (track !== "revenue-growth" && track !== "funding-growth")) continue;
     const list = tracks[track]!;
+    const rawPercentile =
+      row.proof_percentile !== null && row.proof_percentile !== undefined
+        ? row.proof_percentile
+        : row.proof_growth_pct;
+    const clampedPercentile =
+      rawPercentile !== null && rawPercentile !== undefined ? clampPercentile(rawPercentile) : null;
     list.push({
-      rank: list.length + 1,
+      rank: row.proof_rank ?? list.length + 1,
       id: row.target_id,
       name,
       display_range: row.proof_display_range ?? "not published",
       growth_percentage: row.proof_growth_pct,
+      ...(clampedPercentile !== null ? { growth_percentile: clampedPercentile } : {}),
     });
   }
 

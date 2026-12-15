@@ -11,6 +11,7 @@ import {
 } from "./db.ts";
 import {
   RAW_PROOF_PURGE_DAYS,
+  RUBRIC_VERSION,
   STARTUP_CRITERIA,
   formatProofRangeUsd,
   weightedCriterionScore,
@@ -197,15 +198,16 @@ async function confirmOneClickToken(
   const batchResults = await db.batch([
     db
       .prepare(
-        `INSERT INTO verified_ratings (id, created_at, updated_at, edition, target_id, rater_hash, criteria_json, weighted_score, note)
-         SELECT ?, ?, ?, edition, target_id, rater_hash, criteria_json, weighted_score, note
+        `INSERT INTO verified_ratings (id, created_at, updated_at, edition, target_id, rater_hash, criteria_json, weighted_score, note, rubric_version)
+         SELECT ?, ?, ?, edition, target_id, rater_hash, criteria_json, weighted_score, note, rubric_version
          FROM rating_tokens
          WHERE id = ? AND used_at IS NULL
          ON CONFLICT(edition, target_id, rater_hash) DO UPDATE SET
            updated_at = excluded.updated_at,
            criteria_json = excluded.criteria_json,
            weighted_score = excluded.weighted_score,
-           note = excluded.note`,
+           note = excluded.note,
+           rubric_version = excluded.rubric_version`,
       )
       .bind(ratingId, nowIso, nowIso, row.id),
     db
@@ -331,8 +333,8 @@ export async function handleRatingsRequest(
   await db
     .prepare(
       `INSERT INTO rating_tokens (
-        id, token_hash, edition, target_id, rater_hash, criteria_json, weighted_score, note, expires_at, used_at, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)`,
+        id, token_hash, edition, target_id, rater_hash, criteria_json, weighted_score, note, rubric_version, expires_at, used_at, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)`,
     )
     .bind(
       tokenId,
@@ -343,6 +345,7 @@ export async function handleRatingsRequest(
       JSON.stringify(criteria),
       weightedScore,
       note,
+      RUBRIC_VERSION,
       expiresAt,
       nowIso,
     )

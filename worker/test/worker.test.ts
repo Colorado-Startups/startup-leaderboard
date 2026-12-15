@@ -434,8 +434,10 @@ test("USD-ordered proof_rank, rubric_version, and clamped growth_percentile pers
   const companies = distStartups.companies ?? [];
   const firstCompany = companies[0]!;
   const secondCompany = companies[1]!;
+  const thirdCompany = companies[2]!;
+  const fourthCompany = companies[3]!;
 
-  // Insert verified rating and check rubric_version persistence
+  // Insert verified rating and check rubric_version persistence on both verified_ratings and company_aggregates
   const rateRes = await app.fetch(
     new Request("https://ascendus.example.com/api/ratings", {
       method: "POST",
@@ -460,67 +462,86 @@ test("USD-ordered proof_rank, rubric_version, and clamped growth_percentile pers
     .prepare("SELECT rubric_version FROM verified_ratings WHERE target_id = ?")
     .get(firstCompany.id) as { rubric_version: string } | undefined;
   assert.equal(ratingRubric?.rubric_version, "2026-world-impact-v1");
+  const aggRubric = sqlite
+    .prepare("SELECT rubric_version FROM company_aggregates WHERE target_id = ?")
+    .get(firstCompany.id) as { rubric_version: string } | undefined;
+  assert.equal(aggRubric?.rubric_version, "2026-world-impact-v1");
 
-  // Submit two revenue-growth Proof rows where higher USD has lower growth_pct
-  const highUsdRes = await app.fetch(
-    new Request("https://ascendus.example.com/api/proof-intake", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        targetId: firstCompany.id,
-        cycleYear: 2026,
-        track: "revenue-growth",
-        amountUsd: 8_400_000,
-        growthPct: 80,
-        turnstileToken: "turnstile-ok-token",
+  // Submit three revenue-growth Proof rows: first two tied at $8.4M (rank 1, 1), third lower USD with higher growth_pct (rank 3)
+  const submitProof = async (targetId: string, cycleYear: number, amountUsd: number, growthPct: number) => {
+    const res = await app.fetch(
+      new Request("https://ascendus.example.com/api/proof-intake", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          targetId,
+          cycleYear,
+          track: "revenue-growth",
+          amountUsd,
+          growthPct,
+          turnstileToken: "turnstile-ok-token",
+        }),
       }),
-    }),
-    env,
-  );
-  const lowUsdRes = await app.fetch(
-    new Request("https://ascendus.example.com/api/proof-intake", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        targetId: secondCompany.id,
-        cycleYear: 2026,
-        track: "revenue-growth",
-        amountUsd: 650_000,
-        growthPct: 450,
-        turnstileToken: "turnstile-ok-token",
-      }),
-    }),
-    env,
-  );
-  const highId = ((await highUsdRes.json()) as { id: string }).id;
-  const lowId = ((await lowUsdRes.json()) as { id: string }).id;
+      env,
+    );
+    return ((await res.json()) as { id: string }).id;
+  };
+  const firstId = await submitProof(firstCompany.id, 2026, 8_400_000, 80);
+  const secondId = await submitProof(secondCompany.id, 2026, 8_400_000, 110);
+  const thirdId = await submitProof(thirdCompany.id, 2026, 650_000, 450);
 
+  // Staggered purge: firstCompany purges on 2026-07-04, second & third on 2026-07-10
+  sqlite
+    .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id = ?")
+    .run("2026-04-05T00:00:00.000Z", "2026-07-04T00:00:00.000Z", firstId);
   sqlite
     .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id IN (?, ?)")
-    .run("2026-04-05T00:00:00.000Z", "2026-07-04T00:00:00.000Z", highId, lowId);
+    .run("2026-04-05T00:00:00.000Z", "2026-07-10T00:00:00.000Z", secondId, thirdId);
 
-  // Trigger scheduled purge past 90 days; pre-purge recompute materializes USD rank, then post-purge retains it
+  // Materialize full cohort before any purge
   await app.scheduled({ cron: "0 6 * * 1" }, env);
+
+  // Advance past firstCompany's purge; latecomer fourthCompany added in purging 2026 cohort must not get false rank 1
   currentNow = "2026-07-05T00:00:00.000Z";
+  const lateId = await submitProof(fourthCompany.id, 2026, 50_000, 900);
+  sqlite
+    .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id = ?")
+    .run("2026-07-05T00:00:00.000Z", "2026-10-03T00:00:00.000Z", lateId);
   await app.scheduled({ cron: "0 6 * * 1" }, env);
 
-  const remaining = sqlite.prepare("SELECT id FROM proof_submissions").all();
-  assert.equal(remaining.length, 0);
+  const midRankings = (await readPublicGrowthRankings(db, distStartups))["revenue-growth"] ?? [];
+  const tiedFirstTwo = midRankings.slice(0, 2);
+  assert.deepEqual(tiedFirstTwo.map((e) => e.rank), [1, 1]);
+  assert.deepEqual(tiedFirstTwo.map((e) => e.growth_percentile), [100, 100]);
+  const rankedThird = midRankings.find((e) => e.id === thirdCompany.id);
+  assert.equal(rankedThird?.rank, 3);
+  assert.equal(rankedThird?.growth_percentile, 0);
+  const lateRow = midRankings.find((e) => e.id === fourthCompany.id);
+  assert.equal(lateRow?.growth_percentile, undefined);
 
-  const rankings = await readPublicGrowthRankings(db, distStartups);
-  const rev = rankings["revenue-growth"] ?? [];
-  assert.equal(rev.length, 2);
-  assert.equal(rev[0]?.id, firstCompany.id);
-  assert.equal(rev[0]?.rank, 1);
-  assert.equal(rev[0]?.growth_percentile, 100);
-  assert.equal(rev[1]?.id, secondCompany.id);
-  assert.equal(rev[1]?.rank, 2);
-  assert.equal(rev[1]?.growth_percentile, 0);
+  // Advance past remaining 2026 purges
+  currentNow = "2026-10-04T00:00:00.000Z";
+  await app.scheduled({ cron: "0 6 * * 1" }, env);
+  assert.equal(sqlite.prepare("SELECT id FROM proof_submissions").all().length, 0);
 
-  // Out-of-bounds persisted percentile still clamps to [0, 100] at read time
-  sqlite.prepare("UPDATE company_aggregates SET proof_percentile = 240 WHERE target_id = ?").run(firstCompany.id);
-  sqlite.prepare("UPDATE company_aggregates SET proof_percentile = -15 WHERE target_id = ?").run(secondCompany.id);
-  const clampedRankings = await readPublicGrowthRankings(db, distStartups);
-  assert.equal(clampedRankings["revenue-growth"]?.[0]?.growth_percentile, 100);
-  assert.equal(clampedRankings["revenue-growth"]?.[1]?.growth_percentile, 0);
+  // New 2027 cycle excludes stale 2026 leaders from readPublicGrowthRankings
+  const id2027 = await submitProof(fourthCompany.id, 2027, 2_000_000, 95);
+  sqlite
+    .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id = ?")
+    .run("2027-04-05T00:00:00.000Z", "2027-07-04T00:00:00.000Z", id2027);
+  await app.scheduled({ cron: "0 6 * * 1" }, env);
+  const cy2027 = (await readPublicGrowthRankings(db, distStartups))["revenue-growth"] ?? [];
+  assert.equal(cy2027.length, 1);
+  assert.equal(cy2027[0]?.id, fourthCompany.id);
+  assert.equal(cy2027[0]?.rank, 1);
+
+  // Null proof_percentile omits growth_percentile (no proof_growth_pct fabrication); out-of-bounds clamps to [0, 100]
+  sqlite.prepare("UPDATE company_aggregates SET proof_percentile = NULL WHERE target_id = ?").run(fourthCompany.id);
+  const nullPctRankings = await readPublicGrowthRankings(db, distStartups);
+  assert.equal("growth_percentile" in (nullPctRankings["revenue-growth"]?.[0] ?? {}), false);
+
+  sqlite.prepare("UPDATE company_aggregates SET proof_percentile = 240 WHERE target_id = ?").run(fourthCompany.id);
+  assert.equal((await readPublicGrowthRankings(db, distStartups))["revenue-growth"]?.[0]?.growth_percentile, 100);
+  sqlite.prepare("UPDATE company_aggregates SET proof_percentile = -15 WHERE target_id = ?").run(fourthCompany.id);
+  assert.equal((await readPublicGrowthRankings(db, distStartups))["revenue-growth"]?.[0]?.growth_percentile, 0);
 });

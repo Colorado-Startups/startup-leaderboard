@@ -212,14 +212,26 @@ export async function recomputeCompanyAggregates(
   const existingByTarget = new Map(existingRes.results.map((r) => [r.target_id, r]));
 
   // Compute USD-ordered competition rank and percentile per (track, cycle_year) before raw submissions purge.
+  const expiredProofIds = new Set(
+    selectExpiredProofIds(
+      [...latestProofByTarget.values()].map((r) => ({
+        id: r.id,
+        publishedAt: r.published_at,
+        purgeAfter: r.purge_after,
+      })),
+      nowIso,
+      RAW_PROOF_PURGE_DAYS,
+    ),
+  );
   const purgedCohorts = new Set<string>();
   for (const row of existingByTarget.values()) {
+    const liveRow = latestProofByTarget.get(row.target_id);
     if (
       row.proof_verified === 1 &&
       row.proof_track &&
       row.proof_cycle_year !== null &&
       row.proof_rank !== null &&
-      !latestProofByTarget.has(row.target_id)
+      (!liveRow || expiredProofIds.has(liveRow.id))
     ) {
       purgedCohorts.add(`${row.proof_track}:${row.proof_cycle_year}`);
     }
@@ -228,7 +240,7 @@ export async function recomputeCompanyAggregates(
   const liveByCohort = new Map<string, ProofSubmissionRow[]>();
   for (const row of latestProofByTarget.values()) {
     const cohortKey = `${row.track}:${row.cycle_year}`;
-    if (purgedCohorts.has(cohortKey) && existingByTarget.get(row.target_id)?.proof_rank != null) {
+    if (purgedCohorts.has(cohortKey)) {
       continue;
     }
     const list = liveByCohort.get(cohortKey) ?? [];
@@ -322,12 +334,17 @@ export async function recomputeCompanyAggregates(
       : preserved?.proof_verified === 1
         ? preserved.proof_growth_pct
         : null;
+    const preservedSameCohort =
+      preserved?.proof_verified === 1 &&
+      (!liveProof ||
+        (preserved.proof_track === liveProof.track &&
+          preserved.proof_cycle_year === liveProof.cycle_year));
     const proofRank =
       computedStanding?.rank ??
-      (preserved?.proof_verified === 1 ? preserved.proof_rank : null);
+      (preservedSameCohort ? preserved.proof_rank : null);
     const proofPercentile =
       computedStanding?.percentile ??
-      (preserved?.proof_verified === 1 && preserved.proof_percentile !== null
+      (preservedSameCohort && preserved.proof_percentile !== null
         ? clampPercentile(preserved.proof_percentile)
         : null);
     const proofVerified = liveProof || preserved?.proof_verified === 1 ? 1 : 0;
@@ -437,7 +454,7 @@ export async function readPublicGrowthRankings(
   const nameById = new Map((bundle.companies ?? []).map((c) => [c.id, c.name]));
   const res = await db
     .prepare(
-      `SELECT target_id, proof_track, proof_display_range, proof_growth_pct, proof_rank, proof_percentile
+      `SELECT target_id, proof_cycle_year, proof_track, proof_display_range, proof_growth_pct, proof_rank, proof_percentile
        FROM company_aggregates
        WHERE proof_verified = 1 AND proof_track IS NOT NULL
        ORDER BY
@@ -450,6 +467,7 @@ export async function readPublicGrowthRankings(
       Pick<
         AggregateRow,
         | "target_id"
+        | "proof_cycle_year"
         | "proof_track"
         | "proof_display_range"
         | "proof_growth_pct"
@@ -457,6 +475,19 @@ export async function readPublicGrowthRankings(
         | "proof_percentile"
       >
     >();
+
+  const latestCycleByTrack = new Map<string, number>();
+  for (const row of res.results) {
+    if (
+      (row.proof_track === "revenue-growth" || row.proof_track === "funding-growth") &&
+      row.proof_cycle_year !== null
+    ) {
+      const prev = latestCycleByTrack.get(row.proof_track);
+      if (prev === undefined || row.proof_cycle_year > prev) {
+        latestCycleByTrack.set(row.proof_track, row.proof_cycle_year);
+      }
+    }
+  }
 
   const tracks: Record<string, GrowthRankingEntry[]> = {
     "revenue-growth": [],
@@ -467,13 +498,13 @@ export async function readPublicGrowthRankings(
     const name = nameById.get(row.target_id);
     const track = row.proof_track;
     if (!name || (track !== "revenue-growth" && track !== "funding-growth")) continue;
+    const latestCycle = latestCycleByTrack.get(track);
+    if (latestCycle !== undefined && row.proof_cycle_year !== latestCycle) continue;
     const list = tracks[track]!;
-    const rawPercentile =
-      row.proof_percentile !== null && row.proof_percentile !== undefined
-        ? row.proof_percentile
-        : row.proof_growth_pct;
     const clampedPercentile =
-      rawPercentile !== null && rawPercentile !== undefined ? clampPercentile(rawPercentile) : null;
+      row.proof_percentile !== null && row.proof_percentile !== undefined
+        ? clampPercentile(row.proof_percentile)
+        : null;
     list.push({
       rank: row.proof_rank ?? list.length + 1,
       id: row.target_id,

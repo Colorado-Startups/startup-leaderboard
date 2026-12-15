@@ -7,3 +7,7 @@ description: "Analyzes, benchmarks and certifies contracts as data. Software buy
 sources:
   - "https://www.termscout.com/about"
 corridor: aero-plateau
+address: "9615 E County Line Rd, Ste B-409, Centennial, Colorado 80112"
+lat: 39.566083
+lon: -104.876983
+geo_source: "https://www.termscout.com/privacy-policy"

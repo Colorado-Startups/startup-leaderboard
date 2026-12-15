@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 import type { StartupsBundle } from "../../mcp/core.ts";
 import type { D1Database, D1PreparedStatement, D1Result, WorkerEnv } from "../src/db.ts";
-import { readPublicGrowthRankings } from "../src/db.ts";
+import { readPublicGrowthRankings, recomputeCompanyAggregates } from "../src/db.ts";
 import { createWorkerApp, type StatsBundle } from "../src/index.ts";
 import { RUBRIC_VERSION, clampPercentile, isTierPublic, recencyDecayWeight, tierForScore } from "../src/tiers.ts";
 
@@ -508,12 +508,17 @@ test("USD-ordered proof_rank, rubric_version, and clamped growth_percentile pers
     .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id = ?")
     .run("2026-07-01T00:00:00.000Z", "2026-09-29T00:00:00.000Z", preExpiryId);
 
-  // Already-ranked thirdCompany replaces its April proof after July 4 expiry (July 5, $99M): cohort must fall back to its April eligible proof ($2M), never freeze peers as rank 1 or leak the post-cutoff $99M range.
+  // Already-ranked thirdCompany replaces its April proof after July 4 expiry (July 5, $99M): cohort must fall back to its April eligible proof ($650K), never freeze peers as rank 1 or leak the post-cutoff $99M range.
   currentNow = "2026-07-05T00:00:00.000Z";
   const lateReplacementId = await submitProof(thirdCompany.id, 2026, 99_000_000, 999);
   sqlite
     .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id = ?")
     .run("2026-07-05T00:00:00.000Z", "2026-10-03T00:00:00.000Z", lateReplacementId);
+  // Already-ranked firstCompany (whose April proof expires July 4) also submits a post-cutoff replacement on July 5: Pass 2 after firstId is purged must keep revenue-growth:2026 locked via proof_cohort_locks instead of re-ranking Pass 2 with $50M/fourthCompany.
+  const purgedOwnerLateId = await submitProof(firstCompany.id, 2026, 50_000_000, 777);
+  sqlite
+    .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id = ?")
+    .run("2026-07-05T00:00:00.000Z", "2026-10-03T00:00:00.000Z", purgedOwnerLateId);
 
   // Removed company in 2026 aggregate row must NOT falsely freeze unpurged 2026 cohort before purge runs
   sqlite
@@ -546,13 +551,79 @@ test("USD-ordered proof_rank, rubric_version, and clamped growth_percentile pers
     .get(thirdCompany.id) as { proof_growth_pct: number; proof_display_range: string };
   assert.equal(thirdAgg.proof_growth_pct, 450);
   assert.equal(thirdAgg.proof_display_range.includes("99"), false);
+  const firstAgg = sqlite
+    .prepare("SELECT proof_growth_pct, proof_rank, proof_percentile FROM company_aggregates WHERE target_id = ?")
+    .get(firstCompany.id) as { proof_growth_pct: number; proof_rank: number; proof_percentile: number };
+  assert.equal(firstAgg.proof_growth_pct, 80);
+  assert.equal(firstAgg.proof_rank, 1);
+  assert.equal(firstAgg.proof_percentile, 100);
   const lateRow = midRankings.find((e) => e.id === fourthCompany.id);
   assert.equal(lateRow?.growth_percentile, undefined);
+
+  // Removing the sole already-purged company (firstCompany) from the bundle while peers still hold live rows must NOT reopen the locked cohort for fourthCompany.
+  const withoutPurgedOwner: StartupsBundle = {
+    ...distStartups,
+    companies: (distStartups.companies ?? []).filter((c) => c.id !== firstCompany.id),
+  };
+  await recomputeCompanyAggregates(db, withoutPurgedOwner, { nowIso: "2026-07-06T00:00:00.000Z" });
+  const frozenAfterDrop = (await readPublicGrowthRankings(db, distStartups))["revenue-growth"] ?? [];
+  assert.equal(frozenAfterDrop.find((e) => e.id === fourthCompany.id)?.growth_percentile, undefined);
+  assert.equal(frozenAfterDrop.find((e) => e.id === secondCompany.id)?.rank, 1);
+  assert.equal(frozenAfterDrop.find((e) => e.id === thirdCompany.id)?.rank, 4);
 
   // Advance past remaining 2026 purges
   currentNow = "2026-10-04T00:00:00.000Z";
   await app.scheduled({ cron: "0 6 * * 1" }, env);
   assert.equal(sqlite.prepare("SELECT id FROM proof_submissions").all().length, 0);
+
+  // Superseded historical proof expiring BEFORE any live ranked peer must NOT cut off eligible entrants before peer's expiry (using funding-growth 2026 track).
+  const fundAda = companies[0]!;
+  const fundBen = companies[1]!;
+  const fundCara = companies[2]!;
+  const submitFunding = async (targetId: string, amountUsd: number, growthPct: number, publishedAt: string, purgeAfter: string) => {
+    const res = await app.fetch(
+      new Request("https://ascendus.example.com/api/proof-intake", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          targetId,
+          cycleYear: 2026,
+          track: "funding-growth",
+          amountUsd,
+          growthPct,
+          turnstileToken: "turnstile-ok-token",
+        }),
+      }),
+      env,
+    );
+    const id = ((await res.json()) as { id: string }).id;
+    sqlite
+      .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id = ?")
+      .run(publishedAt, purgeAfter, id);
+    return id;
+  };
+  currentNow = "2026-04-10T00:00:00.000Z";
+  await submitFunding(fundAda.id, 1_000_000, 50, "2026-04-10T00:00:00.000Z", "2026-07-09T00:00:00.000Z");
+  // Ada supersedes her July 9 proof with a newer April 15 proof expiring July 14, and Ben is ranked with July 12 expiry
+  currentNow = "2026-04-15T00:00:00.000Z";
+  await submitFunding(fundAda.id, 10_000_000, 200, "2026-04-15T00:00:00.000Z", "2026-07-14T00:00:00.000Z");
+  await submitFunding(fundBen.id, 2_000_000, 100, "2026-04-13T00:00:00.000Z", "2026-07-12T00:00:00.000Z");
+  await recomputeCompanyAggregates(db, distStartups, { nowIso: "2026-04-16T00:00:00.000Z" });
+  // Cara submits July 10 (< Ben's July 12 expiry, > Ada's superseded July 9 expiry) and runs on July 13 before purge
+  currentNow = "2026-07-13T00:00:00.000Z";
+  await submitFunding(fundCara.id, 5_000_000, 150, "2026-07-10T00:00:00.000Z", "2026-10-08T00:00:00.000Z");
+  await app.scheduled({ cron: "0 6 * * 1" }, env);
+  const fundRankings = (await readPublicGrowthRankings(db, distStartups))["funding-growth"] ?? [];
+  assert.deepEqual(
+    fundRankings.map((e) => [e.id, e.rank, e.growth_percentile]),
+    [
+      [fundAda.id, 1, 100],
+      [fundCara.id, 2, 50],
+      [fundBen.id, 3, 0],
+    ],
+  );
+  currentNow = "2026-10-09T00:00:00.000Z";
+  await app.scheduled({ cron: "0 6 * * 1" }, env);
 
   // New 2027 cycle excludes stale 2026 leaders from readPublicGrowthRankings, while a removed 2028 company never blanks valid 2027 rows
   const id2027 = await submitProof(fourthCompany.id, 2027, 2_000_000, 95);

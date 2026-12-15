@@ -110,6 +110,7 @@ interface AggregateRow {
   readonly proof_growth_pct: number | null;
   readonly proof_rank: number | null;
   readonly proof_percentile: number | null;
+  readonly proof_submission_id: string | null;
   readonly proof_verified: number;
   readonly rubric_version: string | null;
   readonly updated_at: string;
@@ -183,7 +184,7 @@ export async function recomputeCompanyAggregates(
       `SELECT id, target_id, cycle_year, track, amount_usd, growth_pct, submitted_at, published_at, purge_after, verified
        FROM proof_submissions
        WHERE verified = 1 AND published_at IS NOT NULL
-       ORDER BY cycle_year DESC, submitted_at DESC`,
+       ORDER BY cycle_year DESC, submitted_at DESC, published_at DESC, rowid DESC`,
     )
     .all<ProofSubmissionRow>();
 
@@ -197,7 +198,7 @@ export async function recomputeCompanyAggregates(
 
   const existingRes = await db
     .prepare(
-      `SELECT target_id, proof_cycle_year, proof_track, proof_display_range, proof_growth_pct, proof_rank, proof_percentile, proof_verified
+      `SELECT target_id, proof_cycle_year, proof_track, proof_display_range, proof_growth_pct, proof_rank, proof_percentile, proof_submission_id, proof_verified
        FROM company_aggregates`,
     )
     .all<Pick<
@@ -209,9 +210,14 @@ export async function recomputeCompanyAggregates(
       | "proof_growth_pct"
       | "proof_rank"
       | "proof_percentile"
+      | "proof_submission_id"
       | "proof_verified"
     >>();
   const existingByTarget = new Map(existingRes.results.map((r) => [r.target_id, r]));
+
+  const locksRes = await db
+    .prepare("SELECT cohort_key FROM proof_cohort_locks")
+    .all<{ readonly cohort_key: string }>();
 
   // Compute USD-ordered competition rank and percentile per (track, cycle_year) before raw submissions purge.
   const allLiveProofRows = [...proofRowsByTarget.values()].flat();
@@ -226,7 +232,8 @@ export async function recomputeCompanyAggregates(
       RAW_PROOF_PURGE_DAYS,
     ),
   );
-  const purgedCohorts = new Set<string>();
+  const purgedCohorts = new Set<string>(locksRes.results.map((r) => r.cohort_key));
+  const newlyLockedCohorts = new Set<string>();
   const earliestExpiryByCohort = new Map<string, number>();
   for (const row of existingByTarget.values()) {
     if (!allowedIds.has(row.target_id)) continue;
@@ -237,22 +244,25 @@ export async function recomputeCompanyAggregates(
       row.proof_rank !== null
     ) {
       const key = `${row.proof_track}:${row.proof_cycle_year}`;
+      if (purgedCohorts.has(key)) continue;
       const targetCohortRows = (proofRowsByTarget.get(row.target_id) ?? []).filter(
         (r) => r.track === row.proof_track && r.cycle_year === row.proof_cycle_year,
       );
-      if (targetCohortRows.length === 0) {
+      const backingRow =
+        row.proof_submission_id !== null
+          ? targetCohortRows.find((r) => r.id === row.proof_submission_id)
+          : targetCohortRows[0];
+      if (!backingRow) {
         purgedCohorts.add(key);
-      } else {
-        for (const liveRow of targetCohortRows) {
-          if (!expiredProofIds.has(liveRow.id)) continue;
-          const effPurgeIso =
-            liveRow.purge_after ??
-            new Date(Date.parse(liveRow.published_at!) + RAW_PROOF_PURGE_DAYS * 86_400_000).toISOString();
-          const effPurgeMs = Date.parse(effPurgeIso);
-          if (Number.isFinite(effPurgeMs)) {
-            const prev = earliestExpiryByCohort.get(key);
-            if (prev === undefined || effPurgeMs < prev) earliestExpiryByCohort.set(key, effPurgeMs);
-          }
+        newlyLockedCohorts.add(key);
+      } else if (expiredProofIds.has(backingRow.id)) {
+        const effPurgeIso =
+          backingRow.purge_after ??
+          new Date(Date.parse(backingRow.published_at!) + RAW_PROOF_PURGE_DAYS * 86_400_000).toISOString();
+        const effPurgeMs = Date.parse(effPurgeIso);
+        if (Number.isFinite(effPurgeMs)) {
+          const prev = earliestExpiryByCohort.get(key);
+          if (prev === undefined || effPurgeMs < prev) earliestExpiryByCohort.set(key, effPurgeMs);
         }
       }
     }
@@ -316,6 +326,13 @@ export async function recomputeCompanyAggregates(
   ]);
 
   const statements: D1PreparedStatement[] = [];
+  for (const cohortKey of [...newlyLockedCohorts].sort()) {
+    statements.push(
+      db
+        .prepare("INSERT OR IGNORE INTO proof_cohort_locks (cohort_key, locked_at) VALUES (?, ?)")
+        .bind(cohortKey, nowIso),
+    );
+  }
   for (const targetId of [...targetIds].sort((a, b) => a.localeCompare(b, "en"))) {
     const ratingRows = groupedRatings.get(targetId) ?? [];
     const ratingsCount = ratingRows.length;
@@ -394,6 +411,9 @@ export async function recomputeCompanyAggregates(
       (preservedSameCohort && preserved.proof_percentile !== null
         ? clampPercentile(preserved.proof_percentile)
         : null);
+    const proofSubmissionId =
+      liveProof?.id ??
+      (preservedSameCohort ? (preserved?.proof_submission_id ?? null) : null);
     const proofVerified = liveProof || preserved?.proof_verified === 1 ? 1 : 0;
 
     statements.push(
@@ -402,8 +422,8 @@ export async function recomputeCompanyAggregates(
           `INSERT INTO company_aggregates (
             target_id, edition, ratings_count, decayed_mean, bayesian_score, tier_id, tier_label,
             public_tier, criteria_averages_json, proof_cycle_year, proof_track, proof_display_range,
-            proof_growth_pct, proof_rank, proof_percentile, proof_verified, rubric_version, updated_at
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            proof_growth_pct, proof_rank, proof_percentile, proof_submission_id, proof_verified, rubric_version, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
           ON CONFLICT(target_id) DO UPDATE SET
             edition = excluded.edition,
             ratings_count = excluded.ratings_count,
@@ -419,6 +439,7 @@ export async function recomputeCompanyAggregates(
             proof_growth_pct = excluded.proof_growth_pct,
             proof_rank = excluded.proof_rank,
             proof_percentile = excluded.proof_percentile,
+            proof_submission_id = excluded.proof_submission_id,
             proof_verified = excluded.proof_verified,
             rubric_version = excluded.rubric_version,
             updated_at = excluded.updated_at`,
@@ -439,6 +460,7 @@ export async function recomputeCompanyAggregates(
           proofGrowthPct,
           proofRank,
           proofPercentile,
+          proofSubmissionId,
           proofVerified,
           RUBRIC_VERSION,
           latestUpdated,
@@ -579,11 +601,18 @@ export async function purgeExpiredSubmissions(
 ): Promise<PurgeSummary> {
   const rowsRes = await db
     .prepare(
-      `SELECT id, published_at, purge_after
+      `SELECT id, target_id, track, cycle_year, published_at, purge_after
        FROM proof_submissions
        WHERE purge_after IS NOT NULL OR published_at IS NOT NULL`,
     )
-    .all<{ readonly id: string; readonly published_at: string | null; readonly purge_after: string | null }>();
+    .all<{
+      readonly id: string;
+      readonly target_id: string;
+      readonly track: string;
+      readonly cycle_year: number;
+      readonly published_at: string | null;
+      readonly purge_after: string | null;
+    }>();
 
   const expiredIds = selectExpiredProofIds(
     rowsRes.results.map((r) => ({
@@ -596,9 +625,40 @@ export async function purgeExpiredSubmissions(
   );
 
   if (expiredIds.length > 0) {
-    await db.batch(
-      expiredIds.map((id) => db.prepare("DELETE FROM proof_submissions WHERE id = ?").bind(id)),
-    );
+    const expiredSet = new Set(expiredIds);
+    const rankedAggRes = await db
+      .prepare(
+        `SELECT target_id, proof_track, proof_cycle_year, proof_submission_id
+         FROM company_aggregates
+         WHERE proof_verified = 1 AND proof_rank IS NOT NULL AND proof_track IS NOT NULL AND proof_cycle_year IS NOT NULL`,
+      )
+      .all<{
+        readonly target_id: string;
+        readonly proof_track: string;
+        readonly proof_cycle_year: number;
+        readonly proof_submission_id: string | null;
+      }>();
+    const rankedByTarget = new Map(rankedAggRes.results.map((r) => [r.target_id, r]));
+    const lockKeys = new Set<string>();
+    for (const row of rowsRes.results) {
+      if (!expiredSet.has(row.id)) continue;
+      const agg = rankedByTarget.get(row.target_id);
+      if (!agg) continue;
+      if (agg.proof_track === row.track && agg.proof_cycle_year === row.cycle_year) {
+        if (agg.proof_submission_id === null || agg.proof_submission_id === row.id) {
+          lockKeys.add(`${row.track}:${row.cycle_year}`);
+        }
+      }
+    }
+    const batch: D1PreparedStatement[] = [
+      ...[...lockKeys].sort().map((key) =>
+        db
+          .prepare("INSERT OR IGNORE INTO proof_cohort_locks (cohort_key, locked_at) VALUES (?, ?)")
+          .bind(key, nowIso),
+      ),
+      ...expiredIds.map((id) => db.prepare("DELETE FROM proof_submissions WHERE id = ?").bind(id)),
+    ];
+    await db.batch(batch);
   }
 
   const tokenCleanup = await db

@@ -501,7 +501,14 @@ test("USD-ordered proof_rank, rubric_version, and clamped growth_percentile pers
   // Materialize full cohort before any purge
   await app.scheduled({ cron: "0 6 * * 1" }, env);
 
-  // Advance past firstCompany's purge; latecomer fourthCompany added in purging 2026 cohort must not get false rank 1
+  // Pre-expiry submission (published July 1 before July 4 expiry) arrives before July 5 cron runs: must materialize BEFORE purge deletes firstId!
+  const fifthCompany = companies[4]!;
+  const preExpiryId = await submitProof(fifthCompany.id, 2026, 4_000_000, 130);
+  sqlite
+    .prepare("UPDATE proof_submissions SET verified = 1, published_at = ?, purge_after = ? WHERE id = ?")
+    .run("2026-07-01T00:00:00.000Z", "2026-09-29T00:00:00.000Z", preExpiryId);
+
+  // Advance past firstCompany's July 4 expiry; latecomer fourthCompany published July 5 (>= expiry) must NOT materialize
   currentNow = "2026-07-05T00:00:00.000Z";
   const lateId = await submitProof(fourthCompany.id, 2026, 50_000, 900);
   sqlite
@@ -513,8 +520,10 @@ test("USD-ordered proof_rank, rubric_version, and clamped growth_percentile pers
   const tiedFirstTwo = midRankings.slice(0, 2);
   assert.deepEqual(tiedFirstTwo.map((e) => e.rank), [1, 1]);
   assert.deepEqual(tiedFirstTwo.map((e) => e.growth_percentile), [100, 100]);
+  const rankedFifth = midRankings.find((e) => e.id === fifthCompany.id);
+  assert.equal(rankedFifth?.rank, 3);
   const rankedThird = midRankings.find((e) => e.id === thirdCompany.id);
-  assert.equal(rankedThird?.rank, 3);
+  assert.equal(rankedThird?.rank, 4);
   assert.equal(rankedThird?.growth_percentile, 0);
   const lateRow = midRankings.find((e) => e.id === fourthCompany.id);
   assert.equal(lateRow?.growth_percentile, undefined);

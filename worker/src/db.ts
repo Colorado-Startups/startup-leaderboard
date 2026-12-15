@@ -224,16 +224,28 @@ export async function recomputeCompanyAggregates(
     ),
   );
   const purgedCohorts = new Set<string>();
+  const earliestExpiryByCohort = new Map<string, number>();
   for (const row of existingByTarget.values()) {
     const liveRow = latestProofByTarget.get(row.target_id);
     if (
       row.proof_verified === 1 &&
       row.proof_track &&
       row.proof_cycle_year !== null &&
-      row.proof_rank !== null &&
-      (!liveRow || expiredProofIds.has(liveRow.id))
+      row.proof_rank !== null
     ) {
-      purgedCohorts.add(`${row.proof_track}:${row.proof_cycle_year}`);
+      const key = `${row.proof_track}:${row.proof_cycle_year}`;
+      if (!liveRow) {
+        purgedCohorts.add(key);
+      } else if (expiredProofIds.has(liveRow.id)) {
+        const effPurgeIso =
+          liveRow.purge_after ??
+          new Date(Date.parse(liveRow.published_at!) + RAW_PROOF_PURGE_DAYS * 86_400_000).toISOString();
+        const effPurgeMs = Date.parse(effPurgeIso);
+        if (Number.isFinite(effPurgeMs)) {
+          const prev = earliestExpiryByCohort.get(key);
+          if (prev === undefined || effPurgeMs < prev) earliestExpiryByCohort.set(key, effPurgeMs);
+        }
+      }
     }
   }
 
@@ -242,6 +254,13 @@ export async function recomputeCompanyAggregates(
     const cohortKey = `${row.track}:${row.cycle_year}`;
     if (purgedCohorts.has(cohortKey)) {
       continue;
+    }
+    const cutoffMs = earliestExpiryByCohort.get(cohortKey);
+    if (cutoffMs !== undefined) {
+      const pubMs = row.published_at ? Date.parse(row.published_at) : Number.POSITIVE_INFINITY;
+      if (!Number.isFinite(pubMs) || pubMs >= cutoffMs) {
+        continue;
+      }
     }
     const list = liveByCohort.get(cohortKey) ?? [];
     list.push(row);

@@ -39,7 +39,7 @@ flowchart TD
 | Claim | Approved wording |
 | --- | --- |
 | Current edition | The 2026 Honorees edition is published, unranked and A to Z |
-| Future growth edition | The April verified edition will rank companies by 3-year revenue and funding growth |
+| Future growth edition | The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs) |
 | Fan Favorites | Community ratings use seven weighted criteria, verification and Bayesian smoothing |
 | Ascendus | Ascendus is an AI agent run by Colorado Startups |
 

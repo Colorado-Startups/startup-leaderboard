@@ -598,6 +598,7 @@ export interface PurgeSummary {
 export async function purgeExpiredSubmissions(
   db: D1Database,
   nowIso: string = new Date().toISOString(),
+  allowedIds?: ReadonlySet<string>,
 ): Promise<PurgeSummary> {
   const rowsRes = await db
     .prepare(
@@ -642,6 +643,7 @@ export async function purgeExpiredSubmissions(
     const lockKeys = new Set<string>();
     for (const row of rowsRes.results) {
       if (!expiredSet.has(row.id)) continue;
+      if (allowedIds && !allowedIds.has(row.target_id)) continue;
       const agg = rankedByTarget.get(row.target_id);
       if (!agg) continue;
       if (agg.proof_track === row.track && agg.proof_cycle_year === row.cycle_year) {

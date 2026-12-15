@@ -261,8 +261,9 @@ export function createWorkerApp(
         if (env.DB) {
           const edition = resolveEdition(env);
           const visibilityMode = resolveVisibilityMode(env);
+          const allowedIds = new Set((bundle.companies ?? []).map((c) => c.id));
           await recomputeCompanyAggregates(env.DB, bundle, { edition, visibilityMode, nowIso });
-          const purge = await purgeExpiredSubmissions(env.DB, nowIso);
+          const purge = await purgeExpiredSubmissions(env.DB, nowIso, allowedIds);
           purgedProofCount = purge.purgedProofCount;
           purgedTokensCount = purge.purgedTokensCount;
           await recomputeCompanyAggregates(env.DB, bundle, { edition, visibilityMode, nowIso });

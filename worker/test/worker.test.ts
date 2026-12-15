@@ -625,6 +625,44 @@ test("USD-ordered proof_rank, rubric_version, and clamped growth_percentile pers
   currentNow = "2026-10-09T00:00:00.000Z";
   await app.scheduled({ cron: "0 6 * * 1" }, env);
 
+  // Removing a ranked owner BEFORE its proof first purges must NOT create a proof_cohort_locks freeze when scheduled() purges its expired proof.
+  const withoutRemovedOwnerBundle: StartupsBundle = {
+    ...distStartups,
+    companies: (distStartups.companies ?? []).filter((c) => c.id !== fundAda.id),
+  };
+  const appWithoutRemovedOwner = createWorkerApp(withoutRemovedOwnerBundle, distStats, {
+    now: () => currentNow,
+    fetchImpl: async () => new Response(null, { status: 204 }),
+  });
+  currentNow = "2027-04-10T00:00:00.000Z";
+  await submitFunding(fundAda.id, 1_000_000, 50, "2027-04-05T00:00:00.000Z", "2027-07-04T00:00:00.000Z");
+  await submitFunding(fundBen.id, 2_000_000, 100, "2027-04-05T00:00:00.000Z", "2027-07-14T00:00:00.000Z");
+  sqlite.prepare("UPDATE proof_submissions SET cycle_year = 2027 WHERE track = 'funding-growth'").run();
+  await app.scheduled({ cron: "0 6 * * 1" }, env);
+  currentNow = "2027-07-06T00:00:00.000Z";
+  await appWithoutRemovedOwner.scheduled({ cron: "0 6 * * 1" }, env);
+  assert.equal(
+    sqlite.prepare("SELECT cohort_key FROM proof_cohort_locks WHERE cohort_key = 'funding-growth:2027'").all().length,
+    0,
+  );
+  // Active peer fundBen (July 14) still allows eligible July 8 newcomer fundCara ($15M) to earn rank 1 & 100th percentile before peer expires.
+  currentNow = "2027-07-10T00:00:00.000Z";
+  const cara2027Id = await submitFunding(fundCara.id, 15_000_000, 300, "2027-07-08T00:00:00.000Z", "2027-10-06T00:00:00.000Z");
+  sqlite.prepare("UPDATE proof_submissions SET cycle_year = 2027 WHERE id = ?").run(cara2027Id);
+  await appWithoutRemovedOwner.scheduled({ cron: "0 6 * * 1" }, env);
+  const fund2027 = (await readPublicGrowthRankings(db, withoutRemovedOwnerBundle))["funding-growth"] ?? [];
+  assert.deepEqual(
+    fund2027.map((e) => [e.id, e.rank, e.growth_percentile]),
+    [
+      [fundCara.id, 1, 100],
+      [fundBen.id, 2, 0],
+    ],
+  );
+  currentNow = "2027-10-07T00:00:00.000Z";
+  await appWithoutRemovedOwner.scheduled({ cron: "0 6 * * 1" }, env);
+  sqlite.prepare("DELETE FROM proof_cohort_locks WHERE cohort_key = 'funding-growth:2027'").run();
+  currentNow = "2027-05-01T00:00:00.000Z";
+
   // New 2027 cycle excludes stale 2026 leaders from readPublicGrowthRankings, while a removed 2028 company never blanks valid 2027 rows
   const id2027 = await submitProof(fourthCompany.id, 2027, 2_000_000, 95);
   sqlite

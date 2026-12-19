@@ -37,7 +37,7 @@ The April verified edition will rank companies by past-year verified economic ac
 | --- | ---: | ---: | ---: | --- |
 | 2026 Honorees | Published and unranked | 115 | 127 | A to Z |
 
-## 🗺️ 6 locked regions plus elsewhere
+## 🗺️ 7 locked regions plus elsewhere
 
 | Corridor | Domain | Coverage |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ The April verified edition will rank companies by past-year verified economic ac
 | `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport (Centennial, Lone Tree, and surrounding suburbs) |
 | `therma-caldera` | `thermacaldera.co` | Durango / Southwest Colorado |
 | `helios-mesa` | `heliosmesa.co` | Grand Junction / Fruita / Palisade |
-| `elsewhere` | none | Colorado communities outside the 6 locked regions |
+| `elsewhere` | none | Colorado communities outside the 7 locked regions |
 
 ## ⭐ 7 Fan Favorite criteria
 

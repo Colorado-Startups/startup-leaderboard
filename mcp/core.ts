@@ -50,7 +50,7 @@ export const CORRIDORS: readonly CorridorInfo[] = [
   },
   { id: "therma-caldera", domain: "thermacaldera.co", coverage: "Durango / Southwest Colorado" },
   { id: "helios-mesa", domain: "heliosmesa.co", coverage: "Grand Junction / Fruita / Palisade" },
-  { id: "elsewhere", domain: "", coverage: "Colorado communities outside the 6 locked regions" },
+  { id: "elsewhere", domain: "", coverage: "Colorado communities outside the 7 locked regions" },
 ];
 
 const corridorIds = CORRIDORS.map((corridor) => corridor.id);

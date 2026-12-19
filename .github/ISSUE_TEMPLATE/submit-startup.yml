@@ -23,7 +23,7 @@ body:
         | `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport (Centennial, Lone Tree, and surrounding suburbs) |
         | `therma-caldera` | `thermacaldera.co` | Durango / Southwest Colorado |
         | `helios-mesa` | `heliosmesa.co` | Grand Junction / Fruita / Palisade |
-        | `elsewhere` | none | Colorado communities outside the 6 locked regions |
+        | `elsewhere` | none | Colorado communities outside the 7 locked regions |
   - type: input
     id: company-name
     attributes:

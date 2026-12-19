@@ -48,8 +48,9 @@ export const CORRIDORS: readonly CorridorInfo[] = [
     domain: "aeroplateau.co",
     coverage: "DIA / CASP through Aurora to Centennial Airport (Centennial, Lone Tree, and surrounding suburbs)",
   },
-  { id: "therma-mesa", domain: "thermamesa.co", coverage: "Durango / Southwest Colorado" },
-  { id: "elsewhere", domain: "", coverage: "Colorado communities outside the 6 locked regions" },
+  { id: "therma-caldera", domain: "thermacaldera.co", coverage: "Durango / Southwest Colorado" },
+  { id: "helios-mesa", domain: "heliosmesa.co", coverage: "Grand Junction / Fruita / Palisade" },
+  { id: "elsewhere", domain: "", coverage: "Colorado communities outside the 7 locked regions" },
 ];
 
 const corridorIds = CORRIDORS.map((corridor) => corridor.id);

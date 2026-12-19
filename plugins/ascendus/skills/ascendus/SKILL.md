@@ -1,6 +1,6 @@
 ---
 name: ascendus
-description: Use for read-only questions about Colorado Startup Leaderboard companies, the six locked regions, verified growth-track status, Fan Favorites status, company profiles and sector statistics. Ascendus is an AI agent run by Colorado Startups.
+description: Use for read-only questions about Colorado Startup Leaderboard companies, the seven locked regions, verified growth-track status, Fan Favorites status, company profiles and sector statistics. Ascendus is an AI agent run by Colorado Startups.
 ---
 
 # Ascendus
@@ -29,8 +29,9 @@ It answers only from the read-only Colorado Startup Leaderboard MCP server at `h
 | `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
 | `genome-basin` | `genomebasin.co` | South and Central Denver, Fitzsimons / CU Anschutz (Aurora), Englewood, Lakewood, Littleton, and surrounding suburbs |
 | `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport (Centennial, Lone Tree, and surrounding suburbs) |
-| `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
-| `elsewhere` | none | Colorado communities outside the 6 locked regions |
+| `therma-caldera` | `thermacaldera.co` | Durango / Southwest Colorado |
+| `helios-mesa` | `heliosmesa.co` | Grand Junction / Fruita / Palisade |
+| `elsewhere` | none | Colorado communities outside the 7 locked regions |
 
 ## Answer pattern
 

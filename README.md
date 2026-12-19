@@ -46,7 +46,8 @@ The April verified edition will rank companies by past-year verified economic ac
 | `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
 | `genome-basin` | `genomebasin.co` | South and Central Denver, Fitzsimons / CU Anschutz (Aurora), Englewood, Lakewood, Littleton, and surrounding suburbs |
 | `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport (Centennial, Lone Tree, and surrounding suburbs) |
-| `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
+| `therma-caldera` | `thermacaldera.co` | Durango / Southwest Colorado |
+| `helios-mesa` | `heliosmesa.co` | Grand Junction / Fruita / Palisade |
 | `elsewhere` | none | Colorado communities outside the 6 locked regions |
 
 ## ⭐ 7 Fan Favorite criteria

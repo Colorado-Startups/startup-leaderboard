@@ -142,7 +142,8 @@ test("test_locked_corridor_slugs_are_allowed", () => {
     "fusion-canyon",
     "genome-basin",
     "aero-plateau",
-    "therma-mesa",
+    "therma-caldera",
+    "helios-mesa",
     "elsewhere",
   ];
   assert.deepEqual([...CORRIDOR_SLUGS], [...expected]);
@@ -172,7 +173,8 @@ test("test_corridor_lineup_is_synced_across_public_surfaces", () => {
     "fusioncanyon.co",
     "genomebasin.co",
     "aeroplateau.co",
-    "thermamesa.co",
+    "thermacaldera.co",
+    "heliosmesa.co",
   ];
   const paths: readonly string[] = [
     path.join(ROOT, "README.md"),

@@ -23,7 +23,7 @@
     },
     {
       "address": "820 AIRPORT RD, DURANGO, Colorado 81303",
-      "corridor": "therma-mesa",
+      "corridor": "therma-caldera",
       "description": "Designs, additively manufactures and hot-fire tests rocket engines and thrusters. Its customers work on spacecraft and in-space propulsion.",
       "edition_groups": [
         "Overall"
@@ -1408,7 +1408,7 @@
       "website_host": "peakstatecoffee.com"
     },
     {
-      "corridor": "elsewhere",
+      "corridor": "helios-mesa",
       "description": "Builds energy-efficient custom homes and accessory dwellings from parts made off site. They are for homeowners and builders in the West.",
       "edition_groups": [
         "Community Picks"
@@ -2099,7 +2099,7 @@
     },
     {
       "address": "169 Pagosa Street, PAGOSA SPRINGS, Colorado 81147",
-      "corridor": "therma-mesa",
+      "corridor": "therma-caldera",
       "description": "Makes performance apparel and sensor-equipped clothing. It sells them online and through its own stores.",
       "edition_groups": [
         "Community Picks"

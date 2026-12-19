@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Ascendus is an AI agent run by Colorado Startups.
 // Optional offline stdio dual-spec MCP runner (2026-07-28 + 2025-06-18) for dist/startups.json. Zero package dependencies.
-// Corridors: photon-mountain (photonmountain.co), space-peak (spacepeak.co), fusion-canyon (fusioncanyon.co), genome-basin (genomebasin.co), aero-plateau (aeroplateau.co), therma-mesa (thermamesa.co), elsewhere.
+// Corridors: photon-mountain (photonmountain.co), space-peak (spacepeak.co), fusion-canyon (fusioncanyon.co), genome-basin (genomebasin.co), aero-plateau (aeroplateau.co), therma-caldera (thermacaldera.co), helios-mesa (heliosmesa.co), elsewhere.
 
 import fs from "node:fs";
 import path from "node:path";

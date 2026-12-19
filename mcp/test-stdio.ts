@@ -110,7 +110,8 @@ test("tools/list exposes the five read-only tools", async () => {
     "fusion-canyon",
     "genome-basin",
     "aero-plateau",
-    "therma-mesa",
+    "therma-caldera",
+    "helios-mesa",
     "elsewhere",
   ]);
   for (const text of [
@@ -119,7 +120,8 @@ test("tools/list exposes the five read-only tools", async () => {
     "fusioncanyon.co",
     "genomebasin.co",
     "aeroplateau.co",
-    "thermamesa.co",
+    "thermacaldera.co",
+    "heliosmesa.co",
   ]) {
     assert.ok(search?.inputSchema.properties.corridor?.description?.includes(text), text);
   }

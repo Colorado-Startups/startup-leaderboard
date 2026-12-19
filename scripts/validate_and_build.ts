@@ -172,7 +172,8 @@ export const CORRIDOR_SLUGS: readonly string[] = [
   "fusion-canyon",
   "genome-basin",
   "aero-plateau",
-  "therma-mesa",
+  "therma-caldera",
+  "helios-mesa",
   "elsewhere",
 ];
 

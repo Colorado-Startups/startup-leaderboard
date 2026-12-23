@@ -172,7 +172,7 @@ export function selfTest(): number {
     { name: "a private file name is found", tree: { "catalog/keys.toml": "x\n" }, want: "private" },
     { name: "a private folder is found", tree: { "applications/aws.md": "draft\n" }, want: "private" },
     { name: "a local/ folder is found", tree: { "local/notes.md": "x\n" }, want: "private" },
-    { name: "a binary file is skipped", tree: { "logo.png": Buffer.from("\0x", "utf8") }, want: null },
+    { name: "a binary file is skipped", tree: { "logo.png": Buffer.from(`\0someone${"@"}company.co\n`, "utf8") }, want: null },
   ];
 
   let bad = 0;

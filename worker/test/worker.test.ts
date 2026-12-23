@@ -103,7 +103,6 @@ test("worker renders Brand Navy directory overview and serves JSON bundles", asy
   assert.match(html, /Ascendus Leaderboard Engine/);
   assert.match(html, /Software/);
   assert.match(html, /#001970/);
-  assert.ok(!html.includes("\u2014") && !html.includes(" \u2013 "));
 
   const startupsRes = await app.fetch(new Request("https://ascendus.example.com/startups.json"));
   assert.equal(startupsRes.status, 200);

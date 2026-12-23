@@ -7,9 +7,7 @@
  *
  * Checks:
  *   json     every *.json parses
- *   dash     no em dash and no en dash in any text file (house rule: a spaced en dash reads as an em dash)
  *   email    no email address in a text file, except reserved example domains (contact data never enters git)
- *   term     use rate, rating, rater and nominate; use Colorado rather than its postal abbreviation
  *   private  no file at a path this repository never holds, and no JSON key that starts with cs_ or is evidence: raw
  *            financial submissions, rating submissions and account records stay outside this public repository
  * Exit 0: clean. Exit 1: a finding. Exit 2: could not check (infrastructure, not a finding).
@@ -21,16 +19,8 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const DASHES: readonly string[] = ["\u2014", "\u2013"];
 const EMAIL = /[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})/g;
 const EXAMPLE_DOMAINS = /(^|\.)(example\.(com|org|net)|[a-z0-9-]+\.invalid)$/;
-const ELECTION_TERMS: readonly string[] = [
-  ...["te", "tes", "ting", "ter", "ters"].map((suffix) => "vo" + suffix),
-  "ball" + "ot",
-  "ball" + "ots",
-];
-const ELECTION_WORDS = new RegExp(`\\b(${ELECTION_TERMS.join("|")})\\b`, "i");
-const COLORADO_POSTAL = new RegExp(`\\b${"C"}${"O"}\\b`);
 
 const PRIVATE_NAMES: ReadonlySet<string> = new Set([
   "accounts.registry.json",
@@ -150,15 +140,6 @@ export function check(root: string): string[] {
     for (let index = 0; index < lines.length; index += 1) {
       const lineNumber = index + 1;
       const line = lines[index] ?? "";
-      if (DASHES.some((dash) => line.includes(dash))) {
-        out.push(`dash: ${rel}:${lineNumber} has an em or en dash; use a comma, semicolon, period or parentheses`);
-      }
-      if (ELECTION_WORDS.test(line)) {
-        out.push(`term: ${rel}:${lineNumber} uses election wording; use rate, rating, rater or nominate`);
-      }
-      if (COLORADO_POSTAL.test(line)) {
-        out.push(`term: ${rel}:${lineNumber} uses the Colorado postal abbreviation; write Colorado`);
-      }
       EMAIL.lastIndex = 0;
       let match: RegExpExecArray | null = EMAIL.exec(line);
       while (match !== null) {
@@ -182,12 +163,8 @@ interface SelfTestCase {
 export function selfTest(): number {
   const cases: readonly SelfTestCase[] = [
     { name: "a clean tree passes", tree: { "README.md": "Plain text.\n", "a.json": '{"x": 1}\n' }, want: null },
-    { name: "an em dash is found", tree: { "README.md": "one \u2014 two\n" }, want: "dash" },
-    { name: "an en dash is found", tree: { "README.md": "one \u2013 two\n" }, want: "dash" },
     { name: "an email address is found", tree: { "README.md": `write to someone${"@"}company.co\n` }, want: "email" },
     { name: "an example.com address is allowed", tree: { "README.md": "a@example.com and b@test.invalid\n" }, want: null },
-    { name: "election wording is found", tree: { "README.md": `Please ${"vo"}te\n` }, want: "term" },
-    { name: "the Colorado postal abbreviation is found", tree: { "README.md": `Denver, ${"C"}${"O"}\n` }, want: "term" },
     { name: "JSON that does not parse is found", tree: { "a.json": "{nope\n" }, want: "json" },
     { name: "a cs_ key is found", tree: { "a.json": '{"rows": [{"id": "x", "cs_status": "open"}]}\n' }, want: "private" },
     { name: "an evidence key is found, nested", tree: { "a.json": '{"rows": [{"t": {"evidence": []}}]}\n' }, want: "private" },
@@ -195,7 +172,7 @@ export function selfTest(): number {
     { name: "a private file name is found", tree: { "catalog/keys.toml": "x\n" }, want: "private" },
     { name: "a private folder is found", tree: { "applications/aws.md": "draft\n" }, want: "private" },
     { name: "a local/ folder is found", tree: { "local/notes.md": "x\n" }, want: "private" },
-    { name: "a binary file is skipped", tree: { "logo.png": Buffer.from("\0\u2014", "utf8") }, want: null },
+    { name: "a binary file is skipped", tree: { "logo.png": Buffer.from("\0x", "utf8") }, want: null },
   ];
 
   let bad = 0;

@@ -19,7 +19,7 @@ flowchart LR
 | Merge | Open a draft PR; the orchestrator merges after review and green CI |
 | Backlog | Project cards are session-sized mini-plans with outcome, scope, dependencies and acceptance. Bounded bugs and quick fixes stay repo Issues. Review, edit and consolidate items, then delete redundant ones. Keep no history-only cards. Devin is the Autonomous Agentic Adaptive Developer. |
 | Commits | Use `git commit -s`; disclose agent help in the PR |
-| Writing | One idea per sentence; no em dashes; no en dashes; visual tables before prose |
+| Writing | Plain, direct copy (guidance, non-blocking); visual tables before prose |
 | Colorado | Write Colorado, never the two-letter postal abbreviation in prose |
 | Vocabulary | Use rate, rating, rater and nominate; never use election wording |
 | Contact data | No email addresses, people records, account records or contact details in tracked files |

@@ -43,6 +43,8 @@ import {
   RATING_TIERS,
 } from "../worker/src/tiers.ts";
 
+import { writeOrCheckWiki, type ProductLock } from "./generate_wiki.ts";
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(HERE);
 
@@ -650,4 +652,53 @@ test("test_optional_geo_fields_parse_and_validate", () => {
 
   const offDomain = { ...data, geo_source: "https://other.invalid/contact/" };
   assert.ok(validateCompany(offDomain, "geo-sample.yaml").some((f) => f.includes("geo_source must be first-party")));
+});
+
+test("test_wiki_files_are_current_and_complete", () => {
+  assert.deepEqual(writeOrCheckWiki(ROOT, true), []);
+  const lock = loadJson<ProductLock>(path.join(ROOT, "product.lock"));
+  const shortCommit = lock.commit.slice(0, 7);
+
+  for (const name of ["Home.md", "_Sidebar.md", "Dual-Pillar-Scoring.md", "Ascendus-MCP.md"]) {
+    const filePath = path.join(ROOT, "docs", "wiki", name);
+    assert.ok(fs.existsSync(filePath), `missing wiki file: ${name}`);
+    const content = fs.readFileSync(filePath, "utf8");
+    if (name !== "_Sidebar.md") {
+      assert.ok(content.includes("Ascendus is an AI agent run by Colorado Startups."), name);
+    }
+    assert.ok(!/3-year/i.test(content), `stale 3-year wording in ${name}`);
+  }
+
+  const home = fs.readFileSync(path.join(ROOT, "docs", "wiki", "Home.md"), "utf8");
+  assert.ok(home.includes("115"));
+  assert.ok(home.includes(shortCommit));
+});
+
+test("test_wiki_generator_is_deterministic_and_detects_staleness", () => {
+  withTempDir((tmpDir) => {
+    fs.mkdirSync(path.join(tmpDir, "dist"), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, "dist", "startups.json"), path.join(tmpDir, "dist", "startups.json"));
+    fs.copyFileSync(path.join(ROOT, "dist", "stats.json"), path.join(tmpDir, "dist", "stats.json"));
+    fs.copyFileSync(path.join(ROOT, "product.lock"), path.join(tmpDir, "product.lock"));
+
+    assert.deepEqual(writeOrCheckWiki(tmpDir, false), []);
+    const firstHome = fs.readFileSync(path.join(tmpDir, "docs", "wiki", "Home.md"), "utf8");
+    const firstSidebar = fs.readFileSync(path.join(tmpDir, "docs", "wiki", "_Sidebar.md"), "utf8");
+
+    assert.deepEqual(writeOrCheckWiki(tmpDir, false), []);
+    assert.equal(fs.readFileSync(path.join(tmpDir, "docs", "wiki", "Home.md"), "utf8"), firstHome);
+    assert.equal(fs.readFileSync(path.join(tmpDir, "docs", "wiki", "_Sidebar.md"), "utf8"), firstSidebar);
+    assert.deepEqual(writeOrCheckWiki(tmpDir, true), []);
+
+    fs.writeFileSync(path.join(tmpDir, "docs", "wiki", "Home.md"), `${firstHome}drift\n`, "utf8");
+    const staleHome = writeOrCheckWiki(tmpDir, true);
+    assert.equal(staleHome.length, 1);
+    assert.ok(staleHome[0]?.includes("docs/wiki/Home.md: stale"));
+
+    fs.writeFileSync(path.join(tmpDir, "docs", "wiki", "Home.md"), firstHome, "utf8");
+    fs.writeFileSync(path.join(tmpDir, "docs", "wiki", "_Sidebar.md"), `${firstSidebar}drift\n`, "utf8");
+    const staleSidebar = writeOrCheckWiki(tmpDir, true);
+    assert.equal(staleSidebar.length, 1);
+    assert.ok(staleSidebar[0]?.includes("docs/wiki/_Sidebar.md: stale"));
+  });
 });

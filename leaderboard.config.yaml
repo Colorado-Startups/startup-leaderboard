@@ -20,6 +20,10 @@ karma:
   halfLifeMonths: 24
   minPublicRatings: 5
   visibilityMode: top-public
+  rateAnchor: "#rate-karma"
+  questKey: "karma-startups"
+  rateUrl: "https://coloradostartups.org/leaderboard/rate/#rate-karma"
+  verifiedSessionFastPath: true
   criteria:
     - id: product_innovation
       label: "Product Innovation & Craft"

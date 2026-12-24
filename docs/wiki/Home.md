@@ -37,7 +37,7 @@ flowchart LR
 | Companies with founded year | 31 / 115 |
 | Fan Favorites | `collecting` (0 entries, quorum `N >= 5`) |
 | Next verified reveal | The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs). |
-| Upstream engine pin | `Colorado-Startups/leaderbeard@2096ad5` |
+| Upstream engine pin | `Colorado-Startups/leaderbeard@76d0bff` |
 
 ## 🗺️ Regions
 
@@ -105,6 +105,7 @@ Cities with 2 or more listed companies across 30 distinct headquarters.
 | Community config (`leaderboard.config.yaml`) | `startups` topic, `Ascendus` keeper, March intake, April reveal | `90`-day raw purge, `C = 3.0`, `m = 10`, `24`-month decay, `top-public` |
 | Dual-spec MCP (`mcp/`) | `https://coloradostartups.org/mcp/ascendus` (`io.github.Colorado-Startups/ascendus`) | `2026-07-28` + `2025-06-18`, offline `mcp/stdio-server.ts` |
 | Automated wiki mirror | `.github/workflows/wiki.yml` | Mirrors `docs/wiki/` on every push to `main` touching `docs/wiki/**` |
+| `#rate-karma` quest hook | `karma-startups` (`karma_startups` in D1) | Verified community members rate in one step at `coloradostartups.org/leaderboard/rate/#rate-karma` |
 
 ## 🎯 Project Board & Trackers
 

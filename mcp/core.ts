@@ -17,7 +17,7 @@ export const SERVER_INFO = {
   id: SERVER_ID,
   name: "ascendus",
   title: "Ascendus by Colorado Startups",
-  version: "1.0.0",
+  version: "1.0.1",
   description: DISCLOSURE,
 } as const;
 

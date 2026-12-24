@@ -571,7 +571,7 @@ test("test_server_registry_metadata", () => {
   const server = loadJson<ServerRegistryDoc>(path.join(ROOT, "server.json"));
   assert.equal(server.name, "io.github.Colorado-Startups/ascendus");
   assert.equal(server.title, "Ascendus by Colorado Startups");
-  assert.equal(server.version, "1.0.0");
+  assert.equal(server.version, "1.0.1");
   assert.ok(server.description.length <= 100);
   assert.ok(server.description.includes("AI-powered Hero Agent run by Colorado Startups"));
   assert.equal(server.repository.url, "https://github.com/Colorado-Startups/startup-leaderboard");

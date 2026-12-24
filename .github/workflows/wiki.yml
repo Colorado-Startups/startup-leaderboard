@@ -25,6 +25,7 @@ concurrency:
 
 jobs:
   wiki:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-slim
     timeout-minutes: 5
     # Write, on this job alone: a push to the wiki's git repository.
@@ -33,6 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           persist-credentials: false
 
       # The token reaches git through a credential helper that reads it from the environment: never in a URL, on
@@ -43,6 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           src="$GITHUB_WORKSPACE/docs/wiki"
+          src_sha="$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
           if [ ! -f "$src/Home.md" ]; then
             echo "::error::docs/wiki/Home.md is missing; refusing to publish, which would empty the wiki"
             exit 1
@@ -63,10 +66,10 @@ jobs:
           cp -R "$src/." .
           git add -A
           if git diff --cached --quiet; then
-            echo "The wiki already matches docs/wiki/ at $GITHUB_SHA." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "The wiki already matches docs/wiki/ at $src_sha." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git diff --cached --stat
-          git commit --quiet -m "Publish docs/wiki/ from $GITHUB_REPOSITORY@$GITHUB_SHA"
+          git commit --quiet -m "Publish docs/wiki/ from $GITHUB_REPOSITORY@$src_sha"
           git push --quiet origin HEAD
-          echo "Published docs/wiki/ at $GITHUB_SHA to the wiki." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Published docs/wiki/ at $src_sha to the wiki." | tee -a "$GITHUB_STEP_SUMMARY"

@@ -26,7 +26,7 @@ flowchart LR
 | Private data | Raw financial submissions and rating submissions never enter this repository |
 | Sources | First-party company pages and company press releases over HTTPS, plus official issuer SEC filings on `sec.gov` such as Form D, S-1 and 10-K; third-party aggregators and news sites remain banned |
 | Banned sources | Never use Crunchbase, PitchBook, CB Insights, Tracxn, ZoomInfo, Owler, Apollo, RocketReach, LinkedIn or Wikipedia URLs |
-| Ascendus | Ascendus is an AI agent run by Colorado Startups; disclose this wherever Ascendus appears |
+| Ascendus | Ascendus is an AI-powered Hero Agent run by Colorado Startups; disclose this wherever Ascendus appears (read-only, powered by AI) |
 
 ## Commands
 

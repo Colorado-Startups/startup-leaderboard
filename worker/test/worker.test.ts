@@ -101,6 +101,7 @@ test("worker renders Brand Navy directory overview and serves JSON bundles", asy
   const app = createWorkerApp(distStartups, distStats);
   const html = await (await app.fetch(new Request("https://ascendus.example.com/"))).text();
   assert.match(html, /Ascendus Leaderboard Engine/);
+  assert.match(html, /Ascendus is an AI-powered Hero Agent run by Colorado Startups\./);
   assert.match(html, /Software/);
   assert.match(html, /#001970/);
   assert.equal((html.match(/id="rate-karma"/g) ?? []).length, 1);
@@ -139,9 +140,10 @@ test("worker handles dual-spec Streamable HTTP /mcp and /mcp/ascendus calls (202
   const app = createWorkerApp(distStartups, distStats);
   const disc = await app.fetch(new Request("https://ascendus.example.com/mcp/ascendus"));
   assert.equal(disc.status, 200);
-  const discJson = (await disc.json()) as { id: string; name: string; protocols: string[] };
+  const discJson = (await disc.json()) as { id: string; name: string; protocols: string[]; instructions: string };
   assert.equal(discJson.id, "io.github.Colorado-Startups/ascendus");
   assert.equal(discJson.name, "ascendus");
+  assert.match(discJson.instructions, /Ascendus is a Hero Agent run by Colorado Startups\. It is read-only, powered by AI/);
   assert.ok(discJson.protocols.includes("2026-07-28"));
   assert.ok(discJson.protocols.includes("2025-06-18"));
 

@@ -2,7 +2,7 @@
   "name": "ascendus",
   "displayName": "Ascendus by Colorado Startups",
   "version": "1.0.0",
-  "description": "Ascendus is an AI agent run by Colorado Startups. It answers with read-only Colorado Startup Leaderboard companies, growth-track status, Fan Favorites status and sector statistics.",
+  "description": "Ascendus is an AI-powered Hero Agent run by Colorado Startups. It answers with read-only Colorado Startup Leaderboard companies, growth-track status, Fan Favorites status and sector statistics.",
   "author": {
     "name": "Colorado Startups",
     "url": "https://coloradostartups.org"

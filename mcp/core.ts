@@ -3,7 +3,7 @@
 // (workerd) share one implementation cleanly.
 
 export const SERVER_ID = "io.github.Colorado-Startups/ascendus" as const;
-export const DISCLOSURE = "Ascendus is an AI agent run by Colorado Startups." as const;
+export const DISCLOSURE = "Ascendus is an AI-powered Hero Agent run by Colorado Startups." as const;
 
 export const SUPPORTED_PROTOCOL_VERSIONS = [
   "2026-07-28",
@@ -22,7 +22,7 @@ export const SERVER_INFO = {
 } as const;
 
 export const INSTRUCTIONS =
-  "Ascendus is an AI agent run by Colorado Startups. It is read-only and answers only from Colorado Startup Leaderboard data." as const;
+  "Ascendus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Startup Leaderboard data." as const;
 
 export interface CorridorInfo {
   readonly id: string;

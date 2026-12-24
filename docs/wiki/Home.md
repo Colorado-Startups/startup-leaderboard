@@ -1,6 +1,6 @@
 # 🚀 Startup Leaderboard Wiki (`Ascendus`)
 
-Ascendus is an AI agent run by Colorado Startups.
+Ascendus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Startup Leaderboard data.
 
 ```mermaid
 flowchart LR
@@ -102,7 +102,7 @@ Cities with 2 or more listed companies across 30 distinct headquarters.
 | --- | --- | --- |
 | Single live host | `coloradostartups.org` (`coloradostartups-site` Worker + `coloradostartups` D1) | Canonical feed published from `dist/startups.json` and `dist/stats.json` |
 | Reference template (`worker/`) | Reusable Cloudflare Worker + D1 template | Not deployed as a second live database |
-| Community config (`leaderboard.config.yaml`) | `startups` topic, `Ascendus` keeper, March intake, April reveal | `90`-day raw purge, `C = 3.0`, `m = 10`, `24`-month decay, `top-public` |
+| Community config (`leaderboard.config.yaml`) | `startups` topic, `Ascendus` Hero Agent, March intake, April reveal | `90`-day raw purge, `C = 3.0`, `m = 10`, `24`-month decay, `top-public` |
 | Dual-spec MCP (`mcp/`) | `https://coloradostartups.org/mcp/ascendus` (`io.github.Colorado-Startups/ascendus`) | `2026-07-28` + `2025-06-18`, offline `mcp/stdio-server.ts` |
 | Automated wiki mirror | `.github/workflows/wiki.yml` | Mirrors `docs/wiki/` on every push to `main` touching `docs/wiki/**` |
 | `#rate-karma` quest hook | `karma-startups` (`karma_startups` in D1) | Verified community members rate in one step at `coloradostartups.org/leaderboard/rate/#rate-karma` |

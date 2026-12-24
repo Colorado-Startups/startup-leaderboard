@@ -86,7 +86,10 @@ test("server/discover and initialize negotiate dual-spec 2026-07-28 + 2025-06-18
   assert.ok(responses[0]?.result?.supportedVersions?.includes("2026-07-28"));
   assert.ok(responses[0]?.result?.supportedVersions?.includes("2025-06-18"));
   assert.equal(responses[0]?.result?.serverInfo?.id, "io.github.Colorado-Startups/ascendus");
-  assert.match(responses[0]?.result?.instructions ?? "", /Ascendus is an AI agent run by Colorado Startups/);
+  assert.match(
+    responses[0]?.result?.instructions ?? "",
+    /Ascendus is a Hero Agent run by Colorado Startups\. It is read-only, powered by AI/,
+  );
 
   assert.equal(responses[1]?.result?.protocolVersion, "2025-06-18");
   assert.equal(responses[2]?.result?.protocolVersion, "2026-07-28");
@@ -133,7 +136,7 @@ test("search_startups returns a bounded company result with AI disclosure", asyn
   ]);
   assert.equal(
     response?.result?.structuredContent?.disclosure,
-    "Ascendus is an AI agent run by Colorado Startups.",
+    "Ascendus is an AI-powered Hero Agent run by Colorado Startups.",
   );
   assert.equal(response?.result?.structuredContent?.count, 1);
   assert.equal(response?.result?.structuredContent?.companies?.length, 1);

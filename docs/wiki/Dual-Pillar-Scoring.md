@@ -19,8 +19,8 @@ flowchart LR
 | --- | --- |
 | Window | Past `1` year verified economic activity (`Revenue + Fundraised Amount + Costs`, `$`) and verified funding total (`$`) |
 | Intake month | March via private Cloudflare D1 intake (`coloradostartups.org/leaderboard/nominate/`); nominations remain open through March 31, 2027 |
-| Reveal month | Early April after maintainer verification of private D1 submissions using a local Wrangler/Cloudflare OAuth script |
-| Raw retention | All raw `proof_submissions` / nomination financials purge `90` days post-publish while preserving banded public ranges |
+| Reveal month | Early April after maintainer verification of private D1 submissions using the local Wrangler/Cloudflare OAuth script ([`review-submissions.mjs`](https://github.com/Colorado-Startups/website/blob/main/scripts/leaderboard/review-submissions.mjs)) |
+| Raw retention | All raw `proof_submissions` / nomination financials purge `90` days post-publish while preserving banded public ranges ([`promote-submissions.md`](https://github.com/Colorado-Startups/website/blob/main/ops/runbooks/promote-submissions.md)) |
 | Git boundary | Zero raw financial sheets, contracts, or unverified dollar totals enter git |
 
 ## ⭐ Pillar 2: Startup Karma (7 Criteria)

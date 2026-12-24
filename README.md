@@ -323,6 +323,7 @@ node --test worker/test/worker.test.ts
 | Destination | Link |
 | --- | --- |
 | Project Board `#22` | [Colorado Startups project 22](https://github.com/orgs/Colorado-Startups/projects/22) |
+| Verification and 90-day purge runbook | [ops/runbooks/promote-submissions.md](https://github.com/Colorado-Startups/website/blob/main/ops/runbooks/promote-submissions.md) (local D1 script [`review-submissions.mjs`](https://github.com/Colorado-Startups/website/blob/main/scripts/leaderboard/review-submissions.mjs); nominations open through March 31, 2027) |
 | Submit a startup | [Open the submit-startup form](https://github.com/Colorado-Startups/startup-leaderboard/issues/new?template=submit-startup.yml) |
 | Update a startup | [Open the update-startup form](https://github.com/Colorado-Startups/startup-leaderboard/issues/new?template=update-startup.yml) |
 | Contribution rules | [CONTRIBUTING.md](CONTRIBUTING.md) |

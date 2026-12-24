@@ -5,7 +5,7 @@ Ascendus is an AI agent run by Colorado Startups.
 ```mermaid
 flowchart LR
   DIR["🏢 115 Verified Companies<br/>(A to Z, First-Party HTTPS)"] --> CFG["⚙️ leaderboard.config.yaml<br/>+ product.lock (Leaderbeard)"]
-  IN["🌱 March Private D1 Intake<br/>Past-Year Economic Activity ($)<br/>+ Turnstile & Email Ratings"] -->|"Paul Verifies"| PUB["🏆 April Public Reveal<br/>Banded Ranges + 24m Decay Bayesian"]
+  IN["🌱 March Private D1 Intake<br/>Past-Year Economic Activity ($)<br/>+ Turnstile & Email Ratings"] -->|"Maintainer Verifies"| PUB["🏆 April Public Reveal<br/>Banded Ranges + 24m Decay Bayesian"]
   PUB --> PURGE["🧹 90-Day Worker Purge<br/>Raw Financials Deleted"]
   PUB --> WEB["🌐 coloradostartups.org/leaderboard/"]
   PUB --> MCP["🤖 Dual-Spec Ascendus /mcp<br/>2026-07-28 + 2025-06-18"]

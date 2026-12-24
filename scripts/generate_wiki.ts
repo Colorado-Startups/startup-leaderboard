@@ -158,6 +158,7 @@ export function renderWikiHome(
     "| Board `#22` | [Startup Leaderboard Project Board](https://github.com/orgs/Colorado-Startups/projects/22) |",
     "| Issue `#6` | [March 2027 verified past-year economic activity intake cycle](https://github.com/Colorado-Startups/startup-leaderboard/issues/6) |",
     "| Issue `#7` | [Publish Bayesian 7-criteria Startup Karma once N >= 5 quorum is met](https://github.com/Colorado-Startups/startup-leaderboard/issues/7) |",
+    "| Verification and 90-day purge runbook | [ops/runbooks/promote-submissions.md](https://github.com/Colorado-Startups/website/blob/main/ops/runbooks/promote-submissions.md) |",
     "| All Issues | [Repository Issues](https://github.com/Colorado-Startups/startup-leaderboard/issues) |",
     "| Live leaderboard | [coloradostartups.org/leaderboard/](https://coloradostartups.org/leaderboard/) |",
     "| Upstream engine | [Leaderbeard Wiki](https://github.com/Colorado-Startups/leaderbeard/wiki) |",

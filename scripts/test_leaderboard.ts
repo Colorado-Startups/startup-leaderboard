@@ -659,6 +659,22 @@ test("test_optional_geo_fields_parse_and_validate", () => {
   assert.ok(validateCompany(offDomain, "geo-sample.yaml").some((f) => f.includes("geo_source must be first-party")));
 });
 
+test("test_optional_entity_kind_validates", () => {
+  const [data, errors] = parseCompanyYaml(companyText("kind-sample", "example.com"), "kind-sample.yaml");
+  assert.deepEqual(errors, []);
+  for (const valid of ["organization", "individual"]) {
+    assert.deepEqual(validateCompany({ ...data, entity_kind: valid }, "kind-sample.yaml"), [], valid);
+  }
+  for (const invalid of ["nonprofit", "Organization", 123, true, null]) {
+    assert.ok(
+      validateCompany({ ...data, entity_kind: invalid }, "kind-sample.yaml").some((f) =>
+        f.includes("entity_kind must be one of"),
+      ),
+      String(invalid),
+    );
+  }
+});
+
 test("test_wiki_files_are_current_and_complete", () => {
   assert.deepEqual(writeOrCheckWiki(ROOT, true), []);
   const lock = loadJson<ProductLock>(path.join(ROOT, "product.lock"));

@@ -164,7 +164,11 @@ export const OPTIONAL_COMPANY_KEYS: ReadonlySet<string> = new Set([
   "lat",
   "lon",
   "geo_source",
+  "entity_kind",
 ]);
+
+export const ENTITY_KINDS: readonly string[] = ["organization", "individual"];
+export const DEFAULT_CLAIM_URL = "https://coloradostartups.org/account/#claims";
 
 export const CORRIDOR_SLUGS: readonly string[] = [
   "photon-mountain",
@@ -559,6 +563,12 @@ export function validateCompany(data: CompanyRecord, filePath: string): string[]
 
   if (typeof data.corridor === "string" && !CORRIDOR_SLUGS.includes(data.corridor)) {
     findings.push(`${filePath}: corridor must be one of: ${CORRIDOR_SLUGS.join(", ")}`);
+  }
+
+  if (Object.hasOwn(data, "entity_kind")) {
+    if (typeof data.entity_kind !== "string" || !ENTITY_KINDS.includes(data.entity_kind)) {
+      findings.push(`${filePath}: entity_kind must be one of: ${ENTITY_KINDS.join(", ")}`);
+    }
   }
 
   const website = typeof data.website === "string" ? data.website : "";
@@ -969,6 +979,7 @@ export function buildPayload(data: DataBundle): LeaderboardPayload {
     const company: CompanyRecord = { ...rawCompany };
     company.edition_groups = [...(groups.get(companyId) ?? [])].sort(compareCodeUnits);
     company.website_host = typeof company.website === "string" ? normalizedHost(company.website) : "";
+    company.claim_url = `${DEFAULT_CLAIM_URL.replace("#claims", "")}?claim=startup&target=${encodeURIComponent(companyId)}#claims`;
     if (Object.hasOwn(data.notes, companyId)) {
       company.note = String(data.notes[companyId]);
     }

@@ -530,9 +530,14 @@ test("test_payload_shape_for_mcp", () => {
     "description",
     "sources",
     "edition_groups",
+    "claim_url",
   ]) {
     assert.ok(Object.hasOwn(first, key), key);
   }
+  assert.equal(
+    first.claim_url,
+    `https://coloradostartups.org/account/?claim=startup&target=${encodeURIComponent(String(first.id))}#claims`,
+  );
   assert.equal(payload.latest_edition_status, "unranked honorees");
   assert.ok(payload.april_verified_edition.includes("will rank companies"));
 });

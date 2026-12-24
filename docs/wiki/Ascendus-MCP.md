@@ -1,6 +1,6 @@
 # 🤖 Ascendus MCP
 
-Ascendus is an AI agent run by Colorado Startups.
+Ascendus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Startup Leaderboard data.
 
 ```mermaid
 flowchart LR

@@ -571,9 +571,9 @@ test("test_server_registry_metadata", () => {
   const server = loadJson<ServerRegistryDoc>(path.join(ROOT, "server.json"));
   assert.equal(server.name, "io.github.Colorado-Startups/ascendus");
   assert.equal(server.title, "Ascendus by Colorado Startups");
-  assert.equal(server.version, "1.0.0");
+  assert.equal(server.version, "1.0.1");
   assert.ok(server.description.length <= 100);
-  assert.ok(server.description.includes("AI agent run by Colorado Startups"));
+  assert.ok(server.description.includes("AI-powered Hero Agent run by Colorado Startups"));
   assert.equal(server.repository.url, "https://github.com/Colorado-Startups/startup-leaderboard");
   assert.equal(server.repository.source, "github");
   assert.equal(server.remotes[0]?.type, "streamable-http");
@@ -596,7 +596,7 @@ test("test_skill_discloses_agent_and_lists_five_tools", () => {
     path.join(ROOT, "plugins", "ascendus", "skills", "ascendus", "SKILL.md"),
     "utf8",
   );
-  assert.ok(skill.includes("Ascendus is an AI agent run by Colorado Startups."));
+  assert.ok(skill.includes("Ascendus is an AI-powered Hero Agent run by Colorado Startups."));
   for (const tool of ["search_startups", "top_growth", "fan_favorites", "startup_profile", "sector_stats"]) {
     assert.ok(skill.includes(tool), tool);
   }
@@ -685,7 +685,7 @@ test("test_wiki_files_are_current_and_complete", () => {
     assert.ok(fs.existsSync(filePath), `missing wiki file: ${name}`);
     const content = fs.readFileSync(filePath, "utf8");
     if (name !== "_Sidebar.md") {
-      assert.ok(content.includes("Ascendus is an AI agent run by Colorado Startups."), name);
+      assert.ok(content.includes("Ascendus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Startup Leaderboard data."), name);
     }
     assert.ok(!/3-year/i.test(content), `stale 3-year wording in ${name}`);
   }

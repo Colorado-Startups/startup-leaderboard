@@ -27,7 +27,7 @@
 - [ ] No em dashes or en dashes
 - [ ] Colorado is spelled out in prose
 - [ ] The 2026 Honorees edition is described as unranked
-- [ ] Ascendus is disclosed as an AI agent run by Colorado Startups wherever it appears
+- [ ] Ascendus is disclosed as an AI-powered Hero Agent run by Colorado Startups wherever it appears
 
 ## 🤖 Agent disclosure
 

@@ -1,6 +1,6 @@
 name: mcp-registry
 
-# Publishes Ascendus to the MCP Registry when server.json changes on main, or by manual dispatch. Ascendus is an AI agent run by Colorado Startups.
+# Publishes Ascendus to the MCP Registry when server.json changes on main, or by manual dispatch. Ascendus is an AI-powered Hero Agent run by Colorado Startups.
 on:
   workflow_dispatch:
   push:

@@ -24,6 +24,9 @@ const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/sit
 const TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
 const MAX_TURNSTILE_TOKEN_LENGTH = 2048;
 const EXTERNAL_FETCH_TIMEOUT_MS = 10_000;
+const RATE_KARMA_ANCHOR = "#rate-karma";
+const KARMA_QUEST_KEY = "karma-startups";
+const MEMBER_QUEST_ID = "karma_startups";
 
 export async function sha256Hex(value: string): Promise<string> {
   const bytes = new TextEncoder().encode(value);
@@ -231,6 +234,9 @@ async function confirmOneClickToken(
     edition: row.edition,
     targetId: row.target_id,
     verifiedAt: nowIso,
+    rateAnchor: RATE_KARMA_ANCHOR,
+    questKey: KARMA_QUEST_KEY,
+    memberQuestId: MEMBER_QUEST_ID,
   });
 }
 
@@ -389,6 +395,9 @@ export async function handleRatingsRequest(
     edition,
     targetId,
     expiresAt,
+    rateAnchor: RATE_KARMA_ANCHOR,
+    questKey: KARMA_QUEST_KEY,
+    memberQuestId: MEMBER_QUEST_ID,
     message:
       mailerUrl.length > 0
         ? "One-click email verification link dispatched; rating counts once confirmed."

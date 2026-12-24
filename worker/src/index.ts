@@ -28,6 +28,10 @@ import { handleProofIntakeRequest, handleRatingsRequest, type FetchLike } from "
 import { BAYESIAN_SHRINKAGE_M, RATING_MIN_PUBLIC } from "./tiers.ts";
 
 const LEADERBOARD_HOME_URL = "https://coloradostartups.org/leaderboard/";
+export const RATE_KARMA_ANCHOR = "#rate-karma";
+export const KARMA_QUEST_KEY = "karma-startups";
+export const MEMBER_QUEST_ID = "karma_startups";
+export const CANONICAL_RATE_URL = "https://coloradostartups.org/leaderboard/rate/#rate-karma";
 
 const CORS_HEADERS: Readonly<Record<string, string>> = {
   "Access-Control-Allow-Origin": "*",
@@ -114,6 +118,11 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.4rem;bo
   <h2>Open Data &amp; API Feeds</h2>
   <p><a class="btn" href="/startups.json">startups.json</a> <a href="/stats.json">stats.json</a> | <a href="/fan-favorites.json">fan-favorites.json</a> | <a href="/mcp/ascendus">/mcp/ascendus discovery</a></p>
 </div>
+<section id="rate-karma" class="card" data-quest-key="${KARMA_QUEST_KEY}" data-member-quest-id="${MEMBER_QUEST_ID}" data-fast-path="verified-member">
+  <h2>Rate World Impact Karma (7 Criteria)</h2>
+  <p>Verified Colorado Startups community members complete the first-rating quest (<code>${KARMA_QUEST_KEY}</code> / <code>${MEMBER_QUEST_ID}</code>) in one step with no extra confirmation email; anonymous raters confirm via Turnstile plus one-click email verification.</p>
+  <p><a class="btn" href="${CANONICAL_RATE_URL}">Rate a Startup</a></p>
+</section>
 <div class="card">
   <h2>Top Sectors</h2>
   <table><thead><tr><th>Sector</th><th>Companies</th></tr></thead><tbody>${sectorRows}</tbody></table>

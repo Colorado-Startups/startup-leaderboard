@@ -149,6 +149,7 @@ export function renderWikiHome(
     "| Community config (`leaderboard.config.yaml`) | `startups` topic, `Ascendus` keeper, March intake, April reveal | `90`-day raw purge, `C = 3.0`, `m = 10`, `24`-month decay, `top-public` |",
     "| Dual-spec MCP (`mcp/`) | `https://coloradostartups.org/mcp/ascendus` (`io.github.Colorado-Startups/ascendus`) | `2026-07-28` + `2025-06-18`, offline `mcp/stdio-server.ts` |",
     "| Automated wiki mirror | `.github/workflows/wiki.yml` | Mirrors `docs/wiki/` on every push to `main` touching `docs/wiki/**` |",
+    "| `#rate-karma` quest hook | `karma-startups` (`karma_startups` in D1) | Verified community members rate in one step at `coloradostartups.org/leaderboard/rate/#rate-karma` |",
     "",
     "## 🎯 Project Board & Trackers",
     "",

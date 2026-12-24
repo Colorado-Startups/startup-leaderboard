@@ -29,7 +29,7 @@ The April verified edition will rank companies by past-year verified economic ac
 | --- | --- | --- | --- | --- |
 | 📈 Revenue Growth | Private submission | Accountant or financial-record verification | Ranked by past-year verified economic activity (`Revenue + Fundraised Amount + Costs`, $) | Activity shown as a range only |
 | 💰 Funding Growth | Private submission | SEC Form D, press release, investor or company attestation | Ranked by past-year verified fundraised amount and total ($) | Verified funding total when public evidence supports it |
-| ⭐ Fan Favorites | Nominate and rate Colorado companies | Turnstile plus 1-click email verification | Community-rated ranking after Bayesian smoothing | Seven criterion scores plus an overall score |
+| Fan Favorites | Nominate and rate Colorado companies | Verified community members fast-path (no extra confirmation email); Turnstile plus 1-click email verification fallback | Community-rated ranking after Bayesian smoothing | Seven criterion scores plus an overall score (`#rate-karma`, `karma-startups` / `karma_startups`) |
 
 ## 🧭 Current edition
 

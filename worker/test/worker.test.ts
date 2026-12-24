@@ -103,6 +103,11 @@ test("worker renders Brand Navy directory overview and serves JSON bundles", asy
   assert.match(html, /Ascendus Leaderboard Engine/);
   assert.match(html, /Software/);
   assert.match(html, /#001970/);
+  assert.equal((html.match(/id="rate-karma"/g) ?? []).length, 1);
+  assert.ok(html.includes('data-quest-key="karma-startups"'));
+  assert.ok(html.includes('data-member-quest-id="karma_startups"'));
+  assert.ok(html.includes('data-fast-path="verified-member"'));
+  assert.ok(html.includes("https://coloradostartups.org/leaderboard/rate/#rate-karma"));
 
   const startupsRes = await app.fetch(new Request("https://ascendus.example.com/startups.json"));
   assert.equal(startupsRes.status, 200);
@@ -231,12 +236,28 @@ test("D1 verified ratings, 24m recency decay, top-public gating, and 90-day Proo
       env,
     );
     assert.equal(submitRes.status, 202);
-    const submitBody = (await submitRes.json()) as { previewVerifyPath: string };
+    const submitBody = (await submitRes.json()) as {
+      previewVerifyPath: string;
+      rateAnchor: string;
+      questKey: string;
+      memberQuestId: string;
+    };
+    assert.equal(submitBody.rateAnchor, "#rate-karma");
+    assert.equal(submitBody.questKey, "karma-startups");
+    assert.equal(submitBody.memberQuestId, "karma_startups");
     const confirmRes = await app.fetch(
       new Request(`https://ascendus.example.com${submitBody.previewVerifyPath}`),
       env,
     );
     assert.equal(confirmRes.status, 200);
+    const confirmBody = (await confirmRes.json()) as {
+      rateAnchor: string;
+      questKey: string;
+      memberQuestId: string;
+    };
+    assert.equal(confirmBody.rateAnchor, "#rate-karma");
+    assert.equal(confirmBody.questKey, "karma-startups");
+    assert.equal(confirmBody.memberQuestId, "karma_startups");
 
     // Replay same one-click token must fail with 409.
     const replayRes = await app.fetch(

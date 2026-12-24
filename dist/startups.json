@@ -3,6 +3,7 @@
   "companies": [
     {
       "address": "2000 Central Ave, Suite 100, Boulder, Colorado 80301",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=acudocx#claims",
       "corridor": "photon-mountain",
       "description": "Provides a white-label platform for translation agencies. Agencies sell and manage certified translations through its client portal.",
       "edition_groups": [
@@ -23,6 +24,7 @@
     },
     {
       "address": "820 AIRPORT RD, DURANGO, Colorado 81303",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=agile-space-industries#claims",
       "corridor": "therma-caldera",
       "description": "Designs, additively manufactures and hot-fire tests rocket engines and thrusters. Its customers work on spacecraft and in-space propulsion.",
       "edition_groups": [
@@ -45,6 +47,7 @@
     },
     {
       "address": "955 10th St., Boulder, Colorado 80302",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=alta-resource-technologies#claims",
       "corridor": "photon-mountain",
       "description": "Develops protein-based separation technology for industrial supply chains. The technology recovers critical minerals and rare earths.",
       "edition_groups": [
@@ -65,6 +68,7 @@
     },
     {
       "address": "1941 Pearl Street, #200, Boulder, Colorado 80302",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=althea#claims",
       "corridor": "photon-mountain",
       "description": "Connects people with state-licensed facilitators and healing centers for legal psilocybin sessions. It works in Colorado and Oregon.",
       "edition_groups": [
@@ -85,6 +89,7 @@
     },
     {
       "address": "1885 33rd St, Boulder, Colorado 80301",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=ambrosia-biosciences#claims",
       "corridor": "photon-mountain",
       "description": "Develops oral small-molecule drugs. Its drugs are for obesity and other metabolic disorders.",
       "edition_groups": [
@@ -105,6 +110,7 @@
     },
     {
       "address": "1035 Pearl St #313, Boulder, Colorado 80302",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=antelope-recovery#claims",
       "corridor": "photon-mountain",
       "description": "Provides virtual programs for teens and their families in Colorado. The programs help with substance use recovery and mental health.",
       "edition_groups": [
@@ -125,6 +131,7 @@
       "website_host": "anteloperecovery.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=atemate#claims",
       "corridor": "genome-basin",
       "description": "Makes a mobile food and wellness journal. Its built-in AI coach helps people spot patterns in meals, sleep and mood.",
       "edition_groups": [
@@ -143,6 +150,7 @@
     },
     {
       "address": "1801 California St, Ste 2400, Denver, Colorado 80202",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=atlas-traffic-technologies#claims",
       "corridor": "photon-mountain",
       "description": "Provides traffic management equipment and software. Both are built for signalized intersections.",
       "edition_groups": [
@@ -162,6 +170,7 @@
       "website_host": "atlastraffic.tech"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=azuca#claims",
       "corridor": "space-peak",
       "description": "Makes cannabis edibles and infusion products. Its work is for brands and wholesale partners.",
       "edition_groups": [
@@ -179,6 +188,7 @@
     },
     {
       "address": "220 Santa Fe Ave, La Junta, Colorado 81050",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=barn-owl-precision-agriculture#claims",
       "corridor": "elsewhere",
       "description": "Builds autonomous nano-tractors that weed and spray. They are made for small and midsize farms and aim to cut costs and chemical use.",
       "edition_groups": [
@@ -200,6 +210,7 @@
     },
     {
       "address": "1880 Industrial Cir., Suite A, Longmont, Colorado 80501",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=biota#claims",
       "corridor": "photon-mountain",
       "description": "Makes rapid PFAS testing tools and sample prep. They are for testing labs and water treatment companies.",
       "edition_groups": [
@@ -221,6 +232,7 @@
       "website_host": "biota-labs.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=bishop-telemark#claims",
       "corridor": "elsewhere",
       "description": "Designs and builds telemark skis, bindings and accessories. Its gear is for free-heel skiers.",
       "edition_groups": [
@@ -238,6 +250,7 @@
     },
     {
       "address": "2 South Cascade Ave, Suite 200, Colorado Springs, Colorado 80903",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=bluestaq#claims",
       "corridor": "space-peak",
       "description": "Builds and runs data infrastructure that moves and shares data. Defense, government and commercial groups use it.",
       "edition_groups": [
@@ -260,6 +273,7 @@
     },
     {
       "address": "11590 Ridgeline Dr, Ste 130, Colorado Springs, Colorado 80921",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=boodlebox#claims",
       "corridor": "space-peak",
       "description": "Provides a shared AI workspace. Students, educators and teams use it to work with multiple AI models together.",
       "edition_groups": [
@@ -281,6 +295,7 @@
     },
     {
       "address": "15455 Gleneagle Drive Suite 210, Colorado Springs, Colorado 80921",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=bright-wave#claims",
       "corridor": "space-peak",
       "description": "Provides neurofeedback brain training and counseling. It serves children and adults, in person and online.",
       "edition_groups": [
@@ -301,6 +316,7 @@
     },
     {
       "address": "1880 S Flatiron Ct, Suite F, Boulder, Colorado 80301",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=chi-3-optics#claims",
       "corridor": "photon-mountain",
       "description": "Builds laser light sources and packaged micro-optics. Its customers work in science and imaging.",
       "edition_groups": [
@@ -322,6 +338,7 @@
     },
     {
       "address": "815 14th St SW, Suite D180, Loveland, Colorado 80537",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=cislunar-industries#claims",
       "corridor": "fusion-canyon",
       "description": "Makes electronics that convert and condition power. They are for spacecraft and other space systems.",
       "edition_groups": [
@@ -344,6 +361,7 @@
     },
     {
       "address": "4815 List Drive, Suite 102, Colorado Springs, Colorado 80919",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=citra#claims",
       "corridor": "space-peak",
       "description": "Makes telescopes, antennas and software. Its tools give government and commercial space operators a shared view of objects in orbit.",
       "edition_groups": [
@@ -364,6 +382,7 @@
     },
     {
       "address": "8149 W Virginia Ave, Lakewood, Colorado 80226",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=collage#claims",
       "corridor": "genome-basin",
       "description": "Provides a digital asset management platform. Growing brands use it to store, organize and share images, video and other content.",
       "edition_groups": [
@@ -386,6 +405,7 @@
     },
     {
       "address": "1007 Pearl Street, Suite 220, Boulder, Colorado 80302",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=credible-data#claims",
       "corridor": "photon-mountain",
       "description": "Makes an analytics engine that stores what business data means. Dashboards, apps and AI agents then give consistent answers.",
       "edition_groups": [
@@ -408,6 +428,7 @@
     },
     {
       "address": "205 Detroit St., Denver, Colorado 80206",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=credo-health#claims",
       "corridor": "genome-basin",
       "description": "Sells software that uses medical record data. It helps physician groups and health plans with value-based care.",
       "edition_groups": [
@@ -428,6 +449,7 @@
     },
     {
       "address": "255 Fillmore Street, #400, Denver, Colorado 80206",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=crusoe#claims",
       "corridor": "genome-basin",
       "description": "Builds and runs AI data centers and GPU cloud capacity. It is for companies that train and serve AI models.",
       "edition_groups": [
@@ -450,6 +472,7 @@
     },
     {
       "address": "4534 Yates Street, Denver, Colorado 80212",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=daffodil#claims",
       "corridor": "photon-mountain",
       "description": "Builds donor-advised fund infrastructure and tools. Advisors, donors and nonprofits use them to manage their charitable giving.",
       "edition_groups": [
@@ -471,6 +494,7 @@
       "website_host": "getdaffodil.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=daita-dynamics#claims",
       "description": "Consults on AI strategy. It also builds custom automation and AI systems for business clients.",
       "edition_groups": [
         "Community Picks"
@@ -488,6 +512,7 @@
     },
     {
       "address": "805 Dewey Ave, Boulder, Colorado 80304",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=dakota#claims",
       "corridor": "photon-mountain",
       "description": "Provides stablecoin custody, payments and operational accounts through APIs. They are for businesses.",
       "edition_groups": [
@@ -507,6 +532,7 @@
       "website_host": "dakota.xyz"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=dapple-security#claims",
       "corridor": "aero-plateau",
       "description": "Builds passwordless login for businesses. It turns a fingerprint into a passkey on demand and stores no biometric data.",
       "edition_groups": [
@@ -524,6 +550,7 @@
       "website_host": "dapplesecurity.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=deduction#claims",
       "description": "Runs a tax preparation firm for individuals. An AI assistant and licensed CPAs prepare and file the returns.",
       "edition_groups": [
         "Startup"
@@ -541,6 +568,7 @@
     },
     {
       "address": "5350 S Valentia Way, Greenwood Village, Colorado 80111",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=demand-ai-group#claims",
       "corridor": "aero-plateau",
       "description": "Provides AI-driven demand generation and marketing services. Its clients sell to other businesses.",
       "edition_groups": [
@@ -561,6 +589,7 @@
       "website_host": "demandai.net"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=deterrence#claims",
       "corridor": "genome-basin",
       "description": "Builds autonomous manufacturing systems. Suppliers in the defense industrial base use them to grow production capacity.",
       "edition_groups": [
@@ -579,6 +608,7 @@
     },
     {
       "address": "1550 Wewatta St, 2nd Floor, Denver, Colorado 80202",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=doowii#claims",
       "corridor": "photon-mountain",
       "description": "Runs a managed data platform for schools and colleges. It unites institutional data with analytics and AI.",
       "edition_groups": [
@@ -600,6 +630,7 @@
     },
     {
       "address": "6400 Lookout Rd #200, Boulder, Colorado 80301",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=electra#claims",
       "corridor": "photon-mountain",
       "description": "Makes high-purity iron from low-grade ores with an electrochemical process. The iron is for steelmakers and battery and magnet makers.",
       "edition_groups": [
@@ -621,6 +652,7 @@
     },
     {
       "address": "1601 Wewatta St STE 250, Denver, Colorado 80202",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=engine#claims",
       "corridor": "photon-mountain",
       "description": "Runs a business travel platform. Companies use it to book hotels, flights and cars, set travel policy and manage spend.",
       "edition_groups": [
@@ -643,6 +675,7 @@
     },
     {
       "address": "5700 Flatiron Parkway, Boulder, Colorado 80301",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=enveda#claims",
       "corridor": "photon-mountain",
       "description": "Finds new medicines in natural compounds with machine learning and mass spectrometry. The goal is to treat inflammatory and immune diseases.",
       "edition_groups": [
@@ -664,6 +697,7 @@
     },
     {
       "address": "1873 South Bellaire Street, Suite 1420, Denver, Colorado 80222",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=exer-labs#claims",
       "corridor": "genome-basin",
       "description": "Makes software that uses a camera to measure how patients move. Clinicians use it to assess and track musculoskeletal conditions.",
       "edition_groups": [
@@ -684,6 +718,7 @@
     },
     {
       "address": "747 Sheridan Blvd, Unit 9A, Denver, Colorado 80214",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=exum-instruments#claims",
       "corridor": "genome-basin",
       "description": "Makes a desktop mass spectrometer for manufacturers and labs. It analyzes what elements make up solid materials.",
       "edition_groups": [
@@ -703,6 +738,7 @@
       "website_host": "exuminstruments.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=fabric#claims",
       "corridor": "photon-mountain",
       "description": "Makes THC-infused and non-alcoholic sparkling hop water. It is for adults in states where it is legal.",
       "edition_groups": [
@@ -719,6 +755,7 @@
       "website_host": "drinkfabric.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=freedom-58-project#claims",
       "corridor": "aero-plateau",
       "description": "Fights human trafficking. It runs an art exhibit and community education. It also trains law enforcement.",
       "edition_groups": [
@@ -737,6 +774,7 @@
       "website_host": "freedom58project.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=full-send#claims",
       "corridor": "photon-mountain",
       "description": "Provides outsourced accounting, tax, fractional CFO, data and automation services. Its clients are growing companies.",
       "edition_groups": [
@@ -754,6 +792,7 @@
     },
     {
       "address": "1630 Welton Suite 600-A, Denver, Colorado 80202",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=fusionauth#claims",
       "corridor": "photon-mountain",
       "description": "Sells an identity and authentication platform. Developers add it to their apps to manage logins, users and access.",
       "edition_groups": [
@@ -773,6 +812,7 @@
       "website_host": "fusionauth.io"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=glade-optics#claims",
       "corridor": "elsewhere",
       "description": "Designs and sells ski goggles, helmets and sunglasses for skiers and snowboarders. It sells mainly direct to consumers online.",
       "edition_groups": [
@@ -791,6 +831,7 @@
     },
     {
       "address": "831 Pearl Street, Boulder, Colorado 80302",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=gloo#claims",
       "corridor": "photon-mountain",
       "description": "Provides a technology platform to help reach and care for people. Churches, faith-based groups and developers use it.",
       "edition_groups": [
@@ -811,6 +852,7 @@
       "website_host": "gloo.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=goodie-bag#claims",
       "corridor": "photon-mountain",
       "description": "Runs an app where local restaurants and shops sell unsold food at a discount. The food comes as mystery bags that shoppers pick up.",
       "edition_groups": [
@@ -828,6 +870,7 @@
       "website_host": "goodiebag.co"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=gravity#claims",
       "corridor": "photon-mountain",
       "description": "Sells an AI analyst product. It connects to data warehouses and BI tools and explains metric changes to business teams.",
       "edition_groups": [
@@ -846,6 +889,7 @@
     },
     {
       "address": "5755 Central Ave, Suite 100, Boulder, Colorado 80301",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=great-sky#claims",
       "corridor": "photon-mountain",
       "description": "Develops hardware for AI computing. It pairs superconducting circuits with optical links to run models.",
       "edition_groups": [
@@ -865,6 +909,7 @@
       "website_host": "greatsky.ai"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=green-steel-environmental#claims",
       "corridor": "photon-mountain",
       "description": "Makes an iron-rich additive from steel byproduct. Wastewater and biogas operators use it to control phosphorus and hydrogen sulfide.",
       "edition_groups": [
@@ -882,6 +927,7 @@
     },
     {
       "address": "1500 Wynkoop Street, Suite 500, Denver, Colorado 80202",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=halfdays#claims",
       "corridor": "photon-mountain",
       "description": "Designs technical ski and snow apparel cut for women. It sells online and through a Denver flagship store.",
       "edition_groups": [
@@ -902,6 +948,7 @@
       "website_host": "halfdays.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=hapware#claims",
       "corridor": "photon-mountain",
       "description": "Makes a wearable that turns facial expressions and gestures into touch feedback. It is for blind, low-vision and neurodiverse users.",
       "edition_groups": [
@@ -920,6 +967,7 @@
       "website_host": "hapware.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=harvest-hosts#claims",
       "corridor": "elsewhere",
       "description": "Runs a paid membership network. RV travelers join to stay overnight at farms, wineries, breweries and attractions.",
       "edition_groups": [
@@ -938,6 +986,7 @@
       "website_host": "harvesthosts.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=hit-ballz-golf-studios#claims",
       "corridor": "elsewhere",
       "description": "Runs an indoor golf simulator studio at a mountain resort. Visitors get club fitting, lessons and rentals.",
       "edition_groups": [
@@ -954,6 +1003,7 @@
       "website_host": "ihitballz.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=intrace#claims",
       "corridor": "elsewhere",
       "description": "Provides a protective intelligence platform that monitors threats online and in the real world. It is for executive protection and corporate security teams.",
       "edition_groups": [
@@ -971,6 +1021,7 @@
       "website_host": "intrace.ai"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=invi-mindhealth#claims",
       "corridor": "genome-basin",
       "description": "Makes a mental health app. It turns wearable and behavioral data into a personal score and alerts trusted peers.",
       "edition_groups": [
@@ -988,6 +1039,7 @@
       "website_host": "invimh.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=kai-health#claims",
       "description": "Sells an AI platform for health care organizations. It helps find and close gaps in clinical care, documentation and revenue.",
       "edition_groups": [
         "Startup"
@@ -1004,6 +1056,7 @@
     },
     {
       "address": "2420 17th St, 3rd Floor, Denver, Colorado 80202",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=kestrel-labs#claims",
       "corridor": "photon-mountain",
       "description": "Builds software that checks building designs in BIM models against code requirements. Architects and engineers use it to catch violations early.",
       "edition_groups": [
@@ -1024,6 +1077,7 @@
       "website_host": "kestrellabs.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=kingpin-equipped#claims",
       "corridor": "photon-mountain",
       "description": "Sells slim low-voltage LED lights. Its lights are for truck beds, trailers, campers and SUVs.",
       "edition_groups": [
@@ -1042,6 +1096,7 @@
     },
     {
       "address": "1900 Grant Street, Suite 1250, Denver, Colorado 80203",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=koloma#claims",
       "corridor": "genome-basin",
       "description": "Explores for geologic hydrogen that forms naturally, a clean fuel source. It uses data-driven methods to find and produce it.",
       "edition_groups": [
@@ -1062,6 +1117,7 @@
       "website_host": "koloma.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=landingsite-ai#claims",
       "corridor": "photon-mountain",
       "description": "Offers an AI website builder. It creates and edits small-business sites from a chat prompt.",
       "edition_groups": [
@@ -1079,6 +1135,7 @@
       "website_host": "landingsite.ai"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=lasa-health#claims",
       "corridor": "photon-mountain",
       "description": "Builds clinical software. Doctors use it to recognize and diagnose chronic pelvic pain faster.",
       "edition_groups": [
@@ -1096,6 +1153,7 @@
       "website_host": "lasahealth.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=leyden-space#claims",
       "corridor": "photon-mountain",
       "description": "Develops a magnetic propulsion engine. Its thrust efficiency is adjustable. It is for spacecraft, from small satellites upward.",
       "edition_groups": [
@@ -1113,6 +1171,7 @@
     },
     {
       "address": "1800 Wazee Street, STE 300, Denver, Colorado 80202",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=lighttable#claims",
       "corridor": "photon-mountain",
       "description": "Checks construction and real estate design documents with software to catch errors before building starts. It is for developers and contractors.",
       "edition_groups": [
@@ -1134,6 +1193,7 @@
     },
     {
       "address": "12555 West 52nd Avenue, Arvada, Colorado 80002-1803",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=lunar-outpost#claims",
       "corridor": "photon-mountain",
       "description": "Builds lunar rovers and robotic systems that carry payloads and crews. It builds them for space agencies and commercial customers.",
       "edition_groups": [
@@ -1156,6 +1216,7 @@
     },
     {
       "address": "2300 E 76th Ave, Suite D400, Denver, Colorado 80229",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=lux-aeterna#claims",
       "corridor": "genome-basin",
       "description": "Develops a reusable satellite that can return to Earth so payloads can be retrieved after orbit.",
       "edition_groups": [
@@ -1176,6 +1237,7 @@
     },
     {
       "address": "7901 Shaffer Pkwy, Littleton, Colorado 80127",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=luxonis#claims",
       "corridor": "genome-basin",
       "description": "Makes AI vision cameras and open-source software. Robots and automated machines use them for depth perception.",
       "edition_groups": [
@@ -1197,6 +1259,7 @@
     },
     {
       "address": "4845 Pearl East Cir, Ste 118, Boulder, Colorado 80301",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=magicschool#claims",
       "corridor": "photon-mountain",
       "description": "Provides AI tools to plan lessons, create materials and support students. Teachers and school leaders use them.",
       "edition_groups": [
@@ -1217,6 +1280,7 @@
     },
     {
       "address": "2555 55th St, Suite 104, Boulder, Colorado 80301",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=mesa-quantum#claims",
       "corridor": "photon-mountain",
       "description": "Develops chip-scale quantum sensors and atomic clocks. Industry uses them for timing and navigation without relying on GPS.",
       "edition_groups": [
@@ -1237,6 +1301,7 @@
     },
     {
       "address": "12430 W. Cedar Dr., Lakewood, Colorado 80228",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=metron-machining#claims",
       "corridor": "photon-mountain",
       "description": "Runs a five-axis precision machine shop. Its tight-tolerance parts go to aerospace and defense customers. The work runs from prototype to production.",
       "edition_groups": [
@@ -1258,6 +1323,7 @@
     },
     {
       "address": "8461 Turnpike Drive, Suite 110, Westminster, Colorado 80031",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=micro-healing-center#claims",
       "corridor": "photon-mountain",
       "description": "Runs a licensed Colorado healing center. Its therapy uses psilocybin and ketamine. It works with trained facilitators.",
       "edition_groups": [
@@ -1279,6 +1345,7 @@
     },
     {
       "address": "5340 S. Quebec St., Suite 230S, Greenwood Village, Colorado 80111",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=mind-spa#claims",
       "corridor": "aero-plateau",
       "description": "Runs a mental health clinic with a focus on veterans and first responders. It offers magnetic stimulation, ketamine infusion, hyperbaric oxygen and psychotherapy.",
       "edition_groups": [
@@ -1298,6 +1365,7 @@
       "website_host": "mindspadenver.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=nim#claims",
       "description": "Makes a consumer app. The app turns text and images into edited AI-generated videos.",
       "edition_groups": [
         "Startup"
@@ -1315,6 +1383,7 @@
     },
     {
       "address": "1200 17th St, 10th Floor, Denver, Colorado 80202",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=northslope#claims",
       "corridor": "photon-mountain",
       "description": "Builds AI apps on Palantir software. Large enterprise and government customers use them.",
       "edition_groups": [
@@ -1335,6 +1404,7 @@
     },
     {
       "address": "1519 Pine Street, Unit 1, Boulder, Colorado 80302",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=odyssey-energy-solutions#claims",
       "corridor": "photon-mountain",
       "description": "Provides software to fund, buy equipment for and run distributed solar projects. It serves financiers and solar companies in emerging markets.",
       "edition_groups": [
@@ -1355,6 +1425,7 @@
       "website_host": "odysseyenergysolutions.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=origami-motion#claims",
       "corridor": "fusion-canyon",
       "description": "Develops a smart dresser for households. The dresser folds and stores clean laundry on its own.",
       "edition_groups": [
@@ -1372,6 +1443,7 @@
     },
     {
       "address": "3000 Airport Drive, Erie, Colorado 80516",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=pattern-labs#claims",
       "corridor": "photon-mountain",
       "description": "Builds fleet software and robots that automate ground operations at airports. Baggage and cargo movement is one example.",
       "edition_groups": [
@@ -1391,6 +1463,7 @@
       "website_host": "patternlabs.ai"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=peak-state-coffee#claims",
       "corridor": "photon-mountain",
       "description": "Sells whole bean and ready-to-drink coffee infused with functional mushroom extracts. Health-minded coffee drinkers buy it.",
       "edition_groups": [
@@ -1408,6 +1481,7 @@
       "website_host": "peakstatecoffee.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=phoenix-haus#claims",
       "corridor": "helios-mesa",
       "description": "Builds energy-efficient custom homes and accessory dwellings from parts made off site. They are for homeowners and builders in the West.",
       "edition_groups": [
@@ -1426,6 +1500,7 @@
     },
     {
       "address": "1822 Sunset Place, Longmont, Colorado 80501",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=prometheus-materials#claims",
       "corridor": "photon-mountain",
       "description": "Grows microalgae to make a cement replacement. Concrete producers blend it into their mix.",
       "edition_groups": [
@@ -1446,6 +1521,7 @@
     },
     {
       "address": "1800 Gaylord Street, Denver, Colorado 80206",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=proof#claims",
       "corridor": "genome-basin",
       "description": "Provides software for law firms to order and track service of legal documents. The software works through a network of process servers.",
       "edition_groups": [
@@ -1468,6 +1544,7 @@
     },
     {
       "address": "303 S Technology Court, Broomfield, Colorado 80021",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=quantinuum#claims",
       "corridor": "photon-mountain",
       "description": "Builds trapped-ion quantum computers and the software to program them. Research and commercial customers use them.",
       "edition_groups": [
@@ -1488,6 +1565,7 @@
       "website_host": "quantinuum.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=quantipath#claims",
       "description": "Makes genetic tests that identify and measure Salmonella strains. Food producers use them to track safety in their plants.",
       "edition_groups": [
         "Startup"
@@ -1504,6 +1582,7 @@
       "website_host": "quantipath.bio"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=ridley#claims",
       "corridor": "photon-mountain",
       "description": "Runs a software platform that lets homeowners sell their homes. It uses a flat-fee agent model instead of traditional listing commissions.",
       "edition_groups": [
@@ -1521,6 +1600,7 @@
       "website_host": "getridley.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=safe-space-colorado#claims",
       "corridor": "elsewhere",
       "description": "Hosts retreats, sound events and integration sessions in Crested Butte.",
       "edition_groups": [
@@ -1539,6 +1619,7 @@
     },
     {
       "address": "1012 Hawthorn Ave, Boulder, Colorado 80304",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=schematic#claims",
       "corridor": "photon-mountain",
       "description": "Sells billing software that handles metering, pricing and feature access. It is for software companies and their product teams.",
       "edition_groups": [
@@ -1560,6 +1641,7 @@
       "website_host": "schematichq.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=scotch#claims",
       "description": "Sells point-of-sale, payments and inventory software. It is built just for liquor stores.",
       "edition_groups": [
         "Overall"
@@ -1577,6 +1659,7 @@
     },
     {
       "address": "1990 57th Court, Unit A, Boulder, Colorado 80301",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=shinesty#claims",
       "corridor": "photon-mountain",
       "description": "Sells novelty underwear, apparel and accessories. Shoppers buy direct, online and in a few stores.",
       "edition_groups": [
@@ -1597,6 +1680,7 @@
     },
     {
       "address": "885 Arapahoe Ave, Suite 30 Boulder, Colorado 80302",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=sholder#claims",
       "corridor": "photon-mountain",
       "description": "Offers a private app and trained human supporters. They are for people who want to work through personal and emotional concerns.",
       "edition_groups": [
@@ -1617,6 +1701,7 @@
     },
     {
       "address": "2000 Taylor Ave, Louisville, Colorado 80027",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=sierra-space#claims",
       "corridor": "photon-mountain",
       "description": "Designs and builds satellites, spacecraft, reusable spaceplanes and propulsion systems. They are for national security, civil and commercial customers.",
       "edition_groups": [
@@ -1637,6 +1722,7 @@
     },
     {
       "address": "7133 Xavier Way, Westminster, Colorado 80030",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=sigdig#claims",
       "corridor": "photon-mountain",
       "description": "Runs a growth agency for small businesses. It builds websites, search visibility and data tracking systems.",
       "edition_groups": [
@@ -1657,6 +1743,7 @@
     },
     {
       "address": "109 Cottonwood Ave, Buena Vista, Colorado 81211",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=sky-view-tents#claims",
       "corridor": "elsewhere",
       "description": "Makes camping tents with a clear roof for stargazing.",
       "edition_groups": [
@@ -1677,6 +1764,7 @@
     },
     {
       "address": "7292 Greenridge Rd, Suite 108, Windsor, Colorado 80550",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=slingshot-aerospace#claims",
       "corridor": "fusion-canyon",
       "description": "Sells software and training tools for space domain awareness. Government and commercial satellite operators buy them.",
       "edition_groups": [
@@ -1699,6 +1787,7 @@
     },
     {
       "address": "3301 Lawrence St Suite #1, Denver, Colorado 80205",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=spekit#claims",
       "corridor": "genome-basin",
       "description": "Sells software for sales and revenue teams. The software puts training, answers and guidance inside the tools those teams already use.",
       "edition_groups": [
@@ -1721,6 +1810,7 @@
     },
     {
       "address": "1700 Broadway, Suite 1750, Denver, Colorado 80290",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=stack-infrastructure#claims",
       "corridor": "genome-basin",
       "description": "Builds and runs data centers. Cloud, technology and AI customers use them.",
       "edition_groups": [
@@ -1742,6 +1832,7 @@
     },
     {
       "address": "1615 Platte Street, 2nd Floor, Denver, Colorado 80202",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=stackhawk#claims",
       "corridor": "photon-mountain",
       "description": "Sells application security testing. Developers run it in their build pipelines to find and fix bugs.",
       "edition_groups": [
@@ -1763,6 +1854,7 @@
     },
     {
       "address": "5610 Ward Rd, STE 300, Arvada, Colorado 80002",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=sublynk#claims",
       "corridor": "photon-mountain",
       "description": "Provides a networking and onboarding platform. Trade professionals and contractors use it to connect and manage compliance.",
       "edition_groups": [
@@ -1784,6 +1876,7 @@
     },
     {
       "address": "1300 Walnut St., Suite 101, Boulder, Colorado 80302",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=sunblink#claims",
       "corridor": "photon-mountain",
       "description": "Makes and publishes video games for players on consoles and PC. Its games include a cozy life-sim adventure.",
       "edition_groups": [
@@ -1806,6 +1899,7 @@
     },
     {
       "address": "1434 Spruce Street, Suite 100, Boulder, Colorado 80302",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=sunday#claims",
       "corridor": "photon-mountain",
       "description": "Sells subscription lawn and garden care plans. Homeowners receive seasonal treatments matched to their soil.",
       "edition_groups": [
@@ -1825,6 +1919,7 @@
       "website_host": "getsunday.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=sunforged-solutions#claims",
       "description": "Sells solar thermal heating systems for food, water, air and living spaces. They are for off-grid users.",
       "edition_groups": [
         "Community Picks"
@@ -1841,6 +1936,7 @@
     },
     {
       "address": "225 Main St Suite G2, Edwards, Colorado 81632",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=sunsational-wellness#claims",
       "corridor": "elsewhere",
       "description": "Offers massage, skin care, body sculpting and hair services. The recovery and wellness studio is in the Vail Valley.",
       "edition_groups": [
@@ -1860,6 +1956,7 @@
       "website_host": "sunsationalwellness.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=termscout#claims",
       "corridor": "aero-plateau",
       "description": "Analyzes, benchmarks and certifies contracts as data. Software buyers and sellers use it to speed up deal reviews.",
       "edition_groups": [
@@ -1877,6 +1974,7 @@
     },
     {
       "address": "7750 N Union Blvd suite 204, Colorado Springs, Colorado 80920",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=the-ckd-dietitian#claims",
       "corridor": "space-peak",
       "description": "Offers kidney-focused nutrition counseling, courses and guides. They are for people managing chronic kidney disease.",
       "edition_groups": [
@@ -1896,6 +1994,7 @@
       "website_host": "theckddietitian.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=the-mindful-toolbox#claims",
       "corridor": "elsewhere",
       "description": "Teaches mindfulness and breathing skills to children. Its programs are school classes, camps and kids yoga parties.",
       "edition_groups": [
@@ -1914,6 +2013,7 @@
     },
     {
       "address": "18860 Clarke Rd Unit 111, Parker, Colorado 80134",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=the-third-place-for-kids#claims",
       "corridor": "aero-plateau",
       "description": "Runs a sensory-friendly community center. It is for families with neurodivergent and disabled children.",
       "edition_groups": [
@@ -1933,6 +2033,7 @@
       "website_host": "thethirdplaceforkids.org"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=tilt#claims",
       "description": "Provides leave management software. HR teams use it to run employee leave and accommodations.",
       "edition_groups": [
         "Overall"
@@ -1950,6 +2051,7 @@
     },
     {
       "address": "5311 Western Ave, Suite 100, Boulder, Colorado 80301",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=travertine-technologies#claims",
       "corridor": "photon-mountain",
       "description": "Develops electrochemical processes for phosphate ore. Its processes turn the ore into purified phosphoric acid and cement materials, not landfilled waste.",
       "edition_groups": [
@@ -1972,6 +2074,7 @@
     },
     {
       "address": "12250 E. Arapahoe Rd., Suite B, Centennial, Colorado 80112",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=true-anomaly#claims",
       "corridor": "aero-plateau",
       "description": "Builds spacecraft and autonomy software. Defense customers use them to run and inspect assets in orbit.",
       "edition_groups": [
@@ -1991,6 +2094,7 @@
       "website_host": "trueanomaly.space"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=two-boxes#claims",
       "description": "Provides returns processing software and services. Brands and logistics providers use them to handle returned goods.",
       "edition_groups": [
         "Startup"
@@ -2008,6 +2112,7 @@
     },
     {
       "address": "1855 S. 57th Court, Suite 110, Boulder, Colorado 80301",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=tynt-technologies#claims",
       "corridor": "photon-mountain",
       "description": "Makes thin switchable tinting films that darken on demand. They are for smart eyewear and building glass.",
       "edition_groups": [
@@ -2029,6 +2134,7 @@
       "website_host": "tynt.io"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=ungloo#claims",
       "corridor": "photon-mountain",
       "description": "Designs and sells lightweight meditation seats and benches. Each one supports the hips and back.",
       "edition_groups": [
@@ -2046,6 +2152,7 @@
       "website_host": "ungloo.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=upstream-ai#claims",
       "corridor": "helios-mesa",
       "description": "Provides a compliance calendar and AI assistant. Small water and wastewater utilities use them to manage permits, reports and lab samples.",
       "edition_groups": [
@@ -2063,6 +2170,7 @@
     },
     {
       "address": "1755 Telstar Drive, Suite 501, Colorado Springs, Colorado 80920",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=venu-holding#claims",
       "corridor": "space-peak",
       "description": "Owns and runs music venues, amphitheaters, restaurants and bars. They are for live entertainment audiences.",
       "edition_groups": [
@@ -2083,6 +2191,7 @@
       "website_host": "venu.live"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=vibecare#claims",
       "description": "Delivers virtual collaborative behavioral health care. Primary care practices use it. Health coaches and psychiatrists provide the care.",
       "edition_groups": [
         "Community Picks"
@@ -2099,6 +2208,7 @@
     },
     {
       "address": "169 Pagosa Street, PAGOSA SPRINGS, Colorado 81147",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=voormi#claims",
       "corridor": "therma-caldera",
       "description": "Makes performance apparel and sensor-equipped clothing. It sells them online and through its own stores.",
       "edition_groups": [
@@ -2119,6 +2229,7 @@
     },
     {
       "address": "1225 17th Street Suite 110, Denver, Colorado 80202",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=voyager-technologies#claims",
       "corridor": "photon-mountain",
       "description": "Provides space systems and defense technology. It also develops space stations. Government and commercial customers use its work.",
       "edition_groups": [
@@ -2140,6 +2251,7 @@
       "website_host": "voyagertechnologies.com"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=wyecliff#claims",
       "description": "Advises businesses on AI strategy and builds custom AI tools for them. It also trains their staff to use the tools.",
       "edition_groups": [
         "Community Picks"
@@ -2157,6 +2269,7 @@
     },
     {
       "address": "10325 East 47th Ave., Denver, Colorado 80238",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=xcimer-energy#claims",
       "corridor": "genome-basin",
       "description": "Develops laser-driven inertial fusion to make clean power. It also develops lasers for defense uses.",
       "edition_groups": [
@@ -2178,6 +2291,7 @@
       "website_host": "xcimer.energy"
     },
     {
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=yeshid#claims",
       "description": "Makes identity and access management software. IT teams use it to automate access requests and approvals for staff.",
       "edition_groups": [
         "Startup"
@@ -2195,6 +2309,7 @@
     },
     {
       "address": "1700 Washington Ave, Golden, Colorado 80401",
+      "claim_url": "https://coloradostartups.org/account/?claim=startup&target=zerotwelve#claims",
       "corridor": "photon-mountain",
       "description": "Makes a biochar-based cement replacement. Concrete producers use it to cut emissions and store carbon in concrete.",
       "edition_groups": [

@@ -295,8 +295,15 @@ This directory combines a Caruso-inspired focus on local company leadership with
 | `mcp/stdio-server.ts` | Optional offline dual-spec stdio MCP runner |
 | `product.lock` | Pinned upstream `Colorado-Startups/leaderbeard` commit |
 | `leaderboard.config.yaml` | Leaderbeard community configuration (`startups`, `Ascendus`) |
-| `worker/` | `$0` Cloudflare Worker + D1 (`0001_init.sql`) + dual-spec `/mcp` |
+| `worker/` | Reusable Cloudflare Worker + D1 (`0001_init.sql`) + dual-spec `/mcp` reference template (not a second live Colorado Startups database; `coloradostartups.org` is the single live host syncing from `dist/startups.json`) |
 | `plugins/ascendus/` | Ascendus plugin package |
+
+### Live host vs. reference template
+
+| Role | Host and resources | Data source |
+| --- | --- | --- |
+| Single live host | `https://coloradostartups.org` (`Colorado-Startups/website`, Worker `coloradostartups-site` + D1 `coloradostartups`) | Syncs canonical 115-company feed from `https://colorado-startups.github.io/startup-leaderboard/startups.json` |
+| Reusable reference template | `worker/wrangler.jsonc` (placeholder zero-UUID `database_id`, local tests and community forks only) | Local `dist/startups.json` and `dist/stats.json`; forks replace `name`, `database_name`, `database_id`, and `SITE_URL` |
 
 ## ✅ Verify locally
 

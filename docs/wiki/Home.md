@@ -49,8 +49,8 @@ flowchart LR
 | `genome-basin` | 15 |
 | `aero-plateau` | 7 |
 | `therma-caldera` | 2 |
-| `helios-mesa` | 1 |
-| `elsewhere` | 11 |
+| `helios-mesa` | 2 |
+| `elsewhere` | 10 |
 | `unassigned` | 12 |
 
 ## 🏭 Sectors

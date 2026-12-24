@@ -53,7 +53,7 @@ flowchart LR
 | `dist/` | Deterministic output from `scripts/validate_and_build.ts` |
 | `product.lock` | Pinned upstream `Colorado-Startups/leaderbeard` commit SHA |
 | `leaderboard.config.yaml` | Leaderbeard community config (`startups`, `Ascendus`, March->April `$` proof + 7-criteria Karma) |
-| `worker/` | Cloudflare D1 schema (`0001_init.sql`), `wrangler.jsonc`, rating/proof intake, and dual-spec `/mcp` |
+| `worker/` | Reusable reference template (`wrangler.jsonc`, D1 schema `0001_init.sql`, rating/proof intake, dual-spec `/mcp`) for local tests and forks; not a second live Colorado Startups database (`coloradostartups.org` is the single live host) |
 
 ## Safety boundaries
 

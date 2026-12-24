@@ -1,3 +1,16 @@
+// Reusable reference template for community forks and local Worker/D1 tests
+// (`node --test worker/test/worker.test.ts`), not a second live database for
+// Colorado Startups.
+//
+// Single live host: https://coloradostartups.org (Colorado-Startups/website,
+// Worker `coloradostartups-site` + D1 database `coloradostartups`), which syncs
+// the canonical 115-company dataset from
+// https://colorado-startups.github.io/startup-leaderboard/startups.json.
+//
+// The zero UUID `database_id` below is an intentional placeholder so no
+// duplicate Colorado Startups database is deployed. Community forks reusing
+// this template should replace `name`, `database_name`, `database_id`, and
+// `SITE_URL` with their own Cloudflare resources.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ascendus",

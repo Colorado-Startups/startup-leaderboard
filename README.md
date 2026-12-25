@@ -29,7 +29,7 @@ The April verified edition will rank companies by past-year verified economic ac
 | --- | --- | --- | --- | --- |
 | 📈 Revenue Growth | Private submission | Accountant or financial-record verification | Ranked by past-year verified economic activity (`Revenue + Fundraised Amount + Costs`, $) | Activity shown as a range only |
 | 💰 Funding Growth | Private submission | SEC Form D, press release, investor or company attestation | Ranked by past-year verified fundraised amount and total ($) | Verified funding total when public evidence supports it |
-| Fan Favorites | Nominate and rate Colorado companies | Verified community members fast-path (no extra confirmation email); Turnstile plus 1-click email verification fallback | Community-rated ranking after Bayesian smoothing | Seven criterion scores plus an overall score (`#rate-karma`, `karma-startups` / `karma_startups`) |
+| Fan Favorites | Nominate and rate Colorado companies | Verified Colorado Startups account required (one active rating per startup per account, updatable anytime) plus Cloudflare Turnstile | Community-rated ranking after Bayesian smoothing | Seven criterion scores plus an overall score (`#rate-karma`, `karma-startups` / `karma_startups`) |
 
 ## 🧭 Current edition
 
@@ -295,7 +295,7 @@ This directory combines a Caruso-inspired focus on local company leadership with
 | `mcp/stdio-server.ts` | Optional offline dual-spec stdio MCP runner |
 | `product.lock` | Pinned upstream `Colorado-Startups/leaderbeard` commit |
 | `leaderboard.config.yaml` | Leaderbeard community configuration (`startups`, `Ascendus`) |
-| `worker/` | Reusable Cloudflare Worker + D1 (`0001_init.sql`) + dual-spec `/mcp` reference template (not a second live Colorado Startups database; `coloradostartups.org` is the single live host syncing from `dist/startups.json`) |
+| `worker/` | Reusable Cloudflare Worker + D1 (D1 migrations `0001` to `0003`) + dual-spec `/mcp` reference template (not a second live Colorado Startups database; `coloradostartups.org` is the single live host syncing from `dist/startups.json`) |
 | `plugins/ascendus/` | Ascendus plugin package |
 
 ### Live host vs. reference template

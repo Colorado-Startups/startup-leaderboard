@@ -77,6 +77,7 @@ export interface RubricTrack {
   rating?: {
     scale_min?: number;
     scale_max?: number;
+    verification?: string[];
     minimum_verified_ratings?: number;
     recency_decay_half_life_months?: number;
     visibility_default?: string;
@@ -821,6 +822,16 @@ export function validateRubric(doc: RubricDoc): string[] {
   }
   if (rating.scale_min !== 1 || rating.scale_max !== 5) {
     findings.push("rubric/tracks.json: ratings must use a 1 to 5 scale");
+  }
+  if (
+    !Array.isArray(rating.verification) ||
+    rating.verification.length !== 2 ||
+    rating.verification[0] !== "Verified Colorado Startups account" ||
+    rating.verification[1] !== "Cloudflare Turnstile"
+  ) {
+    findings.push(
+      'rubric/tracks.json: rating.verification must be ["Verified Colorado Startups account", "Cloudflare Turnstile"]',
+    );
   }
   const tiers = rating.tiers;
   if (!Array.isArray(tiers) || tiers.length !== 5) {

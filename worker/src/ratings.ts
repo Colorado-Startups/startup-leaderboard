@@ -1,4 +1,5 @@
-// Turnstile-guarded Community Karma rating intake, one-click email token verification, and March/April Proof vault intake.
+// Account-required Community Karma rating intake (immutable sub-keyed, one updatable rating per startup per account across editions),
+// Turnstile guard, GET /api/ratings/mine lookup, and March/April Proof vault intake.
 
 import type { StartupsBundle } from "../../mcp/core.ts";
 import {
@@ -6,7 +7,6 @@ import {
   recomputeCompanyAggregates,
   resolveEdition,
   resolveVisibilityMode,
-  type D1Database,
   type WorkerEnv,
 } from "./db.ts";
 import {
@@ -21,12 +21,19 @@ import {
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
-const TOKEN_TTL_MS = 24 * 60 * 60 * 1000;
 const MAX_TURNSTILE_TOKEN_LENGTH = 2048;
 const EXTERNAL_FETCH_TIMEOUT_MS = 10_000;
 const RATE_KARMA_ANCHOR = "#rate-karma";
 const KARMA_QUEST_KEY = "karma-startups";
 const MEMBER_QUEST_ID = "karma_startups";
+
+export const PRIVATE_API_HEADERS: Readonly<Record<string, string>> = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Frame-Options": "DENY",
+  "Cache-Control": "private, no-store",
+  Vary: "X-CS-Verified-Session, Origin",
+};
 
 export async function sha256Hex(value: string): Promise<string> {
   const bytes = new TextEncoder().encode(value);
@@ -58,12 +65,108 @@ export async function constantTimeStringEqual(a: string, b: string): Promise<boo
   return diff === 0;
 }
 
-function generateOpaqueToken(): string {
-  const bytes = new Uint8Array(24);
-  crypto.getRandomValues(bytes);
-  return Array.from(bytes)
+function decodeBase64Url(input: string): string | null {
+  if (!/^[A-Za-z0-9_-]+$/.test(input)) return null;
+  const normalized = input.replace(/-/g, "+").replace(/_/g, "/");
+  const padLen = (4 - (normalized.length % 4)) % 4;
+  try {
+    return atob(normalized + "=".repeat(padLen));
+  } catch {
+    return null;
+  }
+}
+
+async function hmacSha256Hex(secret: string, message: string): Promise<string> {
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, encoder.encode(message));
+  return Array.from(new Uint8Array(sig))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
+}
+
+function isValidEmailSyntax(raw: unknown): raw is string {
+  if (typeof raw !== "string") return false;
+  const trimmed = raw.trim();
+  if (trimmed.length < 5 || trimmed.length > 254 || /\s/.test(trimmed)) return false;
+  const atIndex = trimmed.indexOf("@");
+  if (atIndex <= 0 || atIndex !== trimmed.lastIndexOf("@")) return false;
+  const domain = trimmed.slice(atIndex + 1);
+  return domain.includes(".") && !domain.startsWith(".") && !domain.endsWith(".");
+}
+
+function isValidSubjectKey(raw: unknown): raw is string {
+  if (typeof raw !== "string") return false;
+  const trimmed = raw.trim();
+  return trimmed.length > 0 && trimmed.length <= 128 && !/[\s\u0000-\u001f\u007f]/.test(trimmed);
+}
+
+export interface VerifiedSessionPayload {
+  readonly sub: string;
+  readonly email?: string;
+  readonly emailVerified: true;
+  readonly exp: number;
+}
+
+export async function verifySessionToken(
+  token: string,
+  secret: string | undefined,
+  nowIso: string,
+): Promise<VerifiedSessionPayload | null> {
+  const cleanSecret = secret?.trim() ?? "";
+  if (cleanSecret.length === 0) return null;
+  const parts = token.trim().split(".");
+  if (parts.length !== 2) return null;
+  const [payloadB64, signatureHex] = parts;
+  if (!payloadB64 || !signatureHex || !/^[a-f0-9]{64}$/i.test(signatureHex)) return null;
+
+  const expectedHex = await hmacSha256Hex(cleanSecret, payloadB64);
+  if (!(await constantTimeStringEqual(expectedHex, signatureHex.toLowerCase()))) return null;
+
+  const rawJson = decodeBase64Url(payloadB64);
+  if (!rawJson) return null;
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(rawJson);
+  } catch {
+    return null;
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+
+  const rec = parsed as Record<string, unknown>;
+  if (rec["emailVerified"] !== true) return null;
+  const exp = rec["exp"];
+  const nowSec = Date.parse(nowIso) / 1000;
+  if (typeof exp !== "number" || !Number.isFinite(exp) || !Number.isFinite(nowSec) || exp <= nowSec) {
+    return null;
+  }
+
+  if (!isValidSubjectKey(rec["sub"])) return null;
+  const sub = rec["sub"].trim();
+
+  let normalizedEmail: string | undefined;
+  if (rec["email"] !== undefined) {
+    if (!isValidEmailSyntax(rec["email"])) return null;
+    normalizedEmail = rec["email"].trim().toLowerCase();
+  }
+
+  return {
+    sub,
+    ...(normalizedEmail ? { email: normalizedEmail } : {}),
+    emailVerified: true,
+    exp,
+  };
+}
+
+export async function computeAccountRaterHash(sub: string): Promise<string> {
+  return sha256Hex(`ascendus:rater:sub:${sub}`);
 }
 
 export interface TurnstileResult {
@@ -126,16 +229,6 @@ export async function verifyTurnstileToken(
   }
 }
 
-function isValidEmailSyntax(raw: unknown): raw is string {
-  if (typeof raw !== "string") return false;
-  const trimmed = raw.trim();
-  if (trimmed.length < 5 || trimmed.length > 254 || /\s/.test(trimmed)) return false;
-  const atIndex = trimmed.indexOf("@");
-  if (atIndex <= 0 || atIndex !== trimmed.lastIndexOf("@")) return false;
-  const domain = trimmed.slice(atIndex + 1);
-  return domain.includes(".") && !domain.startsWith(".") && !domain.endsWith(".");
-}
-
 function normalizeCriteriaInput(raw: unknown): Record<string, number> | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const input = raw as Record<string, unknown>;
@@ -150,94 +243,120 @@ function normalizeCriteriaInput(raw: unknown): Record<string, number> | null {
   return out;
 }
 
-interface PendingTokenRow {
-  readonly id: string;
-  readonly token_hash: string;
-  readonly edition: string;
+interface ExistingRatingRow {
   readonly target_id: string;
-  readonly rater_hash: string;
-  readonly criteria_json: string;
+  readonly edition: string;
   readonly weighted_score: number;
+  readonly criteria_json: string;
   readonly note: string | null;
-  readonly expires_at: string;
-  readonly used_at: string | null;
+  readonly created_at: string;
+  readonly updated_at: string;
 }
 
-async function confirmOneClickToken(
-  rawToken: string,
-  db: D1Database,
-  bundle: StartupsBundle,
-  env: WorkerEnv,
-  nowIso: string,
-): Promise<Response> {
-  const cleanToken = rawToken.trim();
-  if (cleanToken.length < 16 || cleanToken.length > 512) {
-    return Response.json({ ok: false, error: "Invalid verification token." }, { status: 400 });
+function formatMyRatingRow(row: ExistingRatingRow): Record<string, unknown> {
+  let criteria: Record<string, number> = {};
+  try {
+    const parsed: unknown = JSON.parse(row.criteria_json);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      for (const criterion of STARTUP_CRITERIA) {
+        const val = (parsed as Record<string, unknown>)[criterion.id];
+        if (typeof val === "number" && Number.isFinite(val) && val >= 1 && val <= 5) {
+          criteria[criterion.id] = val;
+        }
+      }
+    }
+  } catch {
+    criteria = {};
   }
 
-  const tokenHash = await sha256Hex(cleanToken);
-  const row = await db
-    .prepare(
-      `SELECT id, token_hash, edition, target_id, rater_hash, criteria_json, weighted_score, note, expires_at, used_at
-       FROM rating_tokens WHERE token_hash = ?`,
-    )
-    .bind(tokenHash)
-    .first<PendingTokenRow>();
-
-  if (!row || !(await constantTimeStringEqual(row.token_hash, tokenHash))) {
-    return Response.json({ ok: false, error: "Verification token was not found." }, { status: 404 });
-  }
-  if (row.used_at !== null) {
-    return Response.json({ ok: false, error: "Verification token has already been used." }, { status: 409 });
-  }
-
-  const expiresMs = Date.parse(row.expires_at);
-  const nowMs = Date.parse(nowIso);
-  if (!Number.isFinite(expiresMs) || !Number.isFinite(nowMs) || expiresMs <= nowMs) {
-    return Response.json({ ok: false, error: "Verification token has expired." }, { status: 410 });
-  }
-
-  const ratingId = crypto.randomUUID();
-  const batchResults = await db.batch([
-    db
-      .prepare(
-        `INSERT INTO verified_ratings (id, created_at, updated_at, edition, target_id, rater_hash, criteria_json, weighted_score, note, rubric_version)
-         SELECT ?, ?, ?, edition, target_id, rater_hash, criteria_json, weighted_score, note, rubric_version
-         FROM rating_tokens
-         WHERE id = ? AND used_at IS NULL
-         ON CONFLICT(edition, target_id, rater_hash) DO UPDATE SET
-           updated_at = excluded.updated_at,
-           criteria_json = excluded.criteria_json,
-           weighted_score = excluded.weighted_score,
-           note = excluded.note,
-           rubric_version = excluded.rubric_version`,
-      )
-      .bind(ratingId, nowIso, nowIso, row.id),
-    db
-      .prepare("UPDATE rating_tokens SET used_at = ? WHERE id = ? AND used_at IS NULL")
-      .bind(nowIso, row.id),
-  ]);
-
-  if ((batchResults[1]?.meta?.changes ?? 0) === 0) {
-    return Response.json({ ok: false, error: "Verification token has already been used." }, { status: 409 });
-  }
-
-  await recomputeCompanyAggregates(db, bundle, {
-    edition: row.edition,
-    visibilityMode: resolveVisibilityMode(env),
-    nowIso,
-  });
-
-  return Response.json({
-    ok: true,
-    status: "verified",
-    edition: row.edition,
+  return {
     targetId: row.target_id,
-    verifiedAt: nowIso,
-    rateAnchor: RATE_KARMA_ANCHOR,
-    questKey: KARMA_QUEST_KEY,
-    memberQuestId: MEMBER_QUEST_ID,
-  });
+    edition: row.edition,
+    score: row.weighted_score,
+    criteria,
+    note: row.note,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+export async function handleMyRatingRequest(
+  request: Request,
+  env: WorkerEnv,
+  nowIso: string = new Date().toISOString(),
+): Promise<Response> {
+  const db = env.DB;
+  if (!db) {
+    return Response.json(
+      { ok: false, error: "D1 database binding is not configured." },
+      { status: 503, headers: PRIVATE_API_HEADERS },
+    );
+  }
+
+  if (request.method !== "GET") {
+    return Response.json(
+      { ok: false, error: "Method not allowed." },
+      { status: 405, headers: { ...PRIVATE_API_HEADERS, Allow: "GET" } },
+    );
+  }
+
+  const url = new URL(request.url);
+  const originHeader = request.headers.get("Origin");
+  if (originHeader && originHeader !== url.origin) {
+    return Response.json(
+      { ok: false, error: "Cross-origin rating lookup rejected." },
+      { status: 403, headers: PRIVATE_API_HEADERS },
+    );
+  }
+
+  const rawSession = request.headers.get("X-CS-Verified-Session")?.trim() ?? "";
+  const verifiedSession = await verifySessionToken(rawSession, env.VERIFIED_SESSION_SECRET, nowIso);
+  if (!verifiedSession) {
+    return Response.json(
+      { ok: false, error: "Verified Colorado Startups account session is required." },
+      { status: 401, headers: PRIVATE_API_HEADERS },
+    );
+  }
+
+  const raterHash = await computeAccountRaterHash(verifiedSession.sub);
+  if (url.searchParams.has("targetId")) {
+    const targetId = url.searchParams.get("targetId")?.trim() ?? "";
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(targetId)) {
+      return Response.json(
+        { ok: false, error: "Valid kebab-case targetId is required." },
+        { status: 400, headers: PRIVATE_API_HEADERS },
+      );
+    }
+
+    const row = await db
+      .prepare(
+        `SELECT target_id, edition, weighted_score, criteria_json, note, created_at, updated_at
+         FROM verified_ratings
+         WHERE target_id = ? AND rater_hash = ?`,
+      )
+      .bind(targetId, raterHash)
+      .first<ExistingRatingRow>();
+
+    return Response.json(
+      { ok: true, rating: row ? formatMyRatingRow(row) : null },
+      { status: 200, headers: PRIVATE_API_HEADERS },
+    );
+  }
+
+  const rowsRes = await db
+    .prepare(
+      `SELECT target_id, edition, weighted_score, criteria_json, note, created_at, updated_at
+       FROM verified_ratings
+       WHERE rater_hash = ?
+       ORDER BY updated_at DESC, target_id ASC`,
+    )
+    .bind(raterHash)
+    .all<ExistingRatingRow>();
+
+  return Response.json(
+    { ok: true, ratings: rowsRes.results.map((r) => formatMyRatingRow(r)) },
+    { status: 200, headers: PRIVATE_API_HEADERS },
+  );
 }
 
 export async function handleRatingsRequest(
@@ -249,55 +368,88 @@ export async function handleRatingsRequest(
 ): Promise<Response> {
   const db = env.DB;
   if (!db) {
-    return Response.json({ ok: false, error: "D1 database binding is not configured." }, { status: 503 });
+    return Response.json(
+      { ok: false, error: "D1 database binding is not configured." },
+      { status: 503, headers: PRIVATE_API_HEADERS },
+    );
   }
 
-  const url = new URL(request.url);
   if (request.method === "GET") {
-    const token = url.searchParams.get("token");
-    if (!token) {
-      return Response.json(
-        { ok: false, error: "Provide a one-click ?token=... query parameter to confirm a rating." },
-        { status: 400 },
-      );
-    }
-    return confirmOneClickToken(token, db, bundle, env, nowIso);
+    return Response.json(
+      {
+        ok: false,
+        error:
+          "Anonymous email token confirmation is disabled. Sign in with a verified Colorado Startups account and use POST /api/ratings or GET /api/ratings/mine.",
+      },
+      { status: 403, headers: PRIVATE_API_HEADERS },
+    );
   }
 
   if (request.method !== "POST") {
-    return Response.json({ ok: false, error: "Method not allowed." }, { status: 405 });
+    return Response.json(
+      { ok: false, error: "Method not allowed." },
+      { status: 405, headers: { ...PRIVATE_API_HEADERS, Allow: "POST" } },
+    );
+  }
+
+  const url = new URL(request.url);
+  const originHeader = request.headers.get("Origin");
+  if (originHeader && originHeader !== url.origin) {
+    return Response.json(
+      { ok: false, error: "Cross-origin session rating rejected." },
+      { status: 403, headers: PRIVATE_API_HEADERS },
+    );
   }
 
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return Response.json({ ok: false, error: "Request body must be valid JSON." }, { status: 400 });
+    return Response.json(
+      { ok: false, error: "Request body must be valid JSON." },
+      { status: 400, headers: PRIVATE_API_HEADERS },
+    );
   }
 
   if (!body || typeof body !== "object" || Array.isArray(body)) {
-    return Response.json({ ok: false, error: "Request body must be a JSON object." }, { status: 400 });
+    return Response.json(
+      { ok: false, error: "Request body must be a JSON object." },
+      { status: 400, headers: PRIVATE_API_HEADERS },
+    );
   }
 
   const record = body as Record<string, unknown>;
   if (typeof record["token"] === "string") {
-    return confirmOneClickToken(record["token"], db, bundle, env, nowIso);
+    return Response.json(
+      { ok: false, error: "Anonymous email token confirmation is disabled." },
+      { status: 403, headers: PRIVATE_API_HEADERS },
+    );
+  }
+
+  const headerSession = request.headers.get("X-CS-Verified-Session");
+  const bodySession = typeof record["verifiedSession"] === "string" ? record["verifiedSession"] : null;
+  const rawSession = (headerSession ?? bodySession)?.trim() ?? "";
+  const verifiedSession = await verifySessionToken(rawSession, env.VERIFIED_SESSION_SECRET, nowIso);
+  if (!verifiedSession) {
+    return Response.json(
+      { ok: false, error: "Verified Colorado Startups account session with immutable subject ID is required." },
+      { status: 401, headers: PRIVATE_API_HEADERS },
+    );
   }
 
   const targetId = typeof record["targetId"] === "string" ? record["targetId"].trim() : "";
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(targetId)) {
-    return Response.json({ ok: false, error: "Valid kebab-case targetId is required." }, { status: 400 });
-  }
-
-  if (!isValidEmailSyntax(record["email"])) {
-    return Response.json({ ok: false, error: "A valid email address is required for verification." }, { status: 400 });
+    return Response.json(
+      { ok: false, error: "Valid kebab-case targetId is required." },
+      { status: 400, headers: PRIVATE_API_HEADERS },
+    );
   }
 
   const criteria = normalizeCriteriaInput(record["criteria"]);
   if (!criteria) {
     return Response.json(
       { ok: false, error: "All seven criteria ratings between 1 and 5 are required." },
-      { status: 400 },
+      { status: 400, headers: PRIVATE_API_HEADERS },
     );
   }
 
@@ -313,103 +465,64 @@ export async function handleRatingsRequest(
   if (!turnstile.ok) {
     return Response.json(
       { ok: false, error: turnstile.reason ?? "Turnstile check failed." },
-      { status: turnstile.status ?? 403 },
+      { status: turnstile.status ?? 403, headers: PRIVATE_API_HEADERS },
     );
   }
 
-  const mailerUrl = env.EMAIL_WEBHOOK_URL?.trim() ?? "";
-  const demoAllowed = env.DEMO_ALLOW_TEST_TOKENS === "1";
-  if (mailerUrl.length === 0 && !demoAllowed) {
-    return Response.json({ ok: false, error: "Email verification delivery is not configured." }, { status: 503 });
-  }
-
   if (!companyExistsInBundle(bundle, targetId)) {
-    return Response.json({ ok: false, error: `Unknown company id: ${targetId}` }, { status: 404 });
+    return Response.json(
+      { ok: false, error: `Unknown company id: ${targetId}` },
+      { status: 404, headers: PRIVATE_API_HEADERS },
+    );
   }
 
   const edition = resolveEdition(env);
   const weightedScore = weightedCriterionScore(criteria, STARTUP_CRITERIA);
-  const normalizedEmail = record["email"].trim().toLowerCase();
-  const raterHash = await sha256Hex(`ascendus:rater:${normalizedEmail}`);
-  const rawToken = generateOpaqueToken();
-  const tokenHash = await sha256Hex(rawToken);
-  const expiresAt = new Date(Date.parse(nowIso) + TOKEN_TTL_MS).toISOString();
-  const tokenId = crypto.randomUUID();
+  const raterHash = await computeAccountRaterHash(verifiedSession.sub);
+  const existingRow = await db
+    .prepare("SELECT id FROM verified_ratings WHERE target_id = ? AND rater_hash = ?")
+    .bind(targetId, raterHash)
+    .first<{ id: string }>();
+  const updated = existingRow !== null;
+  const ratingId = crypto.randomUUID();
 
   await db
     .prepare(
-      `INSERT INTO rating_tokens (
-        id, token_hash, edition, target_id, rater_hash, criteria_json, weighted_score, note, rubric_version, expires_at, used_at, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)`,
+      `INSERT INTO verified_ratings (
+        id, created_at, updated_at, edition, target_id, rater_hash, criteria_json, weighted_score, note, rubric_version
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(target_id, rater_hash) DO UPDATE SET
+        edition = excluded.edition,
+        updated_at = excluded.updated_at,
+        criteria_json = excluded.criteria_json,
+        weighted_score = excluded.weighted_score,
+        note = excluded.note,
+        rubric_version = excluded.rubric_version`,
     )
-    .bind(
-      tokenId,
-      tokenHash,
-      edition,
-      targetId,
-      raterHash,
-      JSON.stringify(criteria),
-      weightedScore,
-      note,
-      RUBRIC_VERSION,
-      expiresAt,
-      nowIso,
-    )
+    .bind(ratingId, nowIso, nowIso, edition, targetId, raterHash, JSON.stringify(criteria), weightedScore, note, RUBRIC_VERSION)
     .run();
 
-  const siteBase = (env.SITE_URL ?? url.origin).replace(/\/+$/, "");
-  const verifyPath = `/api/ratings?token=${encodeURIComponent(rawToken)}`;
-
-  if (mailerUrl.length > 0) {
-    try {
-      const emailRes = await fetchImpl(mailerUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          to: normalizedEmail,
-          subject: "Confirm your Ascendus Fan Favorites rating",
-          verifyUrl: `${siteBase}${verifyPath}`,
-          targetId,
-        }),
-        signal: AbortSignal.timeout(EXTERNAL_FETCH_TIMEOUT_MS),
-      });
-      if (!emailRes.ok) {
-        await db.prepare("DELETE FROM rating_tokens WHERE id = ?").bind(tokenId).run();
-        return Response.json(
-          { ok: false, error: `Verification email delivery failed with HTTP ${emailRes.status}.` },
-          { status: 502 },
-        );
-      }
-    } catch {
-      await db.prepare("DELETE FROM rating_tokens WHERE id = ?").bind(tokenId).run();
-      return Response.json(
-        { ok: false, error: "Verification email delivery service could not be reached." },
-        { status: 503 },
-      );
-    }
-  }
-
-  const responsePayload: Record<string, unknown> = {
-    ok: true,
-    status: "pending_verification",
+  await recomputeCompanyAggregates(db, bundle, {
     edition,
-    targetId,
-    expiresAt,
-    rateAnchor: RATE_KARMA_ANCHOR,
-    questKey: KARMA_QUEST_KEY,
-    memberQuestId: MEMBER_QUEST_ID,
-    message:
-      mailerUrl.length > 0
-        ? "One-click email verification link dispatched; rating counts once confirmed."
-        : "Demo mode: verification token issued without external email dispatch.",
-  };
+    visibilityMode: resolveVisibilityMode(env),
+    nowIso,
+  });
 
-  if (demoAllowed && (env.ALLOW_DEMO_TOKEN_PREVIEW === "true" || mailerUrl.length === 0)) {
-    responsePayload["previewVerifyPath"] = verifyPath;
-    responsePayload["previewToken"] = rawToken;
-  }
-
-  return Response.json(responsePayload, { status: 202 });
+  return Response.json(
+    {
+      ok: true,
+      status: "verified",
+      updated,
+      message: updated ? "Rating updated." : "Rating saved.",
+      edition,
+      targetId,
+      verifiedAt: nowIso,
+      rateAnchor: RATE_KARMA_ANCHOR,
+      questKey: KARMA_QUEST_KEY,
+      memberQuestId: MEMBER_QUEST_ID,
+    },
+    { status: 200, headers: PRIVATE_API_HEADERS },
+  );
 }
 
 export async function handleProofIntakeRequest(

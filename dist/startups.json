@@ -3068,8 +3068,8 @@
           }
         ],
         "verification": [
-          "Cloudflare Turnstile",
-          "1-click email verification"
+          "Verified Colorado Startups account",
+          "Cloudflare Turnstile"
         ],
         "visibility_default": "top-public"
       }

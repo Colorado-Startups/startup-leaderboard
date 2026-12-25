@@ -395,6 +395,7 @@ test("test_rubric_validator_accepts_ordinary_json_numbers", () => {
   assert.equal(fan?.rating?.bayesian_smoothing?.C, 3.0);
   assert.equal(fan?.rating?.recency_decay_half_life_months, DECAY_HALF_LIFE_MONTHS);
   assert.equal(fan?.rating?.visibility_default, DEFAULT_VISIBILITY_MODE);
+  assert.deepEqual(fan?.rating?.verification, ["Verified Colorado Startups account", "Cloudflare Turnstile"]);
   assert.deepEqual(
     fan?.rating?.tiers?.map((tier) => ({
       id: tier.id,
@@ -405,6 +406,12 @@ test("test_rubric_validator_accepts_ordinary_json_numbers", () => {
     })),
     RATING_TIERS,
   );
+
+  const legacyRubric = structuredClone(rubric);
+  const legacyFan = (legacyRubric.tracks ?? []).find((track) => track.id === "fan-favorites");
+  if (!legacyFan?.rating) throw new Error("expected fan-favorites rating");
+  legacyFan.rating.verification = ["Cloudflare Turnstile", "1-click email verification"];
+  assert.ok(validateRubric(legacyRubric).some((finding) => finding.includes("rating.verification")));
 });
 
 test("test_bayesian_smoothing_math", () => {

@@ -24,7 +24,13 @@ import {
   type ScheduledController,
   type WorkerEnv,
 } from "./db.ts";
-import { handleProofIntakeRequest, handleRatingsRequest, type FetchLike } from "./ratings.ts";
+import {
+  PRIVATE_API_HEADERS,
+  handleMyRatingRequest,
+  handleProofIntakeRequest,
+  handleRatingsRequest,
+  type FetchLike,
+} from "./ratings.ts";
 import { BAYESIAN_SHRINKAGE_M, RATING_MIN_PUBLIC } from "./tiers.ts";
 
 const LEADERBOARD_HOME_URL = "https://coloradostartups.org/leaderboard/";
@@ -118,9 +124,9 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.4rem;bo
   <h2>Open Data &amp; API Feeds</h2>
   <p><a class="btn" href="/startups.json">startups.json</a> <a href="/stats.json">stats.json</a> | <a href="/fan-favorites.json">fan-favorites.json</a> | <a href="/mcp/ascendus">/mcp/ascendus discovery</a></p>
 </div>
-<section id="rate-karma" class="card" data-quest-key="${KARMA_QUEST_KEY}" data-member-quest-id="${MEMBER_QUEST_ID}" data-fast-path="verified-member">
+<section id="rate-karma" class="card" data-quest-key="${KARMA_QUEST_KEY}" data-member-quest-id="${MEMBER_QUEST_ID}" data-fast-path="verified-member" data-auth-mode="account-required">
   <h2>Rate World Impact Karma (7 Criteria)</h2>
-  <p>Verified Colorado Startups community members complete the first-rating quest (<code>${KARMA_QUEST_KEY}</code> / <code>${MEMBER_QUEST_ID}</code>) in one step with no extra confirmation email; anonymous raters confirm via Turnstile plus one-click email verification.</p>
+  <p>Rating requires a verified Colorado Startups account. Each account holds one rating per startup and can update it anytime on <a href="${CANONICAL_RATE_URL}">coloradostartups.org/leaderboard/rate/#rate-karma</a>. Your first rating completes the quest (<code>${KARMA_QUEST_KEY}</code> / <code>${MEMBER_QUEST_ID}</code>).</p>
   <p><a class="btn" href="${CANONICAL_RATE_URL}">Rate a Startup</a></p>
 </section>
 <div class="card">
@@ -163,6 +169,9 @@ export function createWorkerApp(
     async fetch(request: Request, env: WorkerEnv = {}, _ctx?: ExecutionContext): Promise<Response> {
       const url = new URL(request.url);
       if (request.method === "OPTIONS") {
+        if (url.pathname === "/api/ratings" || url.pathname === "/api/ratings/mine") {
+          return new Response(null, { status: 204, headers: PRIVATE_API_HEADERS });
+        }
         return new Response(null, { status: 204, headers: CORS_HEADERS });
       }
       if (url.pathname === "/" && request.method === "GET") {
@@ -199,11 +208,11 @@ export function createWorkerApp(
           { headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS } },
         );
       }
+      if (url.pathname === "/api/ratings/mine") {
+        return handleMyRatingRequest(request, env, now());
+      }
       if (url.pathname === "/api/ratings") {
-        const res = await handleRatingsRequest(request, env, bundle, now(), fetchImpl);
-        const headers = new Headers(res.headers);
-        for (const [k, v] of Object.entries(CORS_HEADERS)) headers.set(k, v);
-        return new Response(res.body, { status: res.status, headers });
+        return handleRatingsRequest(request, env, bundle, now(), fetchImpl);
       }
       if (url.pathname === "/api/proof-intake") {
         const res = await handleProofIntakeRequest(request, env, bundle, now(), fetchImpl);

@@ -5,7 +5,7 @@ Ascendus is a Hero Agent run by Colorado Startups. It is read-only, powered by A
 ```mermaid
 flowchart LR
   DIR["🏢 115 Verified Companies<br/>(A to Z, First-Party HTTPS)"] --> CFG["⚙️ leaderboard.config.yaml<br/>+ product.lock (Leaderbeard)"]
-  IN["🌱 March Private D1 Intake<br/>Past-Year Economic Activity ($)<br/>+ Turnstile & Email Ratings"] -->|"Maintainer Verifies"| PUB["🏆 April Public Reveal<br/>Banded Ranges + 24m Decay Bayesian"]
+  IN["🌱 March Private D1 Intake<br/>Past-Year Economic Activity ($)<br/>+ Verified Account & Turnstile Ratings"] -->|"Maintainer Verifies"| PUB["🏆 April Public Reveal<br/>Banded Ranges + 24m Decay Bayesian"]
   PUB --> PURGE["🧹 90-Day Worker Purge<br/>Raw Financials Deleted"]
   PUB --> WEB["🌐 coloradostartups.org/leaderboard/"]
   PUB --> MCP["🤖 Dual-Spec Ascendus /mcp<br/>2026-07-28 + 2025-06-18"]
@@ -105,7 +105,7 @@ Cities with 2 or more listed companies across 30 distinct headquarters.
 | Community config (`leaderboard.config.yaml`) | `startups` topic, `Ascendus` Hero Agent, March intake, April reveal | `90`-day raw purge, `C = 3.0`, `m = 10`, `24`-month decay, `top-public` |
 | Dual-spec MCP (`mcp/`) | `https://coloradostartups.org/mcp/ascendus` (`io.github.Colorado-Startups/ascendus`) | `2026-07-28` + `2025-06-18`, offline `mcp/stdio-server.ts` |
 | Automated wiki mirror | `.github/workflows/wiki.yml` | Mirrors `docs/wiki/` on every push to `main` touching `docs/wiki/**` |
-| `#rate-karma` quest hook | `karma-startups` (`karma_startups` in D1) | Verified community members rate in one step at `coloradostartups.org/leaderboard/rate/#rate-karma` |
+| `#rate-karma` quest hook | `karma-startups` (`karma_startups` in D1) | Verified Colorado Startups account required; one active rating per startup per account, updatable anytime at `coloradostartups.org/leaderboard/rate/#rate-karma` |
 
 ## 🎯 Project Board & Trackers
 

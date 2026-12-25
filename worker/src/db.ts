@@ -68,6 +68,7 @@ export interface WorkerEnv {
   readonly VISIBILITY_MODE?: string;
   readonly SITE_URL?: string;
   readonly TURNSTILE_SECRET_KEY?: string;
+  readonly VERIFIED_SESSION_SECRET?: string;
   readonly EMAIL_WEBHOOK_URL?: string;
   readonly DEMO_ALLOW_TEST_TOKENS?: string;
   readonly ALLOW_DEMO_TOKEN_PREVIEW?: string;
@@ -166,9 +167,8 @@ export async function recomputeCompanyAggregates(
 
   const ratingsRes = await db
     .prepare(
-      "SELECT target_id, weighted_score, criteria_json, updated_at FROM verified_ratings WHERE edition = ?",
+      "SELECT target_id, weighted_score, criteria_json, updated_at FROM verified_ratings",
     )
-    .bind(edition)
     .all<VerifiedRatingRow>();
 
   const groupedRatings = new Map<string, VerifiedRatingRow[]>();

@@ -268,7 +268,7 @@ test("D1 verified ratings, 24m recency decay, top-public gating, and 90-day Proo
 
   // Anonymous one-click email token confirmation is disabled.
   const tokenGetRejected = await app.fetch(
-    new Request("https://ascendus.example.com/api/ratings?token=0123456789abcdef0123456789abcdef"),
+    new Request("https://ascendus.example.com/api/ratings?token=disabled-email-token"),
     env,
   );
   assert.equal(tokenGetRejected.status, 403);
@@ -277,11 +277,21 @@ test("D1 verified ratings, 24m recency decay, top-public gating, and 90-day Proo
     new Request("https://ascendus.example.com/api/ratings", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token: "0123456789abcdef0123456789abcdef" }),
+      body: JSON.stringify({ token: "disabled-email-token" }),
     }),
     env,
   );
   assert.equal(tokenPostRejected.status, 403);
+
+  for (const p of ["/api/ratings", "/api/ratings/mine"]) {
+    const preflight = await app.fetch(
+      new Request(`https://ascendus.example.com${p}`, { method: "OPTIONS" }),
+      env,
+    );
+    assert.equal(preflight.status, 204);
+    assert.equal(preflight.headers.get("Access-Control-Allow-Origin"), null);
+    assert.equal(preflight.headers.get("Cache-Control"), "private, no-store");
+  }
 
   // Fail-closed Turnstile guard rejects missing token for signed account session.
   const turnstileSession = await signTestSession({ sub: "acct-turnstile", emailVerified: true, exp: validExp });

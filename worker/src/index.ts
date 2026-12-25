@@ -25,6 +25,7 @@ import {
   type WorkerEnv,
 } from "./db.ts";
 import {
+  PRIVATE_API_HEADERS,
   handleMyRatingRequest,
   handleProofIntakeRequest,
   handleRatingsRequest,
@@ -168,6 +169,9 @@ export function createWorkerApp(
     async fetch(request: Request, env: WorkerEnv = {}, _ctx?: ExecutionContext): Promise<Response> {
       const url = new URL(request.url);
       if (request.method === "OPTIONS") {
+        if (url.pathname === "/api/ratings" || url.pathname === "/api/ratings/mine") {
+          return new Response(null, { status: 204, headers: PRIVATE_API_HEADERS });
+        }
         return new Response(null, { status: 204, headers: CORS_HEADERS });
       }
       if (url.pathname === "/" && request.method === "GET") {

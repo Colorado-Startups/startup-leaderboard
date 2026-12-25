@@ -479,14 +479,9 @@ export async function handleRatingsRequest(
   const edition = resolveEdition(env);
   const weightedScore = weightedCriterionScore(criteria, STARTUP_CRITERIA);
   const raterHash = await computeAccountRaterHash(verifiedSession.sub);
-  const existingRow = await db
-    .prepare("SELECT id FROM verified_ratings WHERE target_id = ? AND rater_hash = ?")
-    .bind(targetId, raterHash)
-    .first<{ id: string }>();
-  const updated = existingRow !== null;
   const ratingId = crypto.randomUUID();
 
-  await db
+  const saved = await db
     .prepare(
       `INSERT INTO verified_ratings (
         id, created_at, updated_at, edition, target_id, rater_hash, criteria_json, weighted_score, note, rubric_version
@@ -497,10 +492,12 @@ export async function handleRatingsRequest(
         criteria_json = excluded.criteria_json,
         weighted_score = excluded.weighted_score,
         note = excluded.note,
-        rubric_version = excluded.rubric_version`,
+        rubric_version = excluded.rubric_version
+      RETURNING id`,
     )
     .bind(ratingId, nowIso, nowIso, edition, targetId, raterHash, JSON.stringify(criteria), weightedScore, note, RUBRIC_VERSION)
-    .run();
+    .first<{ id: string }>();
+  const updated = saved?.id !== ratingId;
 
   await recomputeCompanyAggregates(db, bundle, {
     edition,

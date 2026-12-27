@@ -400,6 +400,7 @@ test("test_rubric_validator_accepts_ordinary_json_numbers", () => {
     fan?.rating?.tiers?.map((tier) => ({
       id: tier.id,
       label: tier.label,
+      mascot: tier.mascot,
       min: tier.min,
       max: tier.max,
       publicDefault: tier.public_default,
@@ -465,11 +466,17 @@ test("test_seed_matches_rubric_and_starts_empty", () => {
   assert.equal(seed.min_ratings, 5);
 
   const rawCriteria = Array.isArray(seed.criteria)
-    ? (seed.criteria as Array<{ id: string; label: string; weight: number }>)
+    ? (seed.criteria as Array<{ id: string; label: string; weight: number; low_anchor?: string; high_anchor?: string }>)
     : [];
   const reorderedKeysSeed: SeedDoc = {
     ...seed,
-    criteria: rawCriteria.map((item) => ({ weight: item.weight, label: item.label, id: item.id })),
+    criteria: rawCriteria.map((item) => ({
+      weight: item.weight,
+      label: item.label,
+      id: item.id,
+      ...(item.low_anchor !== undefined ? { low_anchor: item.low_anchor } : {}),
+      ...(item.high_anchor !== undefined ? { high_anchor: item.high_anchor } : {}),
+    })),
   };
   assert.deepEqual(validateSeed(reorderedKeysSeed, rubric), []);
 

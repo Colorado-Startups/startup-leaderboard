@@ -14,6 +14,7 @@ export type ProofTrack = "revenue-growth" | "funding-growth";
 export interface RatingTier {
   readonly id: string;
   readonly label: string;
+  readonly mascot: "titan" | "dwarf" | "gnome" | "gremlin" | "goblin";
   readonly min: number;
   readonly max: number;
   readonly publicDefault: boolean;
@@ -26,21 +27,21 @@ export interface CriterionSpec {
 }
 
 export const STARTUP_CRITERIA: readonly CriterionSpec[] = [
-  { id: "product_innovation", label: "Product Innovation & Craft", weight: 0.2 },
-  { id: "customer_traction", label: "Customer Love & Traction", weight: 0.2 },
-  { id: "founder_grit", label: "Founder Grit & Leadership", weight: 0.15 },
-  { id: "colorado_impact", label: "World Impact, Goodwill & Ecosystem Benefit", weight: 0.15 },
-  { id: "team_culture", label: "Team Culture & Workplace", weight: 0.1 },
-  { id: "market_ambition", label: "Category & Market Ambition", weight: 0.1 },
-  { id: "momentum", label: "Momentum & Velocity", weight: 0.1 },
+  { id: "product_innovation", label: "Product Magic & Craft", weight: 0.2 },
+  { id: "customer_traction", label: "Real Customer Love", weight: 0.2 },
+  { id: "founder_grit", label: "Founder Grit", weight: 0.15 },
+  { id: "colorado_impact", label: "World & Colorado Good", weight: 0.15 },
+  { id: "team_culture", label: "Dream Team Culture", weight: 0.1 },
+  { id: "market_ambition", label: "Bold Bet", weight: 0.1 },
+  { id: "momentum", label: "Shipping Velocity", weight: 0.1 },
 ];
 
 export const RATING_TIERS: readonly RatingTier[] = [
-  { id: "peak-backer", label: "Peak Backer", min: 4.3, max: 5.0, publicDefault: true },
-  { id: "basecamp-ally", label: "Basecamp Ally", min: 3.6, max: 4.29, publicDefault: true },
-  { id: "trail-partner", label: "Trail Partner", min: 2.8, max: 3.59, publicDefault: true },
-  { id: "rocky-path", label: "Rocky Path", min: 2.0, max: 2.79, publicDefault: false },
-  { id: "greedy-goblin", label: "Greedy Goblin", min: 1.0, max: 1.99, publicDefault: false },
+  { id: "peak-backer", label: "Rocket Titan", mascot: "titan", min: 4.3, max: 5.0, publicDefault: true },
+  { id: "basecamp-ally", label: "Builder Dwarf", mascot: "dwarf", min: 3.6, max: 4.29, publicDefault: true },
+  { id: "trail-partner", label: "Tinker Gnome", mascot: "gnome", min: 2.8, max: 3.59, publicDefault: true },
+  { id: "rocky-path", label: "Bug Gremlin", mascot: "gremlin", min: 2.0, max: 2.79, publicDefault: false },
+  { id: "greedy-goblin", label: "Hype Goblin", mascot: "goblin", min: 1.0, max: 1.99, publicDefault: false },
 ];
 
 const MS_PER_DAY = 86_400_000;

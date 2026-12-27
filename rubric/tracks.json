@@ -82,35 +82,40 @@
         "tiers": [
           {
             "id": "peak-backer",
-            "label": "Peak Backer",
+            "label": "Rocket Titan",
+            "mascot": "titan",
             "min": 4.3,
             "max": 5.0,
             "public_default": true
           },
           {
             "id": "basecamp-ally",
-            "label": "Basecamp Ally",
+            "label": "Builder Dwarf",
+            "mascot": "dwarf",
             "min": 3.6,
             "max": 4.29,
             "public_default": true
           },
           {
             "id": "trail-partner",
-            "label": "Trail Partner",
+            "label": "Tinker Gnome",
+            "mascot": "gnome",
             "min": 2.8,
             "max": 3.59,
             "public_default": true
           },
           {
             "id": "rocky-path",
-            "label": "Rocky Path",
+            "label": "Bug Gremlin",
+            "mascot": "gremlin",
             "min": 2.0,
             "max": 2.79,
             "public_default": false
           },
           {
             "id": "greedy-goblin",
-            "label": "Greedy Goblin",
+            "label": "Hype Goblin",
+            "mascot": "goblin",
             "min": 1.0,
             "max": 1.99,
             "public_default": false
@@ -120,38 +125,52 @@
       "criteria": [
         {
           "id": "product_innovation",
-          "label": "Product Innovation & Craft",
-          "weight": 0.20
+          "label": "Product Magic & Craft",
+          "weight": 0.20,
+          "low_anchor": "Vaporware",
+          "high_anchor": "Users would riot if it vanished"
         },
         {
           "id": "customer_traction",
-          "label": "Customer Love & Traction",
-          "weight": 0.20
+          "label": "Real Customer Love",
+          "weight": 0.20,
+          "low_anchor": "Just LinkedIn hype",
+          "high_anchor": "Word-of-mouth wildfire"
         },
         {
           "id": "founder_grit",
-          "label": "Founder Grit & Leadership",
-          "weight": 0.15
+          "label": "Founder Grit",
+          "weight": 0.15,
+          "low_anchor": "Folds at first bump",
+          "high_anchor": "Ships through thin air"
         },
         {
           "id": "colorado_impact",
-          "label": "World Impact, Goodwill & Ecosystem Benefit",
-          "weight": 0.15
+          "label": "World & Colorado Good",
+          "weight": 0.15,
+          "low_anchor": "Net drain",
+          "high_anchor": "Lifts the whole state"
         },
         {
           "id": "team_culture",
-          "label": "Team Culture & Workplace",
-          "weight": 0.10
+          "label": "Dream Team Culture",
+          "weight": 0.10,
+          "low_anchor": "Burnout factory",
+          "high_anchor": "Friends beg to work here"
         },
         {
           "id": "market_ambition",
-          "label": "Category & Market Ambition",
-          "weight": 0.10
+          "label": "Bold Bet",
+          "weight": 0.10,
+          "low_anchor": "Tiny copycat",
+          "high_anchor": "Category-defining swing"
         },
         {
           "id": "momentum",
-          "label": "Momentum & Velocity",
-          "weight": 0.10
+          "label": "Shipping Velocity",
+          "weight": 0.10,
+          "low_anchor": "Stuck in neutral",
+          "high_anchor": "Shipping every week"
         }
       ]
     }

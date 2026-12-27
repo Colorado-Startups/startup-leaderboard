@@ -5,38 +5,52 @@
   "criteria": [
     {
       "id": "product_innovation",
-      "label": "Product Innovation & Craft",
-      "weight": 0.20
+      "label": "Product Magic & Craft",
+      "weight": 0.20,
+      "low_anchor": "Vaporware",
+      "high_anchor": "Users would riot if it vanished"
     },
     {
       "id": "customer_traction",
-      "label": "Customer Love & Traction",
-      "weight": 0.20
+      "label": "Real Customer Love",
+      "weight": 0.20,
+      "low_anchor": "Just LinkedIn hype",
+      "high_anchor": "Word-of-mouth wildfire"
     },
     {
       "id": "founder_grit",
-      "label": "Founder Grit & Leadership",
-      "weight": 0.15
+      "label": "Founder Grit",
+      "weight": 0.15,
+      "low_anchor": "Folds at first bump",
+      "high_anchor": "Ships through thin air"
     },
     {
       "id": "colorado_impact",
-      "label": "World Impact, Goodwill & Ecosystem Benefit",
-      "weight": 0.15
+      "label": "World & Colorado Good",
+      "weight": 0.15,
+      "low_anchor": "Net drain",
+      "high_anchor": "Lifts the whole state"
     },
     {
       "id": "team_culture",
-      "label": "Team Culture & Workplace",
-      "weight": 0.10
+      "label": "Dream Team Culture",
+      "weight": 0.10,
+      "low_anchor": "Burnout factory",
+      "high_anchor": "Friends beg to work here"
     },
     {
       "id": "market_ambition",
-      "label": "Category & Market Ambition",
-      "weight": 0.10
+      "label": "Bold Bet",
+      "weight": 0.10,
+      "low_anchor": "Tiny copycat",
+      "high_anchor": "Category-defining swing"
     },
     {
       "id": "momentum",
-      "label": "Momentum & Velocity",
-      "weight": 0.10
+      "label": "Shipping Velocity",
+      "weight": 0.10,
+      "low_anchor": "Stuck in neutral",
+      "high_anchor": "Shipping every week"
     }
   ],
   "entries": []

@@ -54,13 +54,13 @@ The April verified edition will rank companies by past-year verified economic ac
 
 | # | Criterion | Weight |
 | ---: | --- | ---: |
-| 1 | Product Innovation & Craft | 20% |
-| 2 | Customer Love & Traction | 20% |
-| 3 | Founder Grit & Leadership | 15% |
-| 4 | World Impact, Goodwill & Ecosystem Benefit | 15% |
-| 5 | Team Culture & Workplace | 10% |
-| 6 | Category & Market Ambition | 10% |
-| 7 | Momentum & Velocity | 10% |
+| 1 | Product Magic & Craft | 20% |
+| 2 | Real Customer Love | 20% |
+| 3 | Founder Grit | 15% |
+| 4 | World & Colorado Good | 15% |
+| 5 | Dream Team Culture | 10% |
+| 6 | Bold Bet | 10% |
+| 7 | Shipping Velocity | 10% |
 
 ```text
 Score = (v/(v+10))*R + (10/(v+10))*C

@@ -48,10 +48,10 @@ flowchart LR
 
 ### Five Karma Tiers
 
-| Tier ID | Label | Score range | Public in `top-public` |
-| --- | --- | --- | --- |
-| `peak-backer` | Fourteener Rocket | `4.30` to `5.00` | Yes |
-| `basecamp-ally` | Rising Climber | `3.60` to `4.29` | Yes |
-| `trail-partner` | Steady Hiker | `2.80` to `3.59` | Yes |
-| `rocky-path` | Rocky Launch | `2.00` to `2.79` | No (member-gated) |
-| `greedy-goblin` | Hype Mirage | `1.00` to `1.99` | No (member-gated) |
+| Tier ID | Label | Mascot | Score range | Public in `top-public` |
+| --- | --- | --- | --- | --- |
+| `peak-backer` | Rocket Titan | Titan | `4.30` to `5.00` | Yes |
+| `basecamp-ally` | Builder Dwarf | Dwarf | `3.60` to `4.29` | Yes |
+| `trail-partner` | Tinker Gnome | Gnome | `2.80` to `3.59` | Yes |
+| `rocky-path` | Bug Gremlin | Gremlin | `2.00` to `2.79` | No (member-gated) |
+| `greedy-goblin` | Hype Goblin | Goblin | `1.00` to `1.99` | No (member-gated) |

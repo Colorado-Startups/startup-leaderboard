@@ -3061,35 +3061,40 @@
         "tiers": [
           {
             "id": "peak-backer",
-            "label": "Fourteener Rocket",
+            "label": "Rocket Titan",
+            "mascot": "titan",
             "max": 5,
             "min": 4.3,
             "public_default": true
           },
           {
             "id": "basecamp-ally",
-            "label": "Rising Climber",
+            "label": "Builder Dwarf",
+            "mascot": "dwarf",
             "max": 4.29,
             "min": 3.6,
             "public_default": true
           },
           {
             "id": "trail-partner",
-            "label": "Steady Hiker",
+            "label": "Tinker Gnome",
+            "mascot": "gnome",
             "max": 3.59,
             "min": 2.8,
             "public_default": true
           },
           {
             "id": "rocky-path",
-            "label": "Rocky Launch",
+            "label": "Bug Gremlin",
+            "mascot": "gremlin",
             "max": 2.79,
             "min": 2,
             "public_default": false
           },
           {
             "id": "greedy-goblin",
-            "label": "Hype Mirage",
+            "label": "Hype Goblin",
+            "mascot": "goblin",
             "max": 1.99,
             "min": 1,
             "public_default": false

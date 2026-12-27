@@ -14,6 +14,7 @@ export type ProofTrack = "revenue-growth" | "funding-growth";
 export interface RatingTier {
   readonly id: string;
   readonly label: string;
+  readonly mascot: "titan" | "dwarf" | "gnome" | "gremlin" | "goblin";
   readonly min: number;
   readonly max: number;
   readonly publicDefault: boolean;
@@ -36,11 +37,11 @@ export const STARTUP_CRITERIA: readonly CriterionSpec[] = [
 ];
 
 export const RATING_TIERS: readonly RatingTier[] = [
-  { id: "peak-backer", label: "Fourteener Rocket", min: 4.3, max: 5.0, publicDefault: true },
-  { id: "basecamp-ally", label: "Rising Climber", min: 3.6, max: 4.29, publicDefault: true },
-  { id: "trail-partner", label: "Steady Hiker", min: 2.8, max: 3.59, publicDefault: true },
-  { id: "rocky-path", label: "Rocky Launch", min: 2.0, max: 2.79, publicDefault: false },
-  { id: "greedy-goblin", label: "Hype Mirage", min: 1.0, max: 1.99, publicDefault: false },
+  { id: "peak-backer", label: "Rocket Titan", mascot: "titan", min: 4.3, max: 5.0, publicDefault: true },
+  { id: "basecamp-ally", label: "Builder Dwarf", mascot: "dwarf", min: 3.6, max: 4.29, publicDefault: true },
+  { id: "trail-partner", label: "Tinker Gnome", mascot: "gnome", min: 2.8, max: 3.59, publicDefault: true },
+  { id: "rocky-path", label: "Bug Gremlin", mascot: "gremlin", min: 2.0, max: 2.79, publicDefault: false },
+  { id: "greedy-goblin", label: "Hype Goblin", mascot: "goblin", min: 1.0, max: 1.99, publicDefault: false },
 ];
 
 const MS_PER_DAY = 86_400_000;

@@ -64,6 +64,7 @@ export interface CriterionDef {
 export interface RatingTierDef {
   id: string;
   label: string;
+  mascot?: string;
   min: number;
   max: number;
   public_default: boolean;

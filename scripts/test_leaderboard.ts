@@ -400,6 +400,7 @@ test("test_rubric_validator_accepts_ordinary_json_numbers", () => {
     fan?.rating?.tiers?.map((tier) => ({
       id: tier.id,
       label: tier.label,
+      mascot: tier.mascot,
       min: tier.min,
       max: tier.max,
       publicDefault: tier.public_default,

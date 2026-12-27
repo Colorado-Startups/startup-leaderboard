@@ -36,22 +36,22 @@ flowchart LR
 
 ### Seven Startup Karma Criteria (`sum = 1.00`)
 
-| Criterion ID | Label | Weight |
-| --- | --- | ---: |
-| `product_innovation` | Product Innovation & Craft | `0.20` |
-| `customer_traction` | Customer Love & Traction | `0.20` |
-| `founder_grit` | Founder Grit & Leadership | `0.15` |
-| `colorado_impact` | World Impact, Goodwill & Ecosystem Benefit | `0.15` |
-| `team_culture` | Team Culture & Workplace | `0.10` |
-| `market_ambition` | Category & Market Ambition | `0.10` |
-| `momentum` | Momentum & Velocity | `0.10` |
+| Criterion ID | Label | 1 to 5 Scale | Weight |
+| --- | --- | --- | ---: |
+| `product_innovation` | Product Magic & Craft | 1: Vaporware · 5: Users would riot if it vanished | `0.20` |
+| `customer_traction` | Real Customer Love | 1: Just LinkedIn hype · 5: Word-of-mouth wildfire | `0.20` |
+| `founder_grit` | Founder Grit | 1: Folds at first bump · 5: Ships through thin air | `0.15` |
+| `colorado_impact` | World & Colorado Good | 1: Net drain · 5: Lifts the whole state | `0.15` |
+| `team_culture` | Dream Team Culture | 1: Burnout factory · 5: Friends beg to work here | `0.10` |
+| `market_ambition` | Bold Bet | 1: Tiny copycat · 5: Category-defining swing | `0.10` |
+| `momentum` | Shipping Velocity | 1: Stuck in neutral · 5: Shipping every week | `0.10` |
 
 ### Five Karma Tiers
 
 | Tier ID | Label | Score range | Public in `top-public` |
 | --- | --- | --- | --- |
-| `peak-backer` | Peak Backer | `4.30` to `5.00` | Yes |
-| `basecamp-ally` | Basecamp Ally | `3.60` to `4.29` | Yes |
-| `trail-partner` | Trail Partner | `2.80` to `3.59` | Yes |
-| `rocky-path` | Rocky Path | `2.00` to `2.79` | No (member-gated) |
-| `greedy-goblin` | Greedy Goblin | `1.00` to `1.99` | No (member-gated) |
+| `peak-backer` | Fourteener Rocket | `4.30` to `5.00` | Yes |
+| `basecamp-ally` | Rising Climber | `3.60` to `4.29` | Yes |
+| `trail-partner` | Steady Hiker | `2.80` to `3.59` | Yes |
+| `rocky-path` | Rocky Launch | `2.00` to `2.79` | No (member-gated) |
+| `greedy-goblin` | Hype Mirage | `1.00` to `1.99` | No (member-gated) |

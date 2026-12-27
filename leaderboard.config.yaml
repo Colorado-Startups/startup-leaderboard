@@ -26,23 +26,23 @@ karma:
   verifiedSessionFastPath: true
   criteria:
     - id: product_innovation
-      label: "Product Innovation & Craft"
+      label: "Product Magic & Craft"
       weight: 0.20
     - id: customer_traction
-      label: "Customer Love & Traction"
+      label: "Real Customer Love"
       weight: 0.20
     - id: founder_grit
-      label: "Founder Grit & Leadership"
+      label: "Founder Grit"
       weight: 0.15
     - id: colorado_impact
-      label: "World Impact, Goodwill & Ecosystem Benefit"
+      label: "World & Colorado Good"
       weight: 0.15
     - id: team_culture
-      label: "Team Culture & Workplace"
+      label: "Dream Team Culture"
       weight: 0.10
     - id: market_ambition
-      label: "Category & Market Ambition"
+      label: "Bold Bet"
       weight: 0.10
     - id: momentum
-      label: "Momentum & Velocity"
+      label: "Shipping Velocity"
       weight: 0.10

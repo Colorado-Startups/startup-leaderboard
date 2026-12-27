@@ -2853,38 +2853,52 @@
   "fan_favorites": {
     "criteria": [
       {
+        "high_anchor": "Users would riot if it vanished",
         "id": "product_innovation",
-        "label": "Product Innovation & Craft",
+        "label": "Product Magic & Craft",
+        "low_anchor": "Vaporware",
         "weight": 0.2
       },
       {
+        "high_anchor": "Word-of-mouth wildfire",
         "id": "customer_traction",
-        "label": "Customer Love & Traction",
+        "label": "Real Customer Love",
+        "low_anchor": "Just LinkedIn hype",
         "weight": 0.2
       },
       {
+        "high_anchor": "Ships through thin air",
         "id": "founder_grit",
-        "label": "Founder Grit & Leadership",
+        "label": "Founder Grit",
+        "low_anchor": "Folds at first bump",
         "weight": 0.15
       },
       {
+        "high_anchor": "Lifts the whole state",
         "id": "colorado_impact",
-        "label": "World Impact, Goodwill & Ecosystem Benefit",
+        "label": "World & Colorado Good",
+        "low_anchor": "Net drain",
         "weight": 0.15
       },
       {
+        "high_anchor": "Friends beg to work here",
         "id": "team_culture",
-        "label": "Team Culture & Workplace",
+        "label": "Dream Team Culture",
+        "low_anchor": "Burnout factory",
         "weight": 0.1
       },
       {
+        "high_anchor": "Category-defining swing",
         "id": "market_ambition",
-        "label": "Category & Market Ambition",
+        "label": "Bold Bet",
+        "low_anchor": "Tiny copycat",
         "weight": 0.1
       },
       {
+        "high_anchor": "Shipping every week",
         "id": "momentum",
-        "label": "Momentum & Velocity",
+        "label": "Shipping Velocity",
+        "low_anchor": "Stuck in neutral",
         "weight": 0.1
       }
     ],
@@ -2970,38 +2984,52 @@
     {
       "criteria": [
         {
+          "high_anchor": "Users would riot if it vanished",
           "id": "product_innovation",
-          "label": "Product Innovation & Craft",
+          "label": "Product Magic & Craft",
+          "low_anchor": "Vaporware",
           "weight": 0.2
         },
         {
+          "high_anchor": "Word-of-mouth wildfire",
           "id": "customer_traction",
-          "label": "Customer Love & Traction",
+          "label": "Real Customer Love",
+          "low_anchor": "Just LinkedIn hype",
           "weight": 0.2
         },
         {
+          "high_anchor": "Ships through thin air",
           "id": "founder_grit",
-          "label": "Founder Grit & Leadership",
+          "label": "Founder Grit",
+          "low_anchor": "Folds at first bump",
           "weight": 0.15
         },
         {
+          "high_anchor": "Lifts the whole state",
           "id": "colorado_impact",
-          "label": "World Impact, Goodwill & Ecosystem Benefit",
+          "label": "World & Colorado Good",
+          "low_anchor": "Net drain",
           "weight": 0.15
         },
         {
+          "high_anchor": "Friends beg to work here",
           "id": "team_culture",
-          "label": "Team Culture & Workplace",
+          "label": "Dream Team Culture",
+          "low_anchor": "Burnout factory",
           "weight": 0.1
         },
         {
+          "high_anchor": "Category-defining swing",
           "id": "market_ambition",
-          "label": "Category & Market Ambition",
+          "label": "Bold Bet",
+          "low_anchor": "Tiny copycat",
           "weight": 0.1
         },
         {
+          "high_anchor": "Shipping every week",
           "id": "momentum",
-          "label": "Momentum & Velocity",
+          "label": "Shipping Velocity",
+          "low_anchor": "Stuck in neutral",
           "weight": 0.1
         }
       ],
@@ -3033,35 +3061,35 @@
         "tiers": [
           {
             "id": "peak-backer",
-            "label": "Peak Backer",
+            "label": "Fourteener Rocket",
             "max": 5,
             "min": 4.3,
             "public_default": true
           },
           {
             "id": "basecamp-ally",
-            "label": "Basecamp Ally",
+            "label": "Rising Climber",
             "max": 4.29,
             "min": 3.6,
             "public_default": true
           },
           {
             "id": "trail-partner",
-            "label": "Trail Partner",
+            "label": "Steady Hiker",
             "max": 3.59,
             "min": 2.8,
             "public_default": true
           },
           {
             "id": "rocky-path",
-            "label": "Rocky Path",
+            "label": "Rocky Launch",
             "max": 2.79,
             "min": 2,
             "public_default": false
           },
           {
             "id": "greedy-goblin",
-            "label": "Greedy Goblin",
+            "label": "Hype Mirage",
             "max": 1.99,
             "min": 1,
             "public_default": false

@@ -37,7 +37,7 @@ flowchart LR
 | Companies with founded year | 31 / 115 |
 | Fan Favorites | `collecting` (0 entries, quorum `N >= 5`) |
 | Next verified reveal | The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs). |
-| Upstream engine pin | `Colorado-Startups/leaderbeard@76d0bff` |
+| Upstream engine pin | `Colorado-Startups/leaderbeard@60637bf` |
 
 ## 🗺️ Regions
 

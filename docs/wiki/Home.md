@@ -37,19 +37,19 @@ flowchart LR
 | Companies with founded year | 31 / 115 |
 | Fan Favorites | `collecting` (0 entries, quorum `N >= 5`) |
 | Next verified reveal | The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs). |
-| Upstream engine pin | `Colorado-Startups/leaderbeard@76d0bff` |
+| Upstream engine pin | `Colorado-Startups/leaderbeard@6690987` |
 
 ## 🗺️ Regions
 
 | Corridor | Companies |
 | --- | ---: |
 | `photon-mountain` | 57 |
-| `space-peak` | 7 |
-| `fusion-canyon` | 3 |
-| `genome-basin` | 15 |
-| `aero-plateau` | 7 |
-| `therma-caldera` | 2 |
-| `helios-mesa` | 2 |
+| `fluxon-ridge` | 7 |
+| `plasma-prairie` | 3 |
+| `neuron-basin` | 15 |
+| `graviton-upland` | 7 |
+| `therma-mesa` | 2 |
+| `zeolite-plateau` | 2 |
 | `elsewhere` | 10 |
 | `unassigned` | 12 |
 

@@ -25,7 +25,7 @@
     {
       "address": "820 AIRPORT RD, DURANGO, Colorado 81303",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=agile-space-industries#claims",
-      "corridor": "therma-caldera",
+      "corridor": "therma-mesa",
       "description": "Designs, additively manufactures and hot-fire tests rocket engines and thrusters. Its customers work on spacecraft and in-space propulsion.",
       "edition_groups": [
         "Overall"
@@ -132,7 +132,7 @@
     },
     {
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=atemate#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Makes a mobile food and wellness journal. Its built-in AI coach helps people spot patterns in meals, sleep and mood.",
       "edition_groups": [
         "Community Picks"
@@ -171,7 +171,7 @@
     },
     {
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=azuca#claims",
-      "corridor": "space-peak",
+      "corridor": "fluxon-ridge",
       "description": "Makes cannabis edibles and infusion products. Its work is for brands and wholesale partners.",
       "edition_groups": [
         "Overall"
@@ -251,7 +251,7 @@
     {
       "address": "2 South Cascade Ave, Suite 200, Colorado Springs, Colorado 80903",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=bluestaq#claims",
-      "corridor": "space-peak",
+      "corridor": "fluxon-ridge",
       "description": "Builds and runs data infrastructure that moves and shares data. Defense, government and commercial groups use it.",
       "edition_groups": [
         "Community Picks"
@@ -274,7 +274,7 @@
     {
       "address": "11590 Ridgeline Dr, Ste 130, Colorado Springs, Colorado 80921",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=boodlebox#claims",
-      "corridor": "space-peak",
+      "corridor": "fluxon-ridge",
       "description": "Provides a shared AI workspace. Students, educators and teams use it to work with multiple AI models together.",
       "edition_groups": [
         "Overall",
@@ -296,7 +296,7 @@
     {
       "address": "15455 Gleneagle Drive Suite 210, Colorado Springs, Colorado 80921",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=bright-wave#claims",
-      "corridor": "space-peak",
+      "corridor": "fluxon-ridge",
       "description": "Provides neurofeedback brain training and counseling. It serves children and adults, in person and online.",
       "edition_groups": [
         "Community Picks"
@@ -339,7 +339,7 @@
     {
       "address": "815 14th St SW, Suite D180, Loveland, Colorado 80537",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=cislunar-industries#claims",
-      "corridor": "fusion-canyon",
+      "corridor": "plasma-prairie",
       "description": "Makes electronics that convert and condition power. They are for spacecraft and other space systems.",
       "edition_groups": [
         "Overall"
@@ -362,7 +362,7 @@
     {
       "address": "4815 List Drive, Suite 102, Colorado Springs, Colorado 80919",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=citra#claims",
-      "corridor": "space-peak",
+      "corridor": "fluxon-ridge",
       "description": "Makes telescopes, antennas and software. Its tools give government and commercial space operators a shared view of objects in orbit.",
       "edition_groups": [
         "Startup"
@@ -383,7 +383,7 @@
     {
       "address": "8149 W Virginia Ave, Lakewood, Colorado 80226",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=collage#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Provides a digital asset management platform. Growing brands use it to store, organize and share images, video and other content.",
       "edition_groups": [
         "Community Picks"
@@ -429,7 +429,7 @@
     {
       "address": "205 Detroit St., Denver, Colorado 80206",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=credo-health#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Sells software that uses medical record data. It helps physician groups and health plans with value-based care.",
       "edition_groups": [
         "Startup"
@@ -450,7 +450,7 @@
     {
       "address": "255 Fillmore Street, #400, Denver, Colorado 80206",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=crusoe#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Builds and runs AI data centers and GPU cloud capacity. It is for companies that train and serve AI models.",
       "edition_groups": [
         "Overall"
@@ -533,7 +533,7 @@
     },
     {
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=dapple-security#claims",
-      "corridor": "aero-plateau",
+      "corridor": "graviton-upland",
       "description": "Builds passwordless login for businesses. It turns a fingerprint into a passkey on demand and stores no biometric data.",
       "edition_groups": [
         "Startup"
@@ -569,7 +569,7 @@
     {
       "address": "5350 S Valentia Way, Greenwood Village, Colorado 80111",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=demand-ai-group#claims",
-      "corridor": "aero-plateau",
+      "corridor": "graviton-upland",
       "description": "Provides AI-driven demand generation and marketing services. Its clients sell to other businesses.",
       "edition_groups": [
         "Overall",
@@ -590,7 +590,7 @@
     },
     {
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=deterrence#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Builds autonomous manufacturing systems. Suppliers in the defense industrial base use them to grow production capacity.",
       "edition_groups": [
         "Startup"
@@ -698,7 +698,7 @@
     {
       "address": "1873 South Bellaire Street, Suite 1420, Denver, Colorado 80222",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=exer-labs#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Makes software that uses a camera to measure how patients move. Clinicians use it to assess and track musculoskeletal conditions.",
       "edition_groups": [
         "Community Picks"
@@ -719,7 +719,7 @@
     {
       "address": "747 Sheridan Blvd, Unit 9A, Denver, Colorado 80214",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=exum-instruments#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Makes a desktop mass spectrometer for manufacturers and labs. It analyzes what elements make up solid materials.",
       "edition_groups": [
         "Community Picks"
@@ -756,7 +756,7 @@
     },
     {
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=freedom-58-project#claims",
-      "corridor": "aero-plateau",
+      "corridor": "graviton-upland",
       "description": "Fights human trafficking. It runs an art exhibit and community education. It also trains law enforcement.",
       "edition_groups": [
         "Community Picks"
@@ -1022,7 +1022,7 @@
     },
     {
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=invi-mindhealth#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Makes a mental health app. It turns wearable and behavioral data into a personal score and alerts trusted peers.",
       "edition_groups": [
         "Startup"
@@ -1097,7 +1097,7 @@
     {
       "address": "1900 Grant Street, Suite 1250, Denver, Colorado 80203",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=koloma#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Explores for geologic hydrogen that forms naturally, a clean fuel source. It uses data-driven methods to find and produce it.",
       "edition_groups": [
         "Overall"
@@ -1217,7 +1217,7 @@
     {
       "address": "2300 E 76th Ave, Suite D400, Denver, Colorado 80229",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=lux-aeterna#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Develops a reusable satellite that can return to Earth so payloads can be retrieved after orbit.",
       "edition_groups": [
         "Startup"
@@ -1238,7 +1238,7 @@
     {
       "address": "7901 Shaffer Pkwy, Littleton, Colorado 80127",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=luxonis#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Makes AI vision cameras and open-source software. Robots and automated machines use them for depth perception.",
       "edition_groups": [
         "Overall"
@@ -1346,7 +1346,7 @@
     {
       "address": "5340 S. Quebec St., Suite 230S, Greenwood Village, Colorado 80111",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=mind-spa#claims",
-      "corridor": "aero-plateau",
+      "corridor": "graviton-upland",
       "description": "Runs a mental health clinic with a focus on veterans and first responders. It offers magnetic stimulation, ketamine infusion, hyperbaric oxygen and psychotherapy.",
       "edition_groups": [
         "Community Picks"
@@ -1426,7 +1426,7 @@
     },
     {
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=origami-motion#claims",
-      "corridor": "fusion-canyon",
+      "corridor": "plasma-prairie",
       "description": "Develops a smart dresser for households. The dresser folds and stores clean laundry on its own.",
       "edition_groups": [
         "Community Picks"
@@ -1482,7 +1482,7 @@
     },
     {
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=phoenix-haus#claims",
-      "corridor": "helios-mesa",
+      "corridor": "zeolite-plateau",
       "description": "Builds energy-efficient custom homes and accessory dwellings from parts made off site. They are for homeowners and builders in the West.",
       "edition_groups": [
         "Community Picks"
@@ -1522,7 +1522,7 @@
     {
       "address": "1800 Gaylord Street, Denver, Colorado 80206",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=proof#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Provides software for law firms to order and track service of legal documents. The software works through a network of process servers.",
       "edition_groups": [
         "Overall"
@@ -1765,7 +1765,7 @@
     {
       "address": "7292 Greenridge Rd, Suite 108, Windsor, Colorado 80550",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=slingshot-aerospace#claims",
-      "corridor": "fusion-canyon",
+      "corridor": "plasma-prairie",
       "description": "Sells software and training tools for space domain awareness. Government and commercial satellite operators buy them.",
       "edition_groups": [
         "Overall"
@@ -1788,7 +1788,7 @@
     {
       "address": "3301 Lawrence St Suite #1, Denver, Colorado 80205",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=spekit#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Sells software for sales and revenue teams. The software puts training, answers and guidance inside the tools those teams already use.",
       "edition_groups": [
         "Overall"
@@ -1811,7 +1811,7 @@
     {
       "address": "1700 Broadway, Suite 1750, Denver, Colorado 80290",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=stack-infrastructure#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Builds and runs data centers. Cloud, technology and AI customers use them.",
       "edition_groups": [
         "Overall"
@@ -1957,7 +1957,7 @@
     },
     {
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=termscout#claims",
-      "corridor": "aero-plateau",
+      "corridor": "graviton-upland",
       "description": "Analyzes, benchmarks and certifies contracts as data. Software buyers and sellers use it to speed up deal reviews.",
       "edition_groups": [
         "Overall"
@@ -1975,7 +1975,7 @@
     {
       "address": "7750 N Union Blvd suite 204, Colorado Springs, Colorado 80920",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=the-ckd-dietitian#claims",
-      "corridor": "space-peak",
+      "corridor": "fluxon-ridge",
       "description": "Offers kidney-focused nutrition counseling, courses and guides. They are for people managing chronic kidney disease.",
       "edition_groups": [
         "Community Picks"
@@ -2014,7 +2014,7 @@
     {
       "address": "18860 Clarke Rd Unit 111, Parker, Colorado 80134",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=the-third-place-for-kids#claims",
-      "corridor": "aero-plateau",
+      "corridor": "graviton-upland",
       "description": "Runs a sensory-friendly community center. It is for families with neurodivergent and disabled children.",
       "edition_groups": [
         "Community Picks"
@@ -2075,7 +2075,7 @@
     {
       "address": "12250 E. Arapahoe Rd., Suite B, Centennial, Colorado 80112",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=true-anomaly#claims",
-      "corridor": "aero-plateau",
+      "corridor": "graviton-upland",
       "description": "Builds spacecraft and autonomy software. Defense customers use them to run and inspect assets in orbit.",
       "edition_groups": [
         "Overall"
@@ -2153,7 +2153,7 @@
     },
     {
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=upstream-ai#claims",
-      "corridor": "helios-mesa",
+      "corridor": "zeolite-plateau",
       "description": "Provides a compliance calendar and AI assistant. Small water and wastewater utilities use them to manage permits, reports and lab samples.",
       "edition_groups": [
         "Community Picks"
@@ -2171,7 +2171,7 @@
     {
       "address": "1755 Telstar Drive, Suite 501, Colorado Springs, Colorado 80920",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=venu-holding#claims",
-      "corridor": "space-peak",
+      "corridor": "fluxon-ridge",
       "description": "Owns and runs music venues, amphitheaters, restaurants and bars. They are for live entertainment audiences.",
       "edition_groups": [
         "Overall"
@@ -2209,7 +2209,7 @@
     {
       "address": "169 Pagosa Street, PAGOSA SPRINGS, Colorado 81147",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=voormi#claims",
-      "corridor": "therma-caldera",
+      "corridor": "therma-mesa",
       "description": "Makes performance apparel and sensor-equipped clothing. It sells them online and through its own stores.",
       "edition_groups": [
         "Community Picks"
@@ -2270,7 +2270,7 @@
     {
       "address": "10325 East 47th Ave., Denver, Colorado 80238",
       "claim_url": "https://coloradostartups.org/account/?claim=startup&target=xcimer-energy#claims",
-      "corridor": "genome-basin",
+      "corridor": "neuron-basin",
       "description": "Develops laser-driven inertial fusion to make clean power. It also develops lasers for defense uses.",
       "edition_groups": [
         "Overall"

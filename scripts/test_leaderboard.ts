@@ -140,12 +140,12 @@ test("test_real_tree_validates", () => {
 test("test_locked_corridor_slugs_are_allowed", () => {
   const expected: readonly string[] = [
     "photon-mountain",
-    "space-peak",
-    "fusion-canyon",
-    "genome-basin",
-    "aero-plateau",
-    "therma-caldera",
-    "helios-mesa",
+    "fluxon-ridge",
+    "plasma-prairie",
+    "neuron-basin",
+    "graviton-upland",
+    "therma-mesa",
+    "zeolite-plateau",
     "elsewhere",
   ];
   assert.deepEqual([...CORRIDOR_SLUGS], [...expected]);
@@ -171,12 +171,12 @@ test("test_corridor_lineup_is_synced_across_public_surfaces", () => {
   const slugs = [...CORRIDOR_SLUGS];
   const domains: readonly string[] = [
     "photonmountain.co",
-    "spacepeak.co",
-    "fusioncanyon.co",
-    "genomebasin.co",
-    "aeroplateau.co",
-    "thermacaldera.co",
-    "heliosmesa.co",
+    "fluxon-ridge.coloradostartups.org",
+    "plasma-prairie.coloradostartups.org",
+    "neuron-basin.coloradostartups.org",
+    "graviton-upland.coloradostartups.org",
+    "thermamesa.co",
+    "zeolite-plateau.coloradostartups.org",
   ];
   const paths: readonly string[] = [
     path.join(ROOT, "README.md"),

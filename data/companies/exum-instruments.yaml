@@ -6,7 +6,7 @@ sector: "Hardware and robotics"
 description: "Makes a desktop mass spectrometer for manufacturers and labs. It analyzes what elements make up solid materials."
 sources:
   - "https://www.exuminstruments.com/contact"
-corridor: genome-basin
+corridor: neuron-basin
 address: "747 Sheridan Blvd, Unit 9A, Denver, Colorado 80214"
 lat: 39.728369
 lon: -105.053326

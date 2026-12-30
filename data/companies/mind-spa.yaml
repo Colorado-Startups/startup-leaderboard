@@ -6,7 +6,7 @@ sector: "Health care"
 description: "Runs a mental health clinic with a focus on veterans and first responders. It offers magnetic stimulation, ketamine infusion, hyperbaric oxygen and psychotherapy."
 sources:
   - "https://mindspadenver.com"
-corridor: aero-plateau
+corridor: graviton-upland
 address: "5340 S. Quebec St., Suite 230S, Greenwood Village, Colorado 80111"
 lat: 39.620268
 lon: -104.903946

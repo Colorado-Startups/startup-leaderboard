@@ -174,12 +174,12 @@ export const DEFAULT_CLAIM_URL = "https://coloradostartups.org/account/#claims";
 
 export const CORRIDOR_SLUGS: readonly string[] = [
   "photon-mountain",
-  "space-peak",
-  "fusion-canyon",
-  "genome-basin",
-  "aero-plateau",
-  "therma-caldera",
-  "helios-mesa",
+  "fluxon-ridge",
+  "plasma-prairie",
+  "neuron-basin",
+  "graviton-upland",
+  "therma-mesa",
+  "zeolite-plateau",
   "elsewhere",
 ];
 

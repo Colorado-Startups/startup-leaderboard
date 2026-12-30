@@ -8,7 +8,7 @@ description: "Builds and runs AI data centers and GPU cloud capacity. It is for 
 sources:
   - "https://www.crusoe.ai/resources/newsroom/crusoe-expands-denver-hq"
   - "https://crusoe.ai"
-corridor: genome-basin
+corridor: neuron-basin
 address: "255 Fillmore Street, #400, Denver, Colorado 80206"
 lat: 39.720267
 lon: -104.953493

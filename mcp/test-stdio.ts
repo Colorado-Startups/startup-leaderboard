@@ -109,22 +109,22 @@ test("tools/list exposes the five read-only tools", async () => {
   const search = response?.result?.tools?.find((tool) => tool.name === "search_startups");
   assert.deepEqual(search?.inputSchema.properties.corridor?.enum, [
     "photon-mountain",
-    "space-peak",
-    "fusion-canyon",
-    "genome-basin",
-    "aero-plateau",
-    "therma-caldera",
-    "helios-mesa",
+    "fluxon-ridge",
+    "plasma-prairie",
+    "neuron-basin",
+    "graviton-upland",
+    "therma-mesa",
+    "zeolite-plateau",
     "elsewhere",
   ]);
   for (const text of [
     "photonmountain.co",
-    "spacepeak.co",
-    "fusioncanyon.co",
-    "genomebasin.co",
-    "aeroplateau.co",
-    "thermacaldera.co",
-    "heliosmesa.co",
+    "fluxon-ridge.coloradostartups.org",
+    "plasma-prairie.coloradostartups.org",
+    "neuron-basin.coloradostartups.org",
+    "graviton-upland.coloradostartups.org",
+    "thermamesa.co",
+    "zeolite-plateau.coloradostartups.org",
   ]) {
     assert.ok(search?.inputSchema.properties.corridor?.description?.includes(text), text);
   }

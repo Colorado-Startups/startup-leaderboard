@@ -6,7 +6,7 @@ sector: "Space and aerospace"
 description: "Develops a reusable satellite that can return to Earth so payloads can be retrieved after orbit."
 sources:
   - "https://luxaeterna.com"
-corridor: genome-basin
+corridor: neuron-basin
 address: "2300 E 76th Ave, Suite D400, Denver, Colorado 80229"
 lat: 39.834498
 lon: -104.95908

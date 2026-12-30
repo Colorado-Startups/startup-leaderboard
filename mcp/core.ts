@@ -36,20 +36,20 @@ export const CORRIDORS: readonly CorridorInfo[] = [
     domain: "photonmountain.co",
     coverage: "North and West Denver, Boulder, Golden, Arvada, and surrounding suburbs",
   },
-  { id: "space-peak", domain: "spacepeak.co", coverage: "Colorado Springs, Fountain" },
-  { id: "fusion-canyon", domain: "fusioncanyon.co", coverage: "Fort Collins, Loveland, Windsor" },
+  { id: "fluxon-ridge", domain: "fluxon-ridge.coloradostartups.org", coverage: "Colorado Springs, Fountain" },
+  { id: "plasma-prairie", domain: "plasma-prairie.coloradostartups.org", coverage: "Fort Collins, Loveland, Windsor" },
   {
-    id: "genome-basin",
-    domain: "genomebasin.co",
+    id: "neuron-basin",
+    domain: "neuron-basin.coloradostartups.org",
     coverage: "South and Central Denver, Fitzsimons / CU Anschutz (Aurora), Englewood, Lakewood, Littleton, and surrounding suburbs",
   },
   {
-    id: "aero-plateau",
-    domain: "aeroplateau.co",
+    id: "graviton-upland",
+    domain: "graviton-upland.coloradostartups.org",
     coverage: "DIA / CASP through Aurora to Centennial Airport (Centennial, Lone Tree, and surrounding suburbs)",
   },
-  { id: "therma-caldera", domain: "thermacaldera.co", coverage: "Durango / Southwest Colorado" },
-  { id: "helios-mesa", domain: "heliosmesa.co", coverage: "Grand Junction / Fruita / Palisade" },
+  { id: "therma-mesa", domain: "thermamesa.co", coverage: "Durango / Southwest Colorado" },
+  { id: "zeolite-plateau", domain: "zeolite-plateau.coloradostartups.org", coverage: "Grand Junction / Fruita / Palisade" },
   { id: "elsewhere", domain: "", coverage: "Colorado communities outside the 7 locked regions" },
 ];
 

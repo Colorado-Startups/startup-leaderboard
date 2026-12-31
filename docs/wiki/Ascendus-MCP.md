@@ -27,7 +27,7 @@ flowchart LR
 | Tool | Purpose |
 | --- | --- |
 | `search_startups` | Filter verified directory companies by words, sector, city, corridor slug, or edition group |
-| `top_growth` | Query honest status and verified standings for past-year economic activity (`revenue-growth`, `funding-growth`) |
+| `top_growth` | Query honest status and verified standings for the primary April 2027 `$220,000/yr` pre-tax cash-comp headcount track (`cash-comp`, default) plus legacy `revenue-growth` and `funding-growth` tracks |
 | `fan_favorites` | Query D1-backed 7-criteria Bayesian and 24-month decayed Fan Favorites standings |
 | `startup_profile` | Fetch first-party profile, corridor, founded year, and sources for one company ID |
 | `sector_stats` | Count verified Colorado companies by sector |

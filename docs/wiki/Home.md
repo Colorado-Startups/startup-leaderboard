@@ -5,7 +5,7 @@ Ascendus is a Hero Agent run by Colorado Startups. It is read-only, powered by A
 ```mermaid
 flowchart LR
   DIR["🏢 115 Verified Companies<br/>(A to Z, First-Party HTTPS)"] --> CFG["⚙️ leaderboard.config.yaml<br/>+ product.lock (Leaderbeard)"]
-  IN["🌱 March Private D1 Intake<br/>Past-Year Economic Activity ($)<br/>+ Verified Account & Turnstile Ratings"] -->|"Maintainer Verifies"| PUB["🏆 April Public Reveal<br/>Banded Ranges + 24m Decay Bayesian"]
+  IN["🌱 March Private D1 Intake<br/>Past-Year $220K+ Cash-Comp Headcount<br/>+ Verified Account & Turnstile Ratings"] -->|"Maintainer Verifies"| PUB["🏆 April Public Reveal<br/>Banded Ranges + 24m Decay Bayesian"]
   PUB --> PURGE["🧹 90-Day Worker Purge<br/>Raw Financials Deleted"]
   PUB --> WEB["🌐 coloradostartups.org/leaderboard/"]
   PUB --> MCP["🤖 Dual-Spec Ascendus /mcp<br/>2026-07-28 + 2025-06-18"]
@@ -22,7 +22,7 @@ flowchart LR
 | Page | Covers |
 | --- | --- |
 | [Home](Home) | Dataset snapshot, regions, sectors, architecture guards, and Board `#22` links |
-| [Dual-Pillar Scoring](Dual-Pillar-Scoring) | Past-year verified economic activity (`Revenue + Fundraised Amount + Costs`, `$`) and 7-criteria Bayesian World Impact Karma |
+| [Dual-Pillar Scoring](Dual-Pillar-Scoring) | April 2027 `$220,000/yr` pre-tax cash-comp headcount (`Startup < 50 FTE` / `Growth >= 50 FTE`, ranges only) and 7-criteria Bayesian World Impact Karma |
 | [Ascendus MCP](Ascendus-MCP) | Dual-spec `2026-07-28` (`server/discover`) and `2025-06-18` (`initialize`), stdio, and OIDC registry |
 
 ## 📊 Dataset Snapshot
@@ -36,7 +36,7 @@ flowchart LR
 | Street-pinned coordinates | 73 / 115 |
 | Companies with founded year | 31 / 115 |
 | Fan Favorites | `collecting` (0 entries, quorum `N >= 5`) |
-| Next verified reveal | The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs). |
+| Next verified reveal | The April 2027 verified edition will rank companies in Startup (< 50 FTE) and Growth (>= 50 FTE) peer tiers by past-year employees paid strictly over $220,000/yr in pre-tax cash compensation (salary, cash bonuses, and cash proceeds from company stock sold that year; unsold equity excluded), published as ranges only. |
 | Upstream engine pin | `Colorado-Startups/leaderbeard@6690987` |
 
 ## 🗺️ Regions
@@ -112,7 +112,7 @@ Cities with 2 or more listed companies across 30 distinct headquarters.
 | Tracker | Link |
 | --- | --- |
 | Board `#22` | [Startup Leaderboard Project Board](https://github.com/orgs/Colorado-Startups/projects/22) |
-| Issue `#6` | [March 2027 verified past-year economic activity intake cycle](https://github.com/Colorado-Startups/startup-leaderboard/issues/6) |
+| Issue `#6` | [March 2027 verified $220K+ cash-comp headcount intake cycle](https://github.com/Colorado-Startups/startup-leaderboard/issues/6) |
 | Issue `#7` | [Publish Bayesian 7-criteria Startup Karma once N >= 5 quorum is met](https://github.com/Colorado-Startups/startup-leaderboard/issues/7) |
 | Verification and 90-day purge runbook | [ops/runbooks/promote-submissions.md](https://github.com/Colorado-Startups/website/blob/main/ops/runbooks/promote-submissions.md) |
 | All Issues | [Repository Issues](https://github.com/Colorado-Startups/startup-leaderboard/issues) |

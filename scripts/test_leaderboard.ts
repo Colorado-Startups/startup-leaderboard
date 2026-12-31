@@ -12,15 +12,24 @@ import { fileURLToPath } from "node:url";
 
 import {
   BANNED_SOURCE_HOSTS,
+  CASH_COMP_THRESHOLD_USD,
   COLORADO_ABBREVIATION,
   CORRIDOR_SLUGS,
+  DENVER_COMFORTABLE_LIVING_USD,
+  EDITION_TIERS,
+  EDITION_TRACKS,
   EXPECTED_CRITERIA,
   FORBIDDEN_WORDS,
+  GROWTH_TIER_MIN_FTE,
+  HIGH_COMP_RANGES,
+  MIN_HIGH_COMP_EMPLOYEES,
+  REVENUE_RANGES,
   bayesianScore,
   canonicalJson,
   loadJson,
   normalizedHost,
   parseCompanyYaml,
+  parseEditionYaml,
   readData,
   textFindings,
   validateAndMaybeWrite,
@@ -237,6 +246,260 @@ test("test_unranked_honorees_guard", () => {
   };
   const findings = validateEdition(edition, "test.yaml", new Set(["sample"]));
   assert.ok(findings.some((finding) => finding.includes("unranked")));
+});
+
+test("test_cash_comp_constants_match_website_contract", () => {
+  assert.equal(DENVER_COMFORTABLE_LIVING_USD, 108_992);
+  assert.equal(CASH_COMP_THRESHOLD_USD, 220_000);
+  assert.equal(MIN_HIGH_COMP_EMPLOYEES, 1);
+  assert.equal(GROWTH_TIER_MIN_FTE, 50);
+  assert.deepEqual([...HIGH_COMP_RANGES], ["1-4", "5-14", "15-49", "50-149", "150-plus"]);
+  assert.deepEqual([...REVENUE_RANGES], ["under-1m", "1m-5m", "5m-20m", "20m-100m", "over-100m"]);
+  assert.deepEqual([...EDITION_TIERS], ["startup", "growth"]);
+  assert.deepEqual([...EDITION_TRACKS], ["cash-comp", "revenue", "funding", "fan-favorite"]);
+});
+
+test("test_ranked_edition_validates_cash_comp_and_legacy_fields", () => {
+  const companyIds = new Set(["a", "b", "c", "d", "e", "legacy"]);
+  const yaml = [
+    "id: 2027-verified",
+    'title: "2027 Verified"',
+    "kind: ranked",
+    'published: "2027-04-06"',
+    'summary: "Verified past-year cash-comp headcount edition."',
+    'method: "Verified against private payroll records."',
+    "entries:",
+    "  - company: a",
+    "    group: Overall",
+    "    rank: 1",
+    "    tier: startup",
+    "    high_comp_range: 1-4",
+    "    track: cash-comp",
+    "  - company: b",
+    "    group: Overall",
+    "    rank: 2",
+    "    tier: startup",
+    "    high_comp_range: 5-14",
+    "    track: cash-comp",
+    "  - company: c",
+    "    group: Overall",
+    "    rank: 3",
+    "    tier: startup",
+    "    high_comp_range: 15-49",
+    "    track: cash-comp",
+    "  - company: d",
+    "    group: Overall",
+    "    rank: 1",
+    "    tier: growth",
+    "    high_comp_range: 50-149",
+    "    track: cash-comp",
+    "  - company: e",
+    "    group: Overall",
+    "    rank: 2",
+    "    tier: growth",
+    "    high_comp_range: 150-plus",
+    "    track: cash-comp",
+    "  - company: legacy",
+    "    group: Legacy",
+    "    rank: 1",
+    "    tier: growth",
+    "    revenue_range: 5m-20m",
+    "    growth_pct: 42.5",
+    "    funding_growth_pct: 12.5",
+    '    funding_range: "$5M to $20M"',
+    "    track: revenue",
+    "",
+  ].join("\n");
+  const [edition, errors] = parseEditionYaml(yaml, "2027-verified.yaml");
+  assert.deepEqual(errors, []);
+  assert.deepEqual(validateEdition(edition, "2027-verified.yaml", companyIds), []);
+
+  for (const track of ["revenue", "funding", "fan-favorite"] as const) {
+    const withTrack: EditionRecord = {
+      ...edition,
+      entries: [{ company: "a", group: "Overall", rank: 1, track }],
+    };
+    assert.deepEqual(validateEdition(withTrack, "2027-verified.yaml", companyIds), [], track);
+  }
+});
+
+test("test_ranked_and_honorees_editions_reject_invalid_fields_and_metadata", () => {
+  const companyIds = new Set(["sample"]);
+  const baseRanked: EditionRecord = {
+    id: "2027-verified",
+    title: "2027 Verified",
+    kind: "ranked",
+    published: "2027-04-06",
+    summary: "Summary.",
+    method: "Method.",
+    entries: [
+      {
+        company: "sample",
+        group: "Overall",
+        rank: 1,
+        tier: "startup",
+        high_comp_range: "1-4",
+        track: "cash-comp",
+      },
+    ],
+  };
+
+  for (const badRank of [0, -1, 1.5, "1", undefined]) {
+    const e: EditionRecord = {
+      ...baseRanked,
+      entries: [{ company: "sample", group: "Overall", rank: badRank }],
+    };
+    assert.ok(
+      validateEdition(e, "2027-verified.yaml", companyIds).some((f) => f.includes("integer rank")),
+      `bad rank ${String(badRank)}`,
+    );
+  }
+
+  for (const badRange of ["2-3", "150+", 5]) {
+    const e: EditionRecord = {
+      ...baseRanked,
+      entries: [{ company: "sample", group: "Overall", rank: 1, high_comp_range: badRange }],
+    };
+    assert.ok(
+      validateEdition(e, "2027-verified.yaml", companyIds).some((f) => f.includes("high_comp_range")),
+      `bad high_comp_range ${String(badRange)}`,
+    );
+  }
+
+  for (const badTier of ["enterprise", "Startup"]) {
+    const e: EditionRecord = {
+      ...baseRanked,
+      entries: [{ company: "sample", group: "Overall", rank: 1, tier: badTier }],
+    };
+    assert.ok(
+      validateEdition(e, "2027-verified.yaml", companyIds).some((f) => f.includes("tier must be")),
+      `bad tier ${badTier}`,
+    );
+  }
+
+  for (const badTrack of ["unknown", "revenue-growth"]) {
+    const e: EditionRecord = {
+      ...baseRanked,
+      entries: [{ company: "sample", group: "Overall", rank: 1, track: badTrack }],
+    };
+    assert.ok(
+      validateEdition(e, "2027-verified.yaml", companyIds).some((f) => f.includes("track must be")),
+      `bad track ${badTrack}`,
+    );
+  }
+
+  const badRevenueRange: EditionRecord = {
+    ...baseRanked,
+    entries: [{ company: "sample", group: "Overall", rank: 1, revenue_range: "under-500k" }],
+  };
+  assert.ok(
+    validateEdition(badRevenueRange, "2027-verified.yaml", companyIds).some((f) =>
+      f.includes("revenue_range"),
+    ),
+  );
+
+  for (const badPct of [Infinity, NaN, "42"]) {
+    const eGrowth: EditionRecord = {
+      ...baseRanked,
+      entries: [{ company: "sample", group: "Overall", rank: 1, growth_pct: badPct }],
+    };
+    assert.ok(
+      validateEdition(eGrowth, "2027-verified.yaml", companyIds).some((f) => f.includes("growth_pct")),
+    );
+    const eFunding: EditionRecord = {
+      ...baseRanked,
+      entries: [{ company: "sample", group: "Overall", rank: 1, funding_growth_pct: badPct }],
+    };
+    assert.ok(
+      validateEdition(eFunding, "2027-verified.yaml", companyIds).some((f) =>
+        f.includes("funding_growth_pct"),
+      ),
+    );
+  }
+
+  for (const badFundingRange of ["", "   ", "x".repeat(61)]) {
+    const e: EditionRecord = {
+      ...baseRanked,
+      entries: [{ company: "sample", group: "Overall", rank: 1, funding_range: badFundingRange }],
+    };
+    assert.ok(
+      validateEdition(e, "2027-verified.yaml", companyIds).some((f) => f.includes("funding_range")),
+    );
+  }
+
+  const rawHeadcountKey: EditionRecord = {
+    ...baseRanked,
+    entries: [{ company: "sample", group: "Overall", rank: 1, high_comp_employees_over_220k: 12 }],
+  };
+  assert.ok(
+    validateEdition(rawHeadcountKey, "2027-verified.yaml", companyIds).some((f) =>
+      f.includes("unknown key(s): high_comp_employees_over_220k"),
+    ),
+  );
+
+  for (const [key, val] of Object.entries({
+    rank: 1,
+    high_comp_range: "1-4",
+    tier: "startup",
+    track: "cash-comp",
+    revenue_range: "1m-5m",
+    growth_pct: 10,
+    funding_range: "$1M to $5M",
+  })) {
+    const honorees: EditionRecord = {
+      ...baseRanked,
+      kind: "honorees",
+      entries: [{ company: "sample", group: "Overall", [key]: val }],
+    };
+    assert.ok(
+      validateEdition(honorees, "test.yaml", companyIds).some((f) => f.includes("unranked")),
+      `honorees rejects ${key}`,
+    );
+  }
+
+  assert.ok(
+    validateEdition({ ...baseRanked, published: "2027-02-30" }, "2027-verified.yaml", companyIds).some((f) =>
+      f.includes("valid YYYY-MM-DD"),
+    ),
+  );
+  assert.ok(
+    validateEdition({ ...baseRanked, id: "Bad Slug!" }, "2027-verified.yaml", companyIds).some((f) =>
+      f.includes("id must be a lowercase slug"),
+    ),
+  );
+  assert.ok(
+    validateEdition(
+      { ...baseRanked, entries: [{ company: "sample", group: "g".repeat(61), rank: 1 }] },
+      "2027-verified.yaml",
+      companyIds,
+    ).some((f) => f.includes("group must be")),
+  );
+});
+
+test("test_rubric_validator_enforces_cash_comp_track", () => {
+  const rubric = loadJson<RubricDoc>(path.join(ROOT, "rubric", "tracks.json"));
+  assert.deepEqual(validateRubric(rubric), []);
+
+  const missingTrack: RubricDoc = {
+    ...rubric,
+    tracks: (rubric.tracks ?? []).filter((t) => t.id !== "cash-comp"),
+  };
+  assert.ok(validateRubric(missingTrack).some((f) => f.includes("missing track cash-comp")));
+
+  const badThreshold = structuredClone(rubric);
+  const cc1 = badThreshold.tracks?.find((t) => t.id === "cash-comp") as Record<string, unknown>;
+  (cc1["benchmark"] as Record<string, unknown>)["cash_comp_threshold_usd"] = 100_000;
+  assert.ok(validateRubric(badThreshold).some((f) => f.includes("cash_comp_threshold_usd")));
+
+  const badMinFte = structuredClone(rubric);
+  const cc2 = badMinFte.tracks?.find((t) => t.id === "cash-comp") as Record<string, unknown>;
+  (cc2["eligibility"] as Record<string, unknown>)["growth_tier_min_fte"] = 100;
+  assert.ok(validateRubric(badMinFte).some((f) => f.includes("growth_tier_min_fte")));
+
+  const badRanges = structuredClone(rubric);
+  const cc3 = badRanges.tracks?.find((t) => t.id === "cash-comp") as Record<string, unknown>;
+  (cc3["publication"] as Record<string, unknown>)["high_comp_ranges"] = ["1-10", "11-plus"];
+  assert.ok(validateRubric(badRanges).some((f) => f.includes("high_comp_ranges")));
 });
 
 test("test_ranked_edition_requires_integer_rank", () => {
@@ -554,6 +817,9 @@ test("test_payload_shape_for_mcp", () => {
   );
   assert.equal(payload.latest_edition_status, "unranked honorees");
   assert.ok(payload.april_verified_edition.includes("will rank companies"));
+  assert.ok(payload.april_verified_edition.includes("$220,000/yr"));
+  assert.ok(payload.april_verified_edition.includes("cash compensation"));
+  assert.equal(payload.april_verified_edition.includes("Revenue + Fundraised Amount + Costs"), false);
 });
 
 test("test_forbidden_terms_detector", () => {
@@ -702,6 +968,15 @@ test("test_wiki_files_are_current_and_complete", () => {
       assert.ok(content.includes("Ascendus is a Hero Agent run by Colorado Startups. It is read-only, powered by AI, can make mistakes, and answers only from Colorado Startup Leaderboard data."), name);
     }
     assert.ok(!/3-year/i.test(content), `stale 3-year wording in ${name}`);
+    assert.ok(
+      !content.includes("Revenue + Fundraised Amount + Costs"),
+      `stale economic activity wording in ${name}`,
+    );
+  }
+
+  const dualPillar = fs.readFileSync(path.join(ROOT, "docs", "wiki", "Dual-Pillar-Scoring.md"), "utf8");
+  for (const token of ["$220,000/yr", "1-4", "150-plus", "cash-comp", "< 50 FTE", ">= 50 FTE"]) {
+    assert.ok(dualPillar.includes(token), `Dual-Pillar-Scoring.md missing ${token}`);
   }
 
   const home = fs.readFileSync(path.join(ROOT, "docs", "wiki", "Home.md"), "utf8");

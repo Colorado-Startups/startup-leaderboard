@@ -7,8 +7,13 @@ keeperName: Ascendus
 coreRegisterOnly: false
 
 proof:
-  metricName: "Past-Year Economic Activity ($ = Revenue + Fundraised + Costs)"
-  unit: usd
+  metricName: "Past-Year $220,000/yr Pre-Tax Cash-Comp Headcount (Startup < 50 FTE / Growth >= 50 FTE)"
+  unit: employees_over_220k_usd
+  thresholdUsd: 220000
+  denverComfortableLivingUsd: 108992
+  minQualifyingEmployees: 1
+  growthTierMinFte: 50
+  publicRanges: ["1-4", "5-14", "15-49", "50-149", "150-plus"]
   rollingYears: 1
   intakeMonth: March
   revealMonth: April

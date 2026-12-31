@@ -1,5 +1,5 @@
 {
-  "april_verified_edition": "The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs).",
+  "april_verified_edition": "The April 2027 verified edition will rank companies in Startup (< 50 FTE) and Growth (>= 50 FTE) peer tiers by past-year employees paid strictly over $220,000/yr in pre-tax cash compensation (salary, cash bonuses, and cash proceeds from company stock sold that year; unsold equity excluded), published as ranges only.",
   "companies": [
     {
       "address": "2000 Central Ave, Suite 100, Boulder, Colorado 80301",
@@ -2916,6 +2916,62 @@
   "schema_version": 1,
   "tracks": [
     {
+      "benchmark": {
+        "cash_comp_threshold_usd": 220000,
+        "denver_comfortable_living_usd": 108992,
+        "multiplier": 2,
+        "source": "SmartAsset Denver single-adult comfortable-living salary (50/30/20 rule)"
+      },
+      "eligibility": {
+        "growth_tier_min_fte": 50,
+        "headquarters_or_office": "Colorado",
+        "tier_rules": {
+          "growth": "50+ FTE",
+          "startup": "under 50 FTE"
+        },
+        "tiers": [
+          "startup",
+          "growth"
+        ]
+      },
+      "id": "cash-comp",
+      "intake": {
+        "closes_date": "2027-03-31",
+        "opens_month": "March",
+        "reveal_month": "early April",
+        "submission_type": "private"
+      },
+      "kind": "verified-growth",
+      "metric": "Past-year employees paid strictly over $220,000/yr in total pre-tax cash compensation (salary, cash bonuses, and cash proceeds from company stock sold that year; unsold or paper equity excluded)",
+      "minimum_qualifying_employees": 1,
+      "name": "Cash-Comp Headcount ($220K+)",
+      "publication": {
+        "high_comp_display": "range_only",
+        "high_comp_ranges": [
+          "1-4",
+          "5-14",
+          "15-49",
+          "50-149",
+          "150-plus"
+        ],
+        "raw_financials_retention": "purged 90 days post-publish"
+      },
+      "ranking_direction": "descending",
+      "tie_break": [
+        "fte_headcount descending",
+        "legal_name A to Z"
+      ],
+      "verification": {
+        "accepted_methods": [
+          "payroll records",
+          "accountant attestation",
+          "first-party financial records"
+        ],
+        "required": true
+      },
+      "window_years": 1
+    },
+    {
       "eligibility": {
         "headquarters_or_office": "Colorado",
         "tiers": [
@@ -2930,14 +2986,15 @@
         "submission_type": "private"
       },
       "kind": "verified-growth",
-      "metric": "Past-year verified economic activity: Revenue + Fundraised Amount + Costs ($)",
-      "name": "Revenue Growth",
+      "metric": "Legacy compatibility track superseded by cash-comp for the April 2027 verified edition; preserved for older rows and reference worker compatibility",
+      "name": "Revenue Growth (Legacy)",
       "publication": {
         "growth_percentage_display": "exact",
         "raw_financials_retention": "purged 90 days post-publish",
         "revenue_display": "range_only"
       },
       "ranking_direction": "descending",
+      "status": "legacy",
       "verification": {
         "accepted_methods": [
           "audited financials",
@@ -2963,14 +3020,15 @@
         "submission_type": "private"
       },
       "kind": "verified-growth",
-      "metric": "Past-year verified fundraised amount and total ($)",
-      "name": "Funding Growth",
+      "metric": "Legacy compatibility track superseded by cash-comp for the April 2027 verified edition; preserved for older rows and reference worker compatibility",
+      "name": "Funding Growth (Legacy)",
       "publication": {
         "funding_total_display": "exact_when_verified",
         "growth_percentage_display": "exact",
         "raw_financials_retention": "purged 90 days post-publish"
       },
       "ranking_direction": "descending",
+      "status": "legacy",
       "verification": {
         "accepted_methods": [
           "SEC Form D",

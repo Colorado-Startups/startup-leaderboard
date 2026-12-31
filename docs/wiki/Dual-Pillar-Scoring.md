@@ -4,8 +4,8 @@ Ascendus is a Hero Agent run by Colorado Startups. It is read-only, powered by A
 
 ```mermaid
 flowchart LR
-  L1["Layer 1: Verified Startup Directory (A to Z, unranked)"] --> Q["2D Proof ($) x Startup Karma Standings"]
-  L2["Layer 2: Past-Year Verified Economic Activity ($) (March -> April, 90d purge)"] --> Q
+  L1["Layer 1: Verified Startup Directory (A to Z, unranked)"] --> Q["2D Proof ($220K+ Cash-Comp) x Startup Karma Standings"]
+  L2["Layer 2: Past-Year $220,000/yr Pre-Tax Cash-Comp Headcount (March -> April, 90d purge)"] --> Q
   L3["Layer 3: Startup Karma (7 criteria, C=3.0, m=10, 24m decay, N>=5 top-public)"] --> Q
   classDef blue fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
   classDef green fill:#DCFCE7,stroke:#16A34A,color:#14532D
@@ -13,15 +13,21 @@ flowchart LR
   class Q green
 ```
 
-## 💰 Pillar 1: Past-Year Verified Economic Activity (`$`)
+## 💰 Pillar 1: Past-Year $220,000/yr Pre-Tax Cash-Comp Headcount
 
 | Rule | Policy |
 | --- | --- |
-| Window | Past `1` year verified economic activity (`Revenue + Fundraised Amount + Costs`, `$`) and verified funding total (`$`) |
-| Intake month | March via private Cloudflare D1 intake (`coloradostartups.org/leaderboard/nominate/`); nominations remain open through March 31, 2027 |
-| Reveal month | Early April after maintainer verification of private D1 submissions using the local Wrangler/Cloudflare OAuth script ([`review-submissions.mjs`](https://github.com/Colorado-Startups/website/blob/main/scripts/leaderboard/review-submissions.mjs)) |
-| Raw retention | All raw `proof_submissions` / nomination financials purge `90` days post-publish while preserving banded public ranges ([`promote-submissions.md`](https://github.com/Colorado-Startups/website/blob/main/ops/runbooks/promote-submissions.md)) |
-| Git boundary | Zero raw financial sheets, contracts, or unverified dollar totals enter git |
+| Metric (`high_comp_employees_over_220k`) | Employees paid strictly over `$220,000/yr` in total pre-tax cash compensation during the reporting year (salary, cash bonuses, and cash proceeds from company stock sold that year; unsold or paper equity excluded) |
+| Benchmark | `2x` SmartAsset's Denver single-adult comfortable-living salary (`$108,992/yr`, 50/30/20 rule), rounded to `$220,000/yr` |
+| Eligibility floor | Minimum `1` qualifying employee (`0`, negative, fractional, and non-finite counts return `null`) |
+| Peer tiers | Startup (`< 50 FTE`) and Growth (`>= 50 FTE`) |
+| Tie-break | Total `fte_headcount` high to low, then `legal_name` A to Z |
+| Public display | `high_comp_range` only (`1-4`, `5-14`, `15-49`, `50-149`, `150-plus`) with `track: "cash-comp"`; never exact headcounts |
+| Legacy compatibility | Older `revenue_range` (`under-1m` to `over-100m`), `growth_pct`, `funding_growth_pct`, `funding_range`, and `track` values (`revenue`, `funding`, `fan-favorite`) remain accepted by `validateEdition()` |
+| Intake window | March via private Cloudflare D1 intake (`coloradostartups.org/leaderboard/nominate/`); nominations remain open through March 31, 2027 |
+| Reveal month | Early April 2027 after maintainer verification of private D1 submissions using the local Wrangler/Cloudflare OAuth script ([`review-submissions.mjs`](https://github.com/Colorado-Startups/website/blob/main/scripts/leaderboard/review-submissions.mjs)) |
+| Raw retention | All 12 sensitive payload fields (including `high_comp_employees_over_220k` and `fte_headcount`) purge `90` days post-publish; unclaimed rows sweep at `180` days ([`promote-submissions.md`](https://github.com/Colorado-Startups/website/blob/main/ops/runbooks/promote-submissions.md)) |
+| Git boundary | Zero raw payroll records, financial sheets, exact headcounts, or contact details enter git |
 
 ## ⭐ Pillar 2: Startup Karma (7 Criteria)
 

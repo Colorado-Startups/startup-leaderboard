@@ -41,6 +41,13 @@ export interface EditionEntry {
   company?: unknown;
   group?: unknown;
   rank?: unknown;
+  tier?: unknown;
+  high_comp_range?: unknown;
+  growth_pct?: unknown;
+  revenue_range?: unknown;
+  funding_growth_pct?: unknown;
+  funding_range?: unknown;
+  track?: unknown;
   [key: string]: unknown;
 }
 
@@ -236,7 +243,60 @@ export const FORBIDDEN_WORDS = new RegExp(`\\b(${FORBIDDEN_TERMS.join("|")})\\b`
 export const COLORADO_ABBREVIATION = new RegExp(`\\b${"C"}${"O"}\\b`);
 const DASHES: readonly string[] = ["\u2014", "\u2013"];
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const KEY_VALUE = /^([A-Za-z0-9_-]+):\s*(.*)$/;
+
+export const DENVER_COMFORTABLE_LIVING_USD = 108_992;
+export const CASH_COMP_THRESHOLD_USD = 220_000;
+export const MIN_HIGH_COMP_EMPLOYEES = 1;
+export const GROWTH_TIER_MIN_FTE = 50;
+
+export const HIGH_COMP_RANGES: readonly string[] = [
+  "1-4",
+  "5-14",
+  "15-49",
+  "50-149",
+  "150-plus",
+];
+
+export const REVENUE_RANGES: readonly string[] = [
+  "under-1m",
+  "1m-5m",
+  "5m-20m",
+  "20m-100m",
+  "over-100m",
+];
+
+export const EDITION_TIERS: readonly string[] = ["startup", "growth"];
+
+export const EDITION_TRACKS: readonly string[] = [
+  "cash-comp",
+  "revenue",
+  "funding",
+  "fan-favorite",
+];
+
+export const VERIFIED_ENTRY_KEYS: ReadonlySet<string> = new Set([
+  "tier",
+  "high_comp_range",
+  "growth_pct",
+  "revenue_range",
+  "funding_growth_pct",
+  "funding_range",
+  "track",
+]);
+
+function isIsoDate(raw: unknown): boolean {
+  if (typeof raw !== "string" || !DATE_PATTERN.test(raw)) return false;
+  const [y, m, d] = raw.split("-").map(Number);
+  if (y === undefined || m === undefined || d === undefined) return false;
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return (
+    dt.getUTCFullYear() === y &&
+    dt.getUTCMonth() === m - 1 &&
+    dt.getUTCDate() === d
+  );
+}
 
 export const EXPECTED_CRITERIA: readonly string[] = [
   "product_innovation",
@@ -701,11 +761,26 @@ export function validateEdition(data: EditionRecord, filePath: string, companyId
       findings.push(`${filePath}: missing required key ${key}`);
     }
   }
+  if (Object.hasOwn(data, "id") && (typeof data.id !== "string" || !SLUG_PATTERN.test(data.id))) {
+    findings.push(`${filePath}: id must be a lowercase slug`);
+  }
+  if (
+    Object.hasOwn(data, "title") &&
+    (typeof data.title !== "string" || data.title.length < 1 || data.title.length > 120)
+  ) {
+    findings.push(`${filePath}: title must be a string between 1 and 120 characters`);
+  }
   if (data.kind !== "honorees" && data.kind !== "ranked") {
     findings.push(`${filePath}: kind must be honorees or ranked`);
   }
-  if (typeof data.published !== "string" || !DATE_PATTERN.test(data.published)) {
-    findings.push(`${filePath}: published must use YYYY-MM-DD`);
+  if (!isIsoDate(data.published)) {
+    findings.push(`${filePath}: published must be a valid YYYY-MM-DD calendar date`);
+  }
+  if (Object.hasOwn(data, "summary") && (typeof data.summary !== "string" || data.summary.length > 400)) {
+    findings.push(`${filePath}: summary must be a string up to 400 characters`);
+  }
+  if (Object.hasOwn(data, "method") && (typeof data.method !== "string" || data.method.length > 1200)) {
+    findings.push(`${filePath}: method must be a string up to 1200 characters`);
   }
   const entries = data.entries;
   if (!Array.isArray(entries) || entries.length === 0) {
@@ -727,8 +802,8 @@ export function validateEdition(data: EditionRecord, filePath: string, companyId
       findings.push(`${where}: unknown company ${JSON.stringify(company)}`);
     }
     const group = entryObj.group;
-    if (typeof group !== "string" || group.length === 0) {
-      findings.push(`${where}: group must be a non-empty string`);
+    if (typeof group !== "string" || group.length < 1 || group.length > 60) {
+      findings.push(`${where}: group must be a non-empty string up to 60 characters`);
     }
     const pairKey = `${String(company)}\0${String(group)}`;
     if (seenPairs.has(pairKey)) {
@@ -737,20 +812,84 @@ export function validateEdition(data: EditionRecord, filePath: string, companyId
     seenPairs.add(pairKey);
 
     const entryKeys = Object.keys(entryObj);
-    const rankingKeys = entryKeys.filter((k) => RANKING_KEYS.has(k)).sort(compareCodeUnits);
-    const allowed = new Set<string>(["company", "group", "rank"]);
     if (data.kind === "honorees") {
-      for (const rk of RANKING_KEYS) allowed.add(rk);
-    }
-    const unknown = entryKeys.filter((k) => !allowed.has(k)).sort(compareCodeUnits);
-    if (unknown.length > 0) {
-      findings.push(`${where}: unknown key(s): ${unknown.join(", ")}`);
-    }
-    if (data.kind === "honorees" && rankingKeys.length > 0) {
-      findings.push(`${where}: honorees editions are unranked, so ranking fields are not allowed`);
-    }
-    if (data.kind === "ranked" && (typeof entryObj.rank !== "number" || !Number.isInteger(entryObj.rank))) {
-      findings.push(`${where}: ranked editions need an integer rank`);
+      const restrictedKeys = entryKeys
+        .filter((k) => RANKING_KEYS.has(k) || VERIFIED_ENTRY_KEYS.has(k))
+        .sort(compareCodeUnits);
+      const allowed = new Set<string>(["company", "group", ...RANKING_KEYS, ...VERIFIED_ENTRY_KEYS]);
+      const unknown = entryKeys.filter((k) => !allowed.has(k)).sort(compareCodeUnits);
+      if (unknown.length > 0) {
+        findings.push(`${where}: unknown key(s): ${unknown.join(", ")}`);
+      }
+      if (restrictedKeys.length > 0) {
+        findings.push(
+          `${where}: honorees editions are unranked, so ranking and verified metric fields are not allowed`,
+        );
+      }
+    } else if (data.kind === "ranked") {
+      const allowed = new Set<string>(["company", "group", "rank", ...VERIFIED_ENTRY_KEYS]);
+      const unknown = entryKeys.filter((k) => !allowed.has(k)).sort(compareCodeUnits);
+      if (unknown.length > 0) {
+        findings.push(`${where}: unknown key(s): ${unknown.join(", ")}`);
+      }
+      if (
+        typeof entryObj.rank !== "number" ||
+        !Number.isInteger(entryObj.rank) ||
+        entryObj.rank <= 0
+      ) {
+        findings.push(`${where}: ranked editions need a positive integer rank`);
+      }
+      if (
+        Object.hasOwn(entryObj, "tier") &&
+        (typeof entryObj.tier !== "string" || !EDITION_TIERS.includes(entryObj.tier))
+      ) {
+        findings.push(`${where}: tier must be one of: ${EDITION_TIERS.join(", ")}`);
+      }
+      if (
+        Object.hasOwn(entryObj, "high_comp_range") &&
+        (typeof entryObj.high_comp_range !== "string" ||
+          !HIGH_COMP_RANGES.includes(entryObj.high_comp_range))
+      ) {
+        findings.push(
+          `${where}: high_comp_range must be one of: ${HIGH_COMP_RANGES.join(", ")}`,
+        );
+      }
+      if (
+        Object.hasOwn(entryObj, "growth_pct") &&
+        (typeof entryObj.growth_pct !== "number" || !Number.isFinite(entryObj.growth_pct))
+      ) {
+        findings.push(`${where}: growth_pct must be a finite number`);
+      }
+      if (
+        Object.hasOwn(entryObj, "revenue_range") &&
+        (typeof entryObj.revenue_range !== "string" ||
+          !REVENUE_RANGES.includes(entryObj.revenue_range))
+      ) {
+        findings.push(
+          `${where}: revenue_range must be one of: ${REVENUE_RANGES.join(", ")}`,
+        );
+      }
+      if (
+        Object.hasOwn(entryObj, "funding_growth_pct") &&
+        (typeof entryObj.funding_growth_pct !== "number" ||
+          !Number.isFinite(entryObj.funding_growth_pct))
+      ) {
+        findings.push(`${where}: funding_growth_pct must be a finite number`);
+      }
+      if (
+        Object.hasOwn(entryObj, "funding_range") &&
+        (typeof entryObj.funding_range !== "string" ||
+          entryObj.funding_range.trim().length < 1 ||
+          entryObj.funding_range.length > 60)
+      ) {
+        findings.push(`${where}: funding_range must be a non-empty string up to 60 characters`);
+      }
+      if (
+        Object.hasOwn(entryObj, "track") &&
+        (typeof entryObj.track !== "string" || !EDITION_TRACKS.includes(entryObj.track))
+      ) {
+        findings.push(`${where}: track must be one of: ${EDITION_TRACKS.join(", ")}`);
+      }
     }
   }
   return findings;
@@ -768,9 +907,46 @@ export function validateRubric(doc: RubricDoc): string[] {
       byId.set(track.id, track);
     }
   }
-  for (const trackId of ["revenue-growth", "funding-growth", "fan-favorites"] as const) {
+  for (const trackId of ["cash-comp", "revenue-growth", "funding-growth", "fan-favorites"] as const) {
     if (!byId.has(trackId)) {
       findings.push(`rubric/tracks.json: missing track ${trackId}`);
+    }
+  }
+
+  const cashComp = byId.get("cash-comp");
+  if (cashComp) {
+    const benchmark = (cashComp["benchmark"] ?? {}) as Record<string, unknown>;
+    const eligibility = (cashComp["eligibility"] ?? {}) as Record<string, unknown>;
+    const publication = (cashComp["publication"] ?? {}) as Record<string, unknown>;
+    if (benchmark["denver_comfortable_living_usd"] !== DENVER_COMFORTABLE_LIVING_USD) {
+      findings.push(
+        `rubric/tracks.json: cash-comp benchmark.denver_comfortable_living_usd must be ${DENVER_COMFORTABLE_LIVING_USD}`,
+      );
+    }
+    if (benchmark["cash_comp_threshold_usd"] !== CASH_COMP_THRESHOLD_USD) {
+      findings.push(
+        `rubric/tracks.json: cash-comp benchmark.cash_comp_threshold_usd must be ${CASH_COMP_THRESHOLD_USD}`,
+      );
+    }
+    if (cashComp["minimum_qualifying_employees"] !== MIN_HIGH_COMP_EMPLOYEES) {
+      findings.push(
+        `rubric/tracks.json: cash-comp minimum_qualifying_employees must be ${MIN_HIGH_COMP_EMPLOYEES}`,
+      );
+    }
+    if (eligibility["growth_tier_min_fte"] !== GROWTH_TIER_MIN_FTE) {
+      findings.push(
+        `rubric/tracks.json: cash-comp eligibility.growth_tier_min_fte must be ${GROWTH_TIER_MIN_FTE}`,
+      );
+    }
+    if (!isDeepStrictEqual(eligibility["tiers"], EDITION_TIERS)) {
+      findings.push(
+        `rubric/tracks.json: cash-comp eligibility.tiers must be ${JSON.stringify(EDITION_TIERS)}`,
+      );
+    }
+    if (!isDeepStrictEqual(publication["high_comp_ranges"], HIGH_COMP_RANGES)) {
+      findings.push(
+        `rubric/tracks.json: cash-comp publication.high_comp_ranges must be ${JSON.stringify(HIGH_COMP_RANGES)}`,
+      );
     }
   }
 
@@ -1009,7 +1185,8 @@ export function buildPayload(data: DataBundle): LeaderboardPayload {
     publisher: "Colorado Startups",
     latest_edition: "2026-honorees",
     latest_edition_status: "unranked honorees",
-    april_verified_edition: "The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs).",
+    april_verified_edition:
+      "The April 2027 verified edition will rank companies in Startup (< 50 FTE) and Growth (>= 50 FTE) peer tiers by past-year employees paid strictly over $220,000/yr in pre-tax cash compensation (salary, cash bonuses, and cash proceeds from company stock sold that year; unsold equity excluded), published as ranges only.",
     companies,
     editions,
     notes: data.notes,
@@ -1215,6 +1392,85 @@ export function selfTest(): number {
   record(
     "unranked guard",
     validateEdition(edition, "test.yaml", new Set(["sample"])).some((item) => item.includes("unranked")),
+  );
+
+  const validCashCompEdition: EditionRecord = {
+    id: "2027-verified",
+    title: "2027 Verified",
+    kind: "ranked",
+    published: "2027-04-06",
+    summary: "Verified cash-comp headcount edition.",
+    method: "Verified against private payroll records.",
+    entries: [
+      {
+        company: "sample",
+        group: "Overall",
+        rank: 1,
+        tier: "startup",
+        high_comp_range: "1-4",
+        track: "cash-comp",
+      },
+    ],
+  };
+  record(
+    "ranked cash-comp edition valid",
+    validateEdition(validCashCompEdition, "2027-verified.yaml", new Set(["sample"])).length === 0,
+  );
+
+  const invalidRangeEdition: EditionRecord = {
+    ...validCashCompEdition,
+    entries: [
+      {
+        company: "sample",
+        group: "Overall",
+        rank: 1,
+        tier: "startup",
+        high_comp_range: "2-3",
+        track: "cash-comp",
+      },
+    ],
+  };
+  record(
+    "invalid high_comp_range rejected",
+    validateEdition(invalidRangeEdition, "2027-verified.yaml", new Set(["sample"])).some((item) =>
+      item.includes("high_comp_range"),
+    ),
+  );
+
+  const zeroRankEdition: EditionRecord = {
+    ...validCashCompEdition,
+    entries: [
+      {
+        company: "sample",
+        group: "Overall",
+        rank: 0,
+        tier: "startup",
+        high_comp_range: "1-4",
+        track: "cash-comp",
+      },
+    ],
+  };
+  record(
+    "non-positive rank rejected",
+    validateEdition(zeroRankEdition, "2027-verified.yaml", new Set(["sample"])).some((item) =>
+      item.includes("integer rank"),
+    ),
+  );
+
+  const honoreesWithRange: EditionRecord = {
+    id: "test",
+    title: "Test",
+    kind: "honorees",
+    published: "2026-01-01",
+    summary: "A test.",
+    method: "A test method.",
+    entries: [{ company: "sample", group: "Overall", high_comp_range: "1-4" }],
+  };
+  record(
+    "honorees with high_comp_range rejected",
+    validateEdition(honoreesWithRange, "test.yaml", new Set(["sample"])).some((item) =>
+      item.includes("unranked"),
+    ),
   );
 
   let bad = 0;

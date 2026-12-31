@@ -142,11 +142,16 @@ export const TOOLS: readonly ToolDefinition[] = [
   {
     name: "top_growth",
     title: "Top growth status",
-    description: "Read verified growth ranking status for revenue-growth or funding-growth.",
+    description:
+      "Read verified April 2027 ranking status for cash-comp (primary $220,000/yr pre-tax cash-comp headcount track) or legacy revenue-growth / funding-growth tracks.",
     inputSchema: {
       type: "object",
       properties: {
-        track: { type: "string", enum: ["revenue-growth", "funding-growth"], default: "revenue-growth" },
+        track: {
+          type: "string",
+          enum: ["cash-comp", "revenue-growth", "funding-growth"],
+          default: "cash-comp",
+        },
         limit: { type: "integer", minimum: 1, maximum: 25, default: 10 },
       },
       additionalProperties: false,
@@ -285,7 +290,11 @@ export function createHandlers(getData: StartupsBundle | (() => StartupsBundle))
     }),
 
     top_growth: withData((data, args) => {
-      const track = args["track"] === "funding-growth" ? "funding-growth" : "revenue-growth";
+      const requestedTrack = args["track"];
+      const track =
+        requestedTrack === "revenue-growth" || requestedTrack === "funding-growth"
+          ? requestedTrack
+          : "cash-comp";
       const limit = clampLimit(args["limit"], 10);
       const allRankings =
         data.growth_rankings && typeof data.growth_rankings === "object" ? data.growth_rankings : {};
@@ -295,8 +304,10 @@ export function createHandlers(getData: StartupsBundle | (() => StartupsBundle))
       const message = published
         ? `Showing ${rankings.length} verified ${track} rows.`
         : track === "funding-growth"
-          ? "The April verified edition will rank companies by past-year verified fundraised amount and total ($). No verified growth ranking is published yet."
-          : "The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs). No verified growth ranking is published yet.";
+          ? "Legacy compatibility track superseded by cash-comp for the April 2027 verified edition. No verified funding-growth ranking is published yet."
+          : track === "revenue-growth"
+            ? "Legacy compatibility track superseded by cash-comp for the April 2027 verified edition. No verified revenue-growth ranking is published yet."
+            : "The April 2027 verified edition will rank companies in Startup (< 50 FTE) and Growth (>= 50 FTE) peer tiers by past-year employees paid strictly over $220,000/yr in pre-tax cash compensation (high_comp_range in 1-4, 5-14, 15-49, 50-149, 150-plus). No verified ranking is published yet.";
       const text = published
         ? markdownTable(
             ["Rank", "Company", "Range", "Growth %"],

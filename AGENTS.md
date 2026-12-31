@@ -46,13 +46,13 @@ flowchart LR
 | File or directory | Required shape |
 | --- | --- |
 | `data/companies/<id>.yaml` | `id` matches filename; HTTPS website; unique website host; description ends with a period; `sources` is a non-empty HTTPS list |
-| `data/editions/<edition>.yaml` | Every company exists; `kind: honorees` stays unranked |
+| `data/editions/<edition>.yaml` | Every company exists; `kind: honorees` stays unranked; `kind: ranked` requires positive integer `rank` and validates `tier`, `high_comp_range`, `track`, and legacy range fields in parity with `website/scripts/leaderboard/sync-startups.mjs` |
 | `data/notes.yaml` | Flat map keyed by existing company id |
-| `rubric/tracks.json` | Three official tracks; seven Fan Favorites criteria; weights sum to `1.00`; `C = 3.0`, `m = 10`, `24` months decay, `min_public = 5`, `top-public` |
+| `rubric/tracks.json` | Primary `cash-comp` track (`$220,000/yr` pre-tax cash-comp headcount, `>= 1`, Startup `< 50 FTE` / Growth `>= 50 FTE`, `high_comp_range` buckets) plus legacy `revenue-growth`/`funding-growth`; seven Fan Favorites criteria; weights sum to `1.00`; `C = 3.0`, `m = 10`, `24` months decay, `min_public = 5`, `top-public` |
 | `data/fan-favorites/2026-seed.json` | `status: collecting`, `min_ratings: 5`, `entries: []` |
 | `dist/` | Deterministic output from `scripts/validate_and_build.ts` |
 | `product.lock` | Pinned upstream `Colorado-Startups/leaderbeard` commit SHA |
-| `leaderboard.config.yaml` | Leaderbeard community config (`startups`, `Ascendus`, March->April `$` proof + 7-criteria Karma) |
+| `leaderboard.config.yaml` | Leaderbeard community config (`startups`, `Ascendus`, March->April `$220,000/yr` cash-comp headcount proof + 7-criteria Karma) |
 | `worker/` | Reusable reference template (`wrangler.jsonc`, D1 schema `0001_init.sql`, rating/proof intake, dual-spec `/mcp`) for local tests and forks; not a second live Colorado Startups database (`coloradostartups.org` is the single live host) |
 
 ## Safety boundaries

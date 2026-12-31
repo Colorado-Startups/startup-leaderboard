@@ -21,15 +21,32 @@ flowchart LR
   class I pink;
 ```
 
-## 🏆 3 official tracks
+## 🏆 Official tracks
 
-The April verified edition will rank companies by past-year verified economic activity (`Revenue + Fundraised Amount + Costs`).
+The April 2027 verified edition will rank companies in Startup (`< 50 FTE`) and Growth (`>= 50 FTE`) peer tiers by past-year employees paid strictly over `$220,000/yr` in total pre-tax cash compensation (salary, cash bonuses, and cash proceeds from company stock sold that year; unsold or paper equity excluded). That threshold is `2x` SmartAsset's Denver single-adult comfortable-living salary (`$108,992/yr`, 50/30/20 rule), rounded.
 
 | Track | 🌱 March intake | ✅ Verification | 🏆 Early April reveal | Public display |
 | --- | --- | --- | --- | --- |
-| 📈 Revenue Growth | Private submission | Accountant or financial-record verification | Ranked by past-year verified economic activity (`Revenue + Fundraised Amount + Costs`, $) | Activity shown as a range only |
-| 💰 Funding Growth | Private submission | SEC Form D, press release, investor or company attestation | Ranked by past-year verified fundraised amount and total ($) | Verified funding total when public evidence supports it |
-| Fan Favorites | Nominate and rate Colorado companies | Verified Colorado Startups account required (one active rating per startup per account, updatable anytime) plus Cloudflare Turnstile | Community-rated ranking after Bayesian smoothing | Seven criterion scores plus an overall score (`#rate-karma`, `karma-startups` / `karma_startups`) |
+| 💵 Cash-Comp Headcount (`cash-comp`, primary) | Private submission (`>= 1` qualifying employee, open through March 31, 2027) | Payroll records, accountant attestation, or first-party financial records | Ranked by employees paid over `$220,000/yr` pre-tax cash in Startup (`< 50 FTE`) and Growth (`>= 50 FTE`); tie-break by total `fte_headcount` descending, then `legal_name` A to Z | `high_comp_range` only (`1-4`, `5-14`, `15-49`, `50-149`, `150-plus`); raw records purged 90 days post-publish |
+| Legacy compatibility tracks (`revenue-growth`, `funding-growth`) | Superseded for April 2027 | Preserved for older rows and reference worker compatibility | Superseded by `cash-comp` | Optional legacy range fields accepted by `validateEdition()` |
+| Fan Favorites | Nominate and rate Colorado companies | Verified Colorado Startups account required (one active rating per startup per account, updatable anytime) plus Cloudflare Turnstile | Community-rated ranking after Bayesian smoothing (`C = 3.0`, `m = 10`, 24-month decay, `N >= 5`, `top-public`) | Seven criterion scores plus an overall score (`#rate-karma`, `karma-startups` / `karma_startups`) |
+
+### Verified edition entry schema (`kind: ranked`)
+
+Upstream `startup-leaderboard` uses `kind: ranked` with positive integer `rank` values (`website/scripts/leaderboard/sync-startups.mjs` translates `ranked` to website `kind: verified`). Honoree editions (`kind: honorees`) remain strictly unranked and reject all ranking and metric fields.
+
+| Field | Required on `ranked` | Allowed values | Notes |
+| --- | --- | --- | --- |
+| `company` | Yes | Existing company `id` | Unique per `(company, group)` pair |
+| `group` | Yes | String, 1 to 60 chars | Board group (for example `Overall`) |
+| `rank` | Yes | Positive integer (`>= 1`) | Computed locally from verified records |
+| `tier` | Optional | `startup`, `growth` | Startup (`< 50 FTE`), Growth (`>= 50 FTE`) |
+| `high_comp_range` | Optional | `1-4`, `5-14`, `15-49`, `50-149`, `150-plus` | Public cash-comp headcount range only; never exact counts |
+| `track` | Optional | `cash-comp`, `revenue`, `funding`, `fan-favorite` | Use `cash-comp` for April 2027 verified entries |
+| `revenue_range` | Optional (legacy) | `under-1m`, `1m-5m`, `5m-20m`, `20m-100m`, `over-100m` | Backwards-compatible legacy range |
+| `growth_pct` | Optional (legacy) | Finite number | Backwards-compatible legacy field |
+| `funding_growth_pct` | Optional (legacy) | Finite number | Backwards-compatible legacy field |
+| `funding_range` | Optional (legacy) | Non-empty string, up to 60 chars | Backwards-compatible legacy field |
 
 ## 🧭 Current edition
 

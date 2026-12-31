@@ -4,11 +4,52 @@
   "publisher": "Colorado Startups",
   "tracks": [
     {
-      "id": "revenue-growth",
-      "name": "Revenue Growth",
+      "id": "cash-comp",
+      "name": "Cash-Comp Headcount ($220K+)",
       "kind": "verified-growth",
       "window_years": 1,
-      "metric": "Past-year verified economic activity: Revenue + Fundraised Amount + Costs ($)",
+      "metric": "Past-year employees paid strictly over $220,000/yr in total pre-tax cash compensation (salary, cash bonuses, and cash proceeds from company stock sold that year; unsold or paper equity excluded)",
+      "benchmark": {
+        "source": "SmartAsset Denver single-adult comfortable-living salary (50/30/20 rule)",
+        "denver_comfortable_living_usd": 108992,
+        "multiplier": 2,
+        "cash_comp_threshold_usd": 220000
+      },
+      "ranking_direction": "descending",
+      "minimum_qualifying_employees": 1,
+      "tie_break": ["fte_headcount descending", "legal_name A to Z"],
+      "eligibility": {
+        "tiers": ["startup", "growth"],
+        "growth_tier_min_fte": 50,
+        "tier_rules": {
+          "startup": "under 50 FTE",
+          "growth": "50+ FTE"
+        },
+        "headquarters_or_office": "Colorado"
+      },
+      "intake": {
+        "opens_month": "March",
+        "closes_date": "2027-03-31",
+        "submission_type": "private",
+        "reveal_month": "early April"
+      },
+      "verification": {
+        "required": true,
+        "accepted_methods": ["payroll records", "accountant attestation", "first-party financial records"]
+      },
+      "publication": {
+        "high_comp_display": "range_only",
+        "high_comp_ranges": ["1-4", "5-14", "15-49", "50-149", "150-plus"],
+        "raw_financials_retention": "purged 90 days post-publish"
+      }
+    },
+    {
+      "id": "revenue-growth",
+      "name": "Revenue Growth (Legacy)",
+      "kind": "verified-growth",
+      "status": "legacy",
+      "window_years": 1,
+      "metric": "Legacy compatibility track superseded by cash-comp for the April 2027 verified edition; preserved for older rows and reference worker compatibility",
       "ranking_direction": "descending",
       "eligibility": {
         "tiers": ["Startup", "Growth"],
@@ -31,10 +72,11 @@
     },
     {
       "id": "funding-growth",
-      "name": "Funding Growth",
+      "name": "Funding Growth (Legacy)",
       "kind": "verified-growth",
+      "status": "legacy",
       "window_years": 1,
-      "metric": "Past-year verified fundraised amount and total ($)",
+      "metric": "Legacy compatibility track superseded by cash-comp for the April 2027 verified edition; preserved for older rows and reference worker compatibility",
       "ranking_direction": "descending",
       "eligibility": {
         "tiers": ["Startup", "Growth"],

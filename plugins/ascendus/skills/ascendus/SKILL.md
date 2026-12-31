@@ -14,8 +14,8 @@ It answers only from the read-only Colorado Startup Leaderboard MCP server at `h
 | Question pattern | Tool | Required input | Optional input |
 | --- | --- | --- | --- |
 | Find companies by words, sector, city, corridor or group | `search_startups` | none | `query`, `sector`, `city`, `corridor`, `group`, `limit` |
-| Show the coming verified revenue ranking | `top_growth` | none | `track`, `limit` |
-| Show the coming verified funding ranking | `top_growth` | none | `track`, `limit` |
+| Show the coming verified `$220,000/yr` cash-comp headcount ranking | `top_growth` | none | `track` (`cash-comp` default), `limit` |
+| Show legacy revenue or funding compatibility track status | `top_growth` | none | `track` (`revenue-growth` or `funding-growth`), `limit` |
 | Show Fan Favorites standings or collection status | `fan_favorites` | none | `limit` |
 | Open one company profile | `startup_profile` | `id` | none |
 | Compare sectors or count one sector | `sector_stats` | none | `sector` |
@@ -48,7 +48,7 @@ It answers only from the read-only Colorado Startup Leaderboard MCP server at `h
 | Topic | Required answer |
 | --- | --- |
 | 2026 Honorees | Unranked and listed A to Z. |
-| April verified edition | The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs). |
+| April verified edition | The April 2027 verified edition will rank companies in Startup (< 50 FTE) and Growth (>= 50 FTE) peer tiers by past-year employees paid strictly over $220,000/yr in pre-tax cash compensation (salary, cash bonuses, and cash proceeds from company stock sold that year; unsold equity excluded), published as ranges only (`1-4`, `5-14`, `15-49`, `50-149`, `150-plus`; `track: "cash-comp"`). |
 | Fan Favorites | Community ratings use seven weighted criteria and Bayesian smoothing with `m = 10`. |
 | Missing facts | Say the directory does not publish them. |
 | People and contact data | The directory does not publish people or contact data. |
@@ -59,5 +59,5 @@ It answers only from the read-only Colorado Startup Leaderboard MCP server at `h
 | Do | Do not |
 | --- | --- |
 | Cite first-party company websites and press releases. | Use Crunchbase, PitchBook, CB Insights, Tracxn, ZoomInfo, Owler, Apollo, RocketReach, LinkedIn or Wikipedia as a source. |
-| Keep revenue as a range when the verified edition publishes it. | Expose raw financial submissions. |
+| Keep `high_comp_range` (and any legacy range fields) as ranges only when the verified edition publishes them. | Expose exact headcounts or raw financial submissions. |
 | Use rate, rating, rater and nominate. | Use election wording. |

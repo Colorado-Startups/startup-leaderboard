@@ -39,7 +39,7 @@ flowchart TD
 | Claim | Approved wording |
 | --- | --- |
 | Current edition | The 2026 Honorees edition is published, unranked and A to Z |
-| Future growth edition | The April verified edition will rank companies by past-year verified economic activity (Revenue + Fundraised Amount + Costs) |
+| Future growth edition | The April 2027 verified edition will rank companies in Startup (`< 50 FTE`) and Growth (`>= 50 FTE`) peer tiers by past-year employees paid strictly over `$220,000/yr` in pre-tax cash compensation, published as ranges only (`1-4`, `5-14`, `15-49`, `50-149`, `150-plus`; `track: "cash-comp"`) |
 | Fan Favorites | Community ratings use seven weighted criteria, verification and Bayesian smoothing |
 | Ascendus | Ascendus is an AI-powered Hero Agent run by Colorado Startups (read-only, powered by AI) |
 

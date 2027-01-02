@@ -94,10 +94,10 @@ Ascendus is a Hero Agent run by Colorado Startups. It is read-only, powered by A
 
 | Property | Value |
 | --- | --- |
-| Remote MCP | `https://coloradostartups.org/mcp/ascendus` |
+| Remote MCP | `https://coloradostartups.org/mcp/leaderbeard` |
 | Registry name | `io.github.Colorado-Startups/ascendus` |
 | Access | Read-only |
-| Key required | No |
+| Key required | Free Colorado Startups account (OAuth 2.1) |
 | Tools | `search_startups`, `top_growth`, `fan_favorites`, `startup_profile`, `sector_stats` |
 
 ### Connect cards
@@ -116,7 +116,7 @@ Ascendus is a Hero Agent run by Colorado Startups. It is read-only, powered by A
 <summary>🟣 Claude connect card</summary>
 
 ```bash
-claude mcp add --transport http ascendus https://coloradostartups.org/mcp/ascendus
+claude mcp add --transport http ascendus https://coloradostartups.org/mcp/leaderbeard
 ```
 
 </details>
@@ -125,7 +125,7 @@ claude mcp add --transport http ascendus https://coloradostartups.org/mcp/ascend
 <summary>🔵 OpenCode connect card</summary>
 
 ```bash
-opencode mcp add ascendus --url https://coloradostartups.org/mcp/ascendus
+opencode mcp add ascendus --url https://coloradostartups.org/mcp/leaderbeard
 ```
 
 `opencode.jsonc`:
@@ -136,8 +136,7 @@ opencode mcp add ascendus --url https://coloradostartups.org/mcp/ascendus
     "servers": {
       "ascendus": {
         "type": "remote",
-        "url": "https://coloradostartups.org/mcp/ascendus",
-        "oauth": false
+        "url": "https://coloradostartups.org/mcp/leaderbeard"
       }
     }
   }
@@ -150,14 +149,14 @@ opencode mcp add ascendus --url https://coloradostartups.org/mcp/ascendus
 <summary>🟢 Devin connect card</summary>
 
 ```bash
-devin mcp add -s user ascendus https://coloradostartups.org/mcp/ascendus
+devin mcp add -s user ascendus https://coloradostartups.org/mcp/leaderbeard
 ```
 
 ```json
 {
   "mcpServers": {
     "ascendus": {
-      "url": "https://coloradostartups.org/mcp/ascendus"
+      "url": "https://coloradostartups.org/mcp/leaderbeard"
     }
   }
 }
@@ -172,7 +171,7 @@ devin mcp add -s user ascendus https://coloradostartups.org/mcp/ascendus
 {
   "context_servers": {
     "ascendus": {
-      "url": "https://coloradostartups.org/mcp/ascendus"
+      "url": "https://coloradostartups.org/mcp/leaderbeard"
     }
   }
 }
@@ -188,7 +187,7 @@ extensions:
   ascendus:
     name: Ascendus
     type: streamable_http
-    uri: https://coloradostartups.org/mcp/ascendus
+    uri: https://coloradostartups.org/mcp/leaderbeard
     enabled: true
     timeout: 300
 ```
@@ -205,7 +204,7 @@ VS Code uses `servers`:
   "servers": {
     "ascendus": {
       "type": "http",
-      "url": "https://coloradostartups.org/mcp/ascendus"
+      "url": "https://coloradostartups.org/mcp/leaderbeard"
     }
   }
 }
@@ -218,7 +217,7 @@ Copilot Global uses `~/.copilot/mcp-config.json` with `mcpServers`:
   "mcpServers": {
     "ascendus": {
       "type": "http",
-      "url": "https://coloradostartups.org/mcp/ascendus"
+      "url": "https://coloradostartups.org/mcp/leaderbeard"
     }
   }
 }
@@ -230,14 +229,14 @@ Copilot Global uses `~/.copilot/mcp-config.json` with `mcpServers`:
 <summary>🔴 Gemini connect card</summary>
 
 ```bash
-gemini mcp add --transport http --scope user ascendus https://coloradostartups.org/mcp/ascendus
+gemini mcp add --transport http --scope user ascendus https://coloradostartups.org/mcp/leaderbeard
 ```
 
 ```json
 {
   "mcpServers": {
     "ascendus": {
-      "httpUrl": "https://coloradostartups.org/mcp/ascendus"
+      "httpUrl": "https://coloradostartups.org/mcp/leaderbeard"
     }
   }
 }
@@ -257,7 +256,7 @@ gemini mcp add --transport http --scope user ascendus https://coloradostartups.o
   "mcpServers": {
     "ascendus": {
       "type": "http",
-      "url": "https://coloradostartups.org/mcp/ascendus"
+      "url": "https://coloradostartups.org/mcp/leaderbeard"
     }
   }
 }

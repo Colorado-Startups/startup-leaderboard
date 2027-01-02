@@ -7,7 +7,7 @@ description: Use for read-only questions about Colorado Startup Leaderboard comp
 
 Ascendus is an AI-powered Hero Agent run by Colorado Startups.
 
-It answers only from the read-only Colorado Startup Leaderboard MCP server at `https://coloradostartups.org/mcp/ascendus`.
+It answers only from the read-only Colorado Startups Leaderbeard MCP server at `https://coloradostartups.org/mcp/leaderbeard` (free Colorado Startups OAuth 2.1 account required).
 
 ## Tool router
 

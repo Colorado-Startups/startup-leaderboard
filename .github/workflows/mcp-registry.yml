@@ -51,7 +51,7 @@ jobs:
           assert.ok(doc.version);
           assert.ok(doc.description.length <= 100);
           assert.equal(doc.remotes[0].type, "streamable-http");
-          assert.equal(doc.remotes[0].url, "https://coloradostartups.org/mcp/ascendus");
+          assert.equal(doc.remotes[0].url, "https://coloradostartups.org/mcp/leaderbeard");
           console.log("server.json: clean");
           '
 
@@ -83,46 +83,66 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
-          response_file="ascendus-probe-response.json"
-          trap 'rm -f "$response_file"' EXIT
+          ENDPOINT="https://coloradostartups.org/mcp/leaderbeard"
+          headers_file="leaderbeard-probe-headers.txt"
+          response_file="leaderbeard-probe-response.json"
+          card_file="leaderbeard-card.json"
+          trap 'rm -f "$headers_file" "$response_file" "$card_file"' EXIT
           status="$(curl --location --max-time 15 --silent --show-error \
             -X POST \
             -H "Content-Type: application/json" \
             -H "Accept: application/json, text/event-stream" \
             -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"ci-probe","version":"1.0.0"}}}' \
+            --dump-header "$headers_file" \
             --output "$response_file" \
             --write-out '%{http_code}' \
-            https://coloradostartups.org/mcp/ascendus || true)"
-          echo "Ascendus endpoint status: HTTP $status"
-          if [ "$status" != "200" ]; then
-            echo "Live endpoint is not ready; skipping MCP Registry publish."
-            exit 0
-          fi
+            "$ENDPOINT" || true)"
+          card_status="$(curl --location --max-time 15 --silent --show-error \
+            --output "$card_file" \
+            --write-out '%{http_code}' \
+            "$ENDPOINT/server-card" || true)"
+          echo "Leaderbeard endpoint status: POST HTTP $status / server-card HTTP $card_status"
           if node -e '
           const fs = require("node:fs");
-          const raw = fs.readFileSync("ascendus-probe-response.json", "utf8");
-          const valid = (m) =>
-            m && typeof m === "object" && !Array.isArray(m) &&
-            m.jsonrpc === "2.0" && m.id === 1 && m.result && typeof m.result === "object" && !Array.isArray(m.result);
-          const candidates = [];
-          try { candidates.push(JSON.parse(raw)); } catch {}
-          for (const line of raw.split(/\r?\n/)) {
-            if (!line.startsWith("data:")) continue;
-            const payload = line.slice(5).trim();
-            if (!payload) continue;
-            try { candidates.push(JSON.parse(payload)); } catch {}
+          const [status, headersPath, rawPath, cardStatus, cardPath] = process.argv.slice(1);
+          const headers = fs.readFileSync(headersPath, "utf8").toLowerCase();
+          const raw = fs.readFileSync(rawPath, "utf8");
+          let postOk = false;
+          if (status === "401") {
+            postOk = headers.includes("www-authenticate:") && headers.includes("bearer") && headers.includes("resource_metadata=");
+          } else if (status === "200") {
+            const valid = (m) =>
+              m && typeof m === "object" && !Array.isArray(m) &&
+              m.jsonrpc === "2.0" && m.id === 1 && m.result && typeof m.result === "object" && !Array.isArray(m.result) &&
+              m.result.serverInfo && typeof m.result.serverInfo === "object";
+            const candidates = [];
+            try { candidates.push(JSON.parse(raw)); } catch {}
+            for (const line of raw.split(/\r?\n/)) {
+              if (!line.startsWith("data:")) continue;
+              const payload = line.slice(5).trim();
+              if (!payload) continue;
+              try { candidates.push(JSON.parse(payload)); } catch {}
+            }
+            postOk = candidates.some(valid);
           }
-          if (candidates.some(valid)) {
-            console.log("Ascendus endpoint returned an initialize JSON-RPC result.");
+          let cardOk = false;
+          if (cardStatus === "200") {
+            try {
+              const card = JSON.parse(fs.readFileSync(cardPath, "utf8"));
+              cardOk = card && typeof card === "object" && typeof card.name === "string" && card.name.trim().length > 0;
+            } catch {}
+          }
+          if (postOk && cardOk) {
+            console.log("Leaderbeard endpoint passed OAuth 2.1 challenge/init and server-card checks.");
           } else {
-            console.log("Ascendus endpoint did not return an initialize JSON-RPC result.");
+            console.log("Leaderbeard endpoint did not pass health checks.");
             process.exit(1);
           }
-          '
+          ' "$status" "$headers_file" "$response_file" "$card_status" "$card_file"
           then
-            echo "MCP initialize probe passed."
+            echo "MCP health probe passed."
           else
-            echo "MCP initialize probe failed; skipping MCP Registry publish."
+            echo "MCP health probe failed; skipping MCP Registry publish."
             exit 0
           fi
           ./mcp-publisher publish

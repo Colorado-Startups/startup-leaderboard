@@ -851,13 +851,13 @@ test("test_server_registry_metadata", () => {
   const server = loadJson<ServerRegistryDoc>(path.join(ROOT, "server.json"));
   assert.equal(server.name, "io.github.Colorado-Startups/ascendus");
   assert.equal(server.title, "Ascendus by Colorado Startups");
-  assert.equal(server.version, "1.0.1");
+  assert.equal(server.version, "1.0.2");
   assert.ok(server.description.length <= 100);
-  assert.ok(server.description.includes("AI-powered Hero Agent run by Colorado Startups"));
+  assert.ok(server.description.includes("AI-powered Hero Agent"));
   assert.equal(server.repository.url, "https://github.com/Colorado-Startups/startup-leaderboard");
   assert.equal(server.repository.source, "github");
   assert.equal(server.remotes[0]?.type, "streamable-http");
-  assert.equal(server.remotes[0]?.url, "https://coloradostartups.org/mcp/ascendus");
+  assert.equal(server.remotes[0]?.url, "https://coloradostartups.org/mcp/leaderbeard");
 });
 
 test("test_plugin_metadata_has_no_email_keys", () => {

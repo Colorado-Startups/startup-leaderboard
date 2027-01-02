@@ -2,7 +2,7 @@
   "mcpServers": {
     "ascendus": {
       "type": "http",
-      "url": "https://coloradostartups.org/mcp/ascendus"
+      "url": "https://coloradostartups.org/mcp/leaderbeard"
     }
   }
 }
